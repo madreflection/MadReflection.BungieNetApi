@@ -7,14 +7,14 @@ public abstract class PathSegment
 
 public class ConstantPathSegment : PathSegment
 {
-	public string Value { get; set; }
+	public string Value { get; set; } = "";
 
 	public override string StringExpression => $"\"{Value}\"";
 }
 
 public class ParameterPathSegment : PathSegment
 {
-	public ParameterBuilder Parameter { get; set; }
+	public required ParameterBuilder Parameter { get; set; }
 
 	public override string StringExpression
 	{

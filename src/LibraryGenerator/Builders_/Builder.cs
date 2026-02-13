@@ -10,7 +10,7 @@ public abstract class Builder
 
 	public string Name { get; }
 
-	public string JsonName { get; set; }
+	public string JsonName { get; set; } = "";
 
 	public string? Description { get; set; }
 

@@ -35,7 +35,7 @@ public class CodeGenerator
 			string typeName = jsonTypeName;
 			string typeDescription = jsonTypeProperty.Value.Description;
 
-			TypeBuilder? typeBuilder = null;
+			TypeReference typeReference = default;
 
 			string jsonType = jsonTypeProperty.Value.Type;
 
@@ -44,7 +44,7 @@ public class CodeGenerator
 				var jsonValueObject = jsonTypeProperty.Value;
 
 				if (jsonValueObject.Enum is not null && jsonValueObject.Extensions.ContainsKey("x-enum-values"))
-					typeBuilder = ProcessEnumType(jsonValueObject, @namespace, jsonTypeName, typeName, typeDescription);
+					typeReference = ProcessEnumType(jsonValueObject, @namespace, jsonTypeName, typeName, typeDescription);
 			}
 			else if (jsonType == "object")
 			{
@@ -54,15 +54,15 @@ public class CodeGenerator
 				{
 					var dictionaryKey = TranslateDictionaryKeyExtensionToSchema(dictionaryKeyTemp);
 					var dictionaryValue = jsonTypeProperty.Value.AdditionalProperties;
-					typeBuilder = ProcessDictionaryType(jsonValueObject, dictionaryKey, dictionaryValue, @namespace, jsonTypeName, typeName, typeDescription);
+					typeReference = ProcessDictionaryType(jsonValueObject, dictionaryKey, dictionaryValue, @namespace, jsonTypeName, typeName, typeDescription);
 				}
 				else
 				{
-					typeBuilder = ProcessClassType(jsonValueObject, @namespace, jsonTypeName, typeName, typeDescription);
+					typeReference = ProcessClassType(jsonValueObject, @namespace, jsonTypeName, typeName, typeDescription);
 				}
 			}
 
-			if (typeBuilder is not null)
+			if (typeReference.TypeBuilder is { } typeBuilder)
 				_generatedTypes.Add(TypeReference.ComponentsSchemasRootPath + jsonTypeProperty.Key, typeBuilder);
 		}
 

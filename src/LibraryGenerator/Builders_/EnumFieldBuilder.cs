@@ -8,7 +8,5 @@ public class EnumFieldBuilder : Builder
 	}
 
 
-	public string NumericValue { get; set; }
-
-	public object Value { get; set; }
+	public string NumericValue { get; set; } = "";
 }

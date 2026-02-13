@@ -74,14 +74,15 @@ public static class Util
 		return _keywordedTypes.TryGetValue(type, out string? keyword) ? keyword : null;
 	}
 
-	public static string? GetSimpleTypeName(Type type)
+	public static string GetSimpleTypeName(Type type)
 	{
 		ArgumentNullException.ThrowIfNull(type);
 
 		if (type.Namespace == "System")
 			return type.Name;
 
-		return type.FullName;
+		// BANG: Runtime types have full names.
+		return type.FullName!;
 	}
 
 	public static string GetTypeExpression(Type type)

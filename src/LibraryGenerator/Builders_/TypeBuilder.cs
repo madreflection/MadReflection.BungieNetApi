@@ -8,5 +8,5 @@ public abstract class TypeBuilder : Builder
 	}
 
 
-	public string Namespace { get; set; }
+	public string Namespace { get; set; } = "";
 }

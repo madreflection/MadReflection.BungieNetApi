@@ -17,8 +17,8 @@ internal class Application : IApplication
 			OpenApiDocument openapi = LoadApiSpecification(typeof(Program).Namespace + ".Properties.openapi.json");
 
 			CodeGenerator generator = new CodeGenerator(openapi);
-			generator.GenerateEntities(writeFiles: true);
-			generator.GenerateClient(writeFiles: true);
+			generator.GenerateEntities(writeFiles: false);
+			generator.GenerateClient(writeFiles: false);
 		}
 		catch (Exception exception)
 		{
