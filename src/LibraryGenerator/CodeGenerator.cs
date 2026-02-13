@@ -223,7 +223,7 @@ public class CodeGenerator
 		// BANG: It will be assigned before returning or else an exception will be thrown.
 		EnumBuilder enumBuilder = null!;
 
-		foreach (var realEnumBuilder in _generatedTypes.Values.IsType<EnumBuilder>())
+		foreach (var realEnumBuilder in _generatedTypes.Values.OfExactType<EnumBuilder>())
 		{
 			if (anonEnumBuilder.Fields.Count != realEnumBuilder.Fields.Count)
 				continue;
@@ -269,20 +269,21 @@ public class CodeGenerator
 
 		bool isFlags = jsonType.Extensions.TryGetValue("x-enum-is-bitmask", out var isFlagsTemp) && isFlagsTemp is OpenApiBoolean isFlagsBoolean && isFlagsBoolean.Value;
 
-		EnumBuilder enumBuilder = new EnumBuilder(typeName, GetEnumUnderlyingType(jsonFormat), isFlags, []);
-		enumBuilder.Namespace = @namespace;
-		enumBuilder.JsonName = jsonTypeName;
-		enumBuilder.Description = typeDescription;
+		var fields = ProcessEnumFields(jsonType);
 
-		ProcessEnumFields(jsonType, enumBuilder);
-
-		return enumBuilder;
+		return new EnumBuilder(typeName, GetEnumUnderlyingType(jsonFormat), isFlags, fields)
+		{
+			Namespace = @namespace,
+			JsonName = jsonTypeName,
+			Description = typeDescription
+		};
 	}
 
-	private void ProcessEnumFields(OpenApiSchema jsonType, EnumBuilder enumBuilder)
+	private IEnumerable<EnumFieldBuilder> ProcessEnumFields(OpenApiSchema jsonType)
 	{
 		var jsonEnumValues = (OpenApiArray)jsonType.Extensions["x-enum-values"];
 
+		List<EnumFieldBuilder> fieldBuilders = [];
 		foreach (OpenApiObject jsonEnumValue in jsonEnumValues.OfType<OpenApiObject>())
 		{
 			var jsonIdentifier = (OpenApiString)jsonEnumValue["identifier"];
@@ -304,8 +305,10 @@ public class CodeGenerator
 			if (jsonMemberDescription is not null)
 				enumFieldBuilder.Description = ((OpenApiString)jsonMemberDescription).Value;
 
-			enumBuilder.Fields.Add(enumFieldBuilder);
+			fieldBuilders.Add(enumFieldBuilder);
 		}
+
+		return fieldBuilders;
 	}
 
 	public DictionaryBuilder ProcessDictionaryType(OpenApiSchema jsonTypeProperty, OpenApiSchema dictionaryKey, OpenApiSchema dictionaryValue, string @namespace, string jsonTypeName, string typeName, string typeDescription)
@@ -364,11 +367,11 @@ public class CodeGenerator
 
 		if (jsonType == "integer")
 		{
-			if (jsonPropertyValue.Enum is not null && jsonPropertyValue.Enum.Count > 0)
+			if (jsonPropertyValue.Enum is { Count: > 0 })
 			{
-				AnonymousEnumBuilder enumBuilder = new AnonymousEnumBuilder(GetEnumUnderlyingType(jsonFormat), false, []);
+				var fields = ProcessEnumFields(jsonPropertyValue);
 
-				ProcessEnumFields(jsonPropertyValue, enumBuilder);
+				AnonymousEnumBuilder enumBuilder = new AnonymousEnumBuilder(GetEnumUnderlyingType(jsonFormat), false, fields);
 
 				if (jsonNullable)
 					return new NullableEnumBuilder(enumBuilder);
@@ -382,22 +385,25 @@ public class CodeGenerator
 				return new TypeReference(jsonDollarRef);
 			}
 
-			if (jsonFormat == "byte")
-				return jsonNullable ? typeof(byte?) : typeof(byte);
-			else if (jsonFormat == "sbyte")
-				return jsonNullable ? typeof(sbyte?) : typeof(sbyte);
-			else if (jsonFormat == "int16")
-				return jsonNullable ? typeof(short?) : typeof(short);
-			else if (jsonFormat == "uint16")
-				return jsonNullable ? typeof(ushort?) : typeof(ushort);
-			else if (jsonFormat == "int32")
-				return jsonNullable ? typeof(int?) : typeof(int);
-			else if (jsonFormat == "uint32")
-				return jsonNullable ? typeof(uint?) : typeof(uint);
-			else if (jsonFormat == "int64")
-				return jsonNullable ? typeof(long?) : typeof(long);
-			else if (jsonFormat == "uint64")
-				return jsonNullable ? typeof(ulong?) : typeof(ulong);
+			switch (jsonFormat)
+			{
+				case "byte":
+					return jsonNullable ? typeof(byte?) : typeof(byte);
+				case "sbyte":
+					return jsonNullable ? typeof(sbyte?) : typeof(sbyte);
+				case "int16":
+					return jsonNullable ? typeof(short?) : typeof(short);
+				case "uint16":
+					return jsonNullable ? typeof(ushort?) : typeof(ushort);
+				case "int32":
+					return jsonNullable ? typeof(int?) : typeof(int);
+				case "uint32":
+					return jsonNullable ? typeof(uint?) : typeof(uint);
+				case "int64":
+					return jsonNullable ? typeof(long?) : typeof(long);
+				case "uint64":
+					return jsonNullable ? typeof(ulong?) : typeof(ulong);
+			}
 		}
 		else if (jsonType == "number")
 		{
@@ -432,7 +438,7 @@ public class CodeGenerator
 			}
 
 			var allOf = jsonPropertyValue.AllOf;
-			if (allOf is not null && allOf.Count > 0)
+			if (allOf is { Count: > 0 })
 				return ProcessPropertyType(allOf[0]);
 
 			return default;
@@ -445,9 +451,6 @@ public class CodeGenerator
 			{
 				ElementType = arrayElementType
 			};
-		}
-		else
-		{
 		}
 
 		return default;
@@ -703,7 +706,7 @@ public class CodeGenerator
 	{
 		const string prefixIReadOnlyCollectionOf = "IReadOnlyCollectionOf";
 
-		string responseName = responseRef.Reference.ReferenceV3["#/components/responses/".Length..];
+		string responseName = responseRef.Reference.ReferenceV3[TypeReference.ComponentsResponsesRootPath.Length..];
 
 		if (responseName.StartsWith(prefixIReadOnlyCollectionOf))
 		{
@@ -712,12 +715,13 @@ public class CodeGenerator
 			string @namespace = _generatedTypes.Values.Where(v => v.Name == typeName).FirstOrDefault()?.Namespace ?? "";
 			string qualifiedTypeName = @namespace + "." + typeName;
 
-			document.Components.Schemas.TryGetValue(qualifiedTypeName, out var schemaType);
-
-			return new ArrayBuilder($"{schemaType.Reference.ReferenceV3}[]")
+			if (document.Components.Schemas.TryGetValue(qualifiedTypeName, out var schemaType))
 			{
-				ElementType = schemaType.Reference.ReferenceV3
-			};
+				return new ArrayBuilder($"{schemaType.Reference.ReferenceV3}[]")
+				{
+					ElementType = schemaType.Reference.ReferenceV3
+				};
+			}
 		}
 
 		OpenApiResponse response = document.Components.Responses[responseName];

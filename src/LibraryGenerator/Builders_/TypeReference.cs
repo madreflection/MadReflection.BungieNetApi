@@ -6,6 +6,7 @@ namespace LibraryGenerator;
 public readonly struct TypeReference
 {
 	public static readonly string ComponentsSchemasRootPath = "#/components/schemas/";
+	public static readonly string ComponentsResponsesRootPath = "#/components/responses/";
 
 
 	public TypeReference(Type type)
@@ -36,7 +37,6 @@ public readonly struct TypeReference
 		TypeBuilder = null;
 		JsonPath = jsonPath;
 	}
-
 
 	public readonly Type? Type { get; }
 
