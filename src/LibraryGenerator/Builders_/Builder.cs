@@ -1,18 +1,21 @@
-﻿using System.IO;
+﻿namespace LibraryGenerator;
 
-namespace LibraryGenerator
+public abstract class Builder
 {
-	public abstract class Builder
+	public Builder(string name)
 	{
-		public string Name { get; set; }
-
-		public string JsonName { get; set; }
-
-		public string Description { get; set; }
+		Name = name;
+	}
 
 
-		public virtual void Write(TextWriter writer)
-		{
-		}
+	public string Name { get; }
+
+	public string JsonName { get; set; }
+
+	public string? Description { get; set; }
+
+
+	public virtual void Write(TextWriter writer)
+	{
 	}
 }

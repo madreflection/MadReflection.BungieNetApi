@@ -1,29 +1,30 @@
-﻿using System.Collections.Generic;
-using System.IO;
+﻿namespace LibraryGenerator;
 
-namespace LibraryGenerator
+public class MethodBuilder : Builder
 {
-	public class MethodBuilder : Builder
+	public MethodBuilder(string name)
+		: base(name)
 	{
-		public string Area { get; set; }
+	}
 
-		public bool IsPost { get; set; }
+	public required string Area { get; set; }
 
-		public bool IsStatsEndpoint { get; set; }
+	public bool IsPost { get; set; }
 
-		public TypeReference ReturnType { get; set; }
+	public bool IsStatsEndpoint { get; set; }
 
-		public List<ParameterBuilder> Parameters { get; set; } = new List<ParameterBuilder>();
+	public TypeReference ReturnType { get; set; }
 
-		public List<PathSegment> PathSegments { get; set; } = new List<PathSegment>();
+	public List<ParameterBuilder> Parameters { get; set; } = [];
 
-		public bool IncludeTrailingSlash { get; set; }
+	public List<PathSegment> PathSegments { get; set; } = [];
 
-		public List<ParameterBuilder> QueryItems { get; set; } = new List<ParameterBuilder>();
+	public bool IncludeTrailingSlash { get; set; }
 
-		public override void Write(TextWriter writer)
-		{
-			base.Write(writer);
-		}
+	public List<ParameterBuilder> QueryItems { get; set; } = [];
+
+	public override void Write(TextWriter writer)
+	{
+		base.Write(writer);
 	}
 }

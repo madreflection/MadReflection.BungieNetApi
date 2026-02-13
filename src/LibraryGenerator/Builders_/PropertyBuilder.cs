@@ -1,7 +1,12 @@
-﻿namespace LibraryGenerator
+﻿namespace LibraryGenerator;
+
+public class PropertyBuilder : Builder
 {
-	public class PropertyBuilder : Builder
+	public PropertyBuilder(string name)
+		: base(name)
 	{
-		public TypeReference Type { get; set; }
 	}
+
+
+	public TypeReference Type { get; set; }
 }

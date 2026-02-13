@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace LibraryGenerator;
 
-namespace LibraryGenerator
+public class ArrayBuilder : TypeBuilder
 {
-	public class ArrayBuilder : TypeBuilder
+	public ArrayBuilder(string name)
+		: base(name)
 	{
-		public TypeReference ElementType { get; set; }
 	}
+
+
+	public TypeReference ElementType { get; set; }
 }

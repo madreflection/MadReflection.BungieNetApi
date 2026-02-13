@@ -1,9 +1,12 @@
-﻿using System;
+﻿namespace LibraryGenerator;
 
-namespace LibraryGenerator
+public abstract class TypeBuilder : Builder
 {
-	public abstract class TypeBuilder : Builder
+	public TypeBuilder(string name)
+		: base(name)
 	{
-		public string Namespace { get; set; }
 	}
+
+
+	public string Namespace { get; set; }
 }

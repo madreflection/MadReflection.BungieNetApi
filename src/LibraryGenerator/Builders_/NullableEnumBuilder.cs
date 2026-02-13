@@ -1,7 +1,14 @@
-﻿namespace LibraryGenerator
+﻿namespace LibraryGenerator;
+
+//[Obsolete("Nullability should belong to the property, not the type.")]
+public class NullableEnumBuilder : TypeBuilder
 {
-	public class NullableEnumBuilder : TypeBuilder
+	public NullableEnumBuilder(EnumBuilder enumBuilder)
+		: base($"{enumBuilder.Name}?")
 	{
-		public EnumBuilder EnumBuilder { get; set; }
+		EnumBuilder = enumBuilder;
 	}
+
+
+	public EnumBuilder EnumBuilder { get; }
 }

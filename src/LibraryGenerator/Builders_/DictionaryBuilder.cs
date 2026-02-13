@@ -1,33 +1,36 @@
-﻿using System.IO;
-using static LibraryGenerator.Util;
+﻿using static LibraryGenerator.Util;
 
-namespace LibraryGenerator
+namespace LibraryGenerator;
+
+public class DictionaryBuilder : ClassBuilder
 {
-	public class DictionaryBuilder : ClassBuilder
+	public DictionaryBuilder(string name)
+		: base(name)
 	{
-		public TypeReference KeyType { get; set; }
+	}
 
-		public TypeReference ItemType { get; set; }
+	public TypeReference KeyType { get; set; }
+
+	public TypeReference ItemType { get; set; }
 
 
-		public override void Write(TextWriter writer)
-		{
-			writer.WriteLine("using System;");
-			writer.WriteLine("using System.Collections.Generic;");
-			writer.WriteLine("using Newtonsoft.Json;");
-			writer.WriteLine();
+	public override void Write(TextWriter writer)
+	{
+		writer.WriteLine("using System;");
+		writer.WriteLine("using System.Collections.Generic;");
+		writer.WriteLine("using Newtonsoft.Json;");
+		writer.WriteLine();
 
-			writer.WriteLine($"namespace {JoinName(Constants.RootNamespace, Namespace)}");
-			writer.WriteLine("{");
+		writer.WriteLine($"namespace {JoinName(Constants.RootNamespace, Namespace)}");
+		writer.WriteLine("{");
 
-			writer.WriteLine($"\tpublic class {Name} : Dictionary<{KeyType.QualifiedName}, {ItemType.QualifiedName}>");
-			writer.WriteLine("\t{");
+		writer.WriteLine($"\tpublic class {Name} : Dictionary<{KeyType.QualifiedName}, {ItemType.QualifiedName}>");
+		writer.WriteLine("\t{");
 
-			WriteProperties(writer);
+		WriteProperties(writer);
 
-			writer.WriteLine("\t}");
+		writer.WriteLine("\t}");
 
-			writer.WriteLine("}");
-		}
+		writer.WriteLine("}");
 	}
 }

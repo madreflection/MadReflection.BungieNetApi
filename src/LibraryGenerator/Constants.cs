@@ -1,9 +1,8 @@
-﻿namespace LibraryGenerator
+﻿namespace LibraryGenerator;
+
+public static class Constants
 {
-	public static class Constants
-	{
-		public static string RootNamespace = "BungieNet";
-		public static string EntitiesProjectRoot = @"src\MadReflection.BungieNetApi.Entities";
-		public static string ClientProjectRoot = @"src\MadReflection.BungieNetApi.Client";
-	}
+	public static readonly string RootNamespace = "BungieNet";
+	public static readonly string EntitiesProjectRoot = @"src\MadReflection.BungieNetApi.Entities";
+	public static readonly string ClientProjectRoot = @"src\MadReflection.BungieNetApi.Client";
 }
