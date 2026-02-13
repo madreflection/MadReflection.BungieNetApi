@@ -1,36 +1,48 @@
-﻿using Microsoft.OpenApi.Models;
-using Microsoft.OpenApi.Readers;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace LibraryGenerator;
 
 public static class Program
 {
-	public static void Main(string[] args)
+	public static async Task Main(string[] args)
 	{
+		HostApplicationBuilder builder = new HostApplicationBuilder();
+		IHostEnvironment environment = builder.Environment;
+		ConfigurationManager configuration = builder.Configuration;
+		IServiceCollection services = builder.Services;
+
+		//////////////////////////////////////////////////////////////////////////////////////////////
+
+		services.AddScoped<Application>();
+
+		//////////////////////////////////////////////////////////////////////////////////////////////
+
+		var host = builder.Build();
+
+		using IServiceScope scope = host.Services.CreateScope();
+
 		try
 		{
-			OpenApiDocument openapi = LoadApiSpecification(typeof(Program).Namespace + ".Properties.openapi.json");
+			Application application = scope.ServiceProvider.GetRequiredService<Application>();
 
-			CodeGenerator generator = new CodeGenerator(openapi);
-			generator.GenerateEntities(writeFiles: true);
-			generator.GenerateClient(writeFiles: true);
+			await application.RunAsync();
 		}
 		catch (Exception exception)
 		{
-			Console.Error.WriteLine(exception.Message + Environment.NewLine + exception.StackTrace);
+			await Console.Error.WriteLineAsync(exception.Message);
+			await Console.Error.WriteLineAsync(exception.StackTrace);
+
+			for (Exception? innerException = exception.InnerException;
+				innerException is not null;
+				innerException = innerException.InnerException)
+			{
+				await Console.Error.WriteLineAsync(new string('-', 80));
+
+				await Console.Error.WriteLineAsync(exception.Message);
+				await Console.Error.WriteLineAsync(exception.StackTrace);
+			}
 		}
-	}
-
-	private static OpenApiDocument LoadApiSpecification(string name)
-	{
-		using Stream? stream = typeof(Program).Assembly.GetManifestResourceStream(name);
-		if (stream is null)
-		{
-			OpenApiError error = new OpenApiError(null, "Unable to open the get rhe embedded resource.");
-			throw new DocumentLoadException([error], []);
-		}
-
-		return new OpenApiStreamReader().Read(stream);
-
 	}
 }
