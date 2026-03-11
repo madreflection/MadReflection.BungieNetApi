@@ -7,19 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyVendorInteractionRewardSelection
 {
-	/// <summary>
-	/// When a Vendor Interaction provides rewards, they'll either let you choose one or let you have all of them. This determines which it will be.
-	/// </summary>
-	public enum DestinyVendorInteractionRewardSelection
-	{
-		None = 0,
+	None = 0,
 
-		One = 1,
+	One = 1,
 
-		All = 2
-	}
+	All = 2
 }

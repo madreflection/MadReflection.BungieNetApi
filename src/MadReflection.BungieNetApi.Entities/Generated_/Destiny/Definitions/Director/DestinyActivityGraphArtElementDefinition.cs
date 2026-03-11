@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Director;
 
-namespace BungieNet.Destiny.Definitions.Director
+/// <summary>
+/// These Art Elements are meant to represent one-off visual effects overlaid on the map. Currently, we do not have a pipeline to import the assets for these overlays, so this info exists as a placeholder for when such a pipeline exists (if it ever will)
+/// </summary>
+public partial class DestinyActivityGraphArtElementDefinition
 {
 	/// <summary>
-	/// These Art Elements are meant to represent one-off visual effects overlaid on the map. Currently, we do not have a pipeline to import the assets for these overlays, so this info exists as a placeholder for when such a pipeline exists (if it ever will)
+	/// The position on the map of the art element.
 	/// </summary>
-	public partial class DestinyActivityGraphArtElementDefinition
-	{
-		[JsonProperty("position")]
-		public Destiny.Definitions.Common.DestinyPositionDefinition Position { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("position")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyPositionDefinition Position { get; set; }
 }

@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Metrics;
 
-namespace BungieNet.Destiny.Components.Metrics
+public partial class DestinyMetricComponent
 {
-	public partial class DestinyMetricComponent
-	{
-		[JsonProperty("invisible")]
-		public bool Invisible { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("invisible")]
+	public bool? Invisible { get; set; }
 
-		[JsonProperty("objectiveProgress")]
-		public Destiny.Quests.DestinyObjectiveProgress ObjectiveProgress { get; set; }
-	}
+	/// <summary>
+	/// Returns data about a character's status with a given Objective. Combine with DestinyObjectiveDefinition static data for display purposes.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveProgress")]
+	public global::BungieNet.Destiny.Quests.DestinyObjectiveProgress ObjectiveProgress { get; set; }
 }

@@ -7,36 +7,36 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+[global::System.Flags]
+public enum DestinyGameVersions
 {
-	/// <summary>
-	/// A flags enumeration/bitmask indicating the versions of the game that a given user has purchased.
-	/// </summary>
-	[Flags]
-	public enum DestinyGameVersions
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Destiny2 = 0x1,
+	Destiny2 = 0x1,
 
-		DLC1 = 0x2,
+	DLC1 = 0x2,
 
-		DLC2 = 0x4,
+	DLC2 = 0x4,
 
-		Forsaken = 0x8,
+	Forsaken = 0x8,
 
-		YearTwoAnnualPass = 0x10,
+	YearTwoAnnualPass = 0x10,
 
-		Shadowkeep = 0x20,
+	Shadowkeep = 0x20,
 
-		BeyondLight = 0x40,
+	BeyondLight = 0x40,
 
-		Anniversary30th = 0x80,
+	Anniversary30th = 0x80,
 
-		TheWitchQueen = 0x100,
+	TheWitchQueen = 0x100,
 
-		Lightfall = 0x200
-	}
+	Lightfall = 0x200,
+
+	TheFinalShape = 0x400,
+
+	EdgeOfFate = 0x800,
+
+	Renegades = 0x1000
 }

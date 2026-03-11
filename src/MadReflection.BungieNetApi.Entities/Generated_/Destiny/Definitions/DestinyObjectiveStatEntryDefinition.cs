@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Defines the conditions under which stat modifications will be applied to a Character while participating in an objective.
+/// </summary>
+public partial class DestinyObjectiveStatEntryDefinition
 {
 	/// <summary>
-	/// Defines the conditions under which stat modifications will be applied to a Character while participating in an objective.
+	/// The stat being modified, and the value used.
 	/// </summary>
-	public partial class DestinyObjectiveStatEntryDefinition
-	{
-		[JsonProperty("stat")]
-		public Destiny.Definitions.DestinyItemInvestmentStatDefinition Stat { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("stat")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemInvestmentStatDefinition Stat { get; set; }
 
-		[JsonProperty("style")]
-		public Destiny.DestinyObjectiveGrantStyle Style { get; set; }
-	}
+	/// <summary>
+	/// Whether it will be applied as long as the objective is active, when it's completed, or until it's completed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("style")]
+	public global::BungieNet.Destiny.DestinyObjectiveGrantStyle Style { get; set; }
 }

@@ -1,12 +1,25 @@
 # Change Log
 
-***Note:*** Expect breaking changes unrelated to service changes in upcoming versions:
+## 0.2.0
 
-* Upgrading the minimum runtime to .NET Core 3.1, possibly higher.
-* Switching to `System.Text.Json` for serialization and deserialization.
-* Changing to a proper typed client.
-* Adding dependency injection registration for `Microsoft.Extensions.DependencyInjection`.
-* Removing the sync methods.  The mechanism used is not the right pattern in most cases.  If consumers need to use the API in a non-async context, they should call the async methods and get the result using whatever mechanism is appropriate in their situation.
+* Regenerated the code for version 2.21.9 of the API.
+* Overhauled both code generation and the client implementation.
+
+### Package changes
+
+* Upgraded minimum framework to .NET 8.0. **BREAKING CHANGE**
+  * .NET Standard 2.0 if only using the Entities package.
+* Upgraded dependencies.
+* Switched to `System.Text.Json` for JSON serialization.
+* Removed the sync methods. **BREAKING CHANGE**
+* Removed the "Async" suffix from async methods. **BREAKING CHANGE**
+
+### Code generation changes
+
+* Reimplemented model analysis.
+* Switched to file-scoped namespaces.
+* Used fully-qualified names for all non-keyword types.
+* Simplified the client implementation.
 
 ## 0.1.14
 * Regenerated the code for version 2.17.0 of the API.

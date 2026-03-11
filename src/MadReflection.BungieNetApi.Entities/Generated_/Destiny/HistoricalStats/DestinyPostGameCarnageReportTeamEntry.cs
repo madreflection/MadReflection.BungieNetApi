@@ -7,23 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyPostGameCarnageReportTeamEntry
 {
-	public partial class DestinyPostGameCarnageReportTeamEntry
-	{
-		[JsonProperty("teamId")]
-		public int TeamId { get; set; }
+	/// <summary>
+	/// Integer ID for the team.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("teamId")]
+	public int? TeamId { get; set; }
 
-		[JsonProperty("standing")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValue Standing { get; set; }
+	/// <summary>
+	/// Team's standing relative to other teams.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("standing")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue Standing { get; set; }
 
-		[JsonProperty("score")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValue Score { get; set; }
+	/// <summary>
+	/// Score earned by the team
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("score")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue Score { get; set; }
 
-		[JsonProperty("teamName")]
-		public string TeamName { get; set; }
-	}
+	/// <summary>
+	/// Alpha or Bravo
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("teamName")]
+	public string TeamName { get; set; }
 }

@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Config;
 
-namespace BungieNet.Destiny.Config
+public partial class ImagePyramidEntry
 {
-	public partial class ImagePyramidEntry
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	/// <summary>
+	/// The name of the subfolder where these images are located.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("factor")]
-		public decimal Factor { get; set; }
-	}
+	/// <summary>
+	/// The factor by which the original image size has been reduced.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("factor")]
+	public float? Factor { get; set; }
 }

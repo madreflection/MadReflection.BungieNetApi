@@ -1,11 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Misc;
 
-namespace BungieNet.Destiny.Misc
+partial class DestinyColor
 {
-	partial class DestinyColor
-	{
-		[Undocumented]
-		[JsonProperty("colorHash")]
-		public uint ColorHash { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("colorHash")]
+	public uint? ColorHash { get; set; }
 }

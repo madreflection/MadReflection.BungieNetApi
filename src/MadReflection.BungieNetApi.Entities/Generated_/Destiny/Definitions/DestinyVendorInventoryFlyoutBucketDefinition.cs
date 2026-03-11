@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Information about a single inventory bucket in a vendor flyout UI and how it is shown.
+/// </summary>
+public partial class DestinyVendorInventoryFlyoutBucketDefinition
 {
 	/// <summary>
-	/// Information about a single inventory bucket in a vendor flyout UI and how it is shown.
+	/// If true, the inventory bucket should be able to be collapsed visually.
 	/// </summary>
-	public partial class DestinyVendorInventoryFlyoutBucketDefinition
-	{
-		[JsonProperty("collapsible")]
-		public bool Collapsible { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("collapsible")]
+	public bool? Collapsible { get; set; }
 
-		[JsonProperty("inventoryBucketHash")]
-		public uint InventoryBucketHash { get; set; }
+	/// <summary>
+	/// The inventory bucket whose contents should be shown.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("inventoryBucketHash")]
+	public uint? InventoryBucketHash { get; set; }
 
-		[JsonProperty("sortItemsBy")]
-		public Destiny.DestinyItemSortType SortItemsBy { get; set; }
-	}
+	/// <summary>
+	/// The methodology to use for sorting items from the flyout.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sortItemsBy")]
+	public global::BungieNet.Destiny.DestinyItemSortType SortItemsBy { get; set; }
 }

@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum ForumRecruitmentToneLabel : byte
 {
-	public enum ForumRecruitmentToneLabel : byte
-	{
-		None = 0,
+	None = 0,
 
-		FamilyFriendly = 1,
+	FamilyFriendly = 1,
 
-		Rowdy = 2
-	}
+	Rowdy = 2
 }

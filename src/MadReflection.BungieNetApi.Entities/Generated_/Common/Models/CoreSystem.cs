@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Common.Models;
 
-namespace BungieNet.Common.Models
+public partial class CoreSystem
 {
-	public partial class CoreSystem
-	{
-		[JsonProperty("enabled")]
-		public bool Enabled { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("enabled")]
+	public bool? Enabled { get; set; }
 
-		[JsonProperty("parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("parameters")]
+	public global::System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 }

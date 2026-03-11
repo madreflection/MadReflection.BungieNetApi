@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// A Milestone can have many Challenges. Challenges are just extra Objectives that provide a fun way to mix-up play and provide extra rewards.
+/// </summary>
+public partial class DestinyPublicMilestoneChallenge
 {
 	/// <summary>
-	/// A Milestone can have many Challenges. Challenges are just extra Objectives that provide a fun way to mix-up play and provide extra rewards.
+	/// The objective for the Challenge, which should have human-readable data about what needs to be done to accomplish the objective. Use this hash to look up the DestinyObjectiveDefinition.
 	/// </summary>
-	public partial class DestinyPublicMilestoneChallenge
-	{
-		[JsonProperty("objectiveHash")]
-		public uint ObjectiveHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveHash")]
+	public uint? ObjectiveHash { get; set; }
 
-		[JsonProperty("activityHash")]
-		public uint? ActivityHash { get; set; }
-	}
+	/// <summary>
+	/// IF the Objective is related to a specific Activity, this will be that activity's hash. Use it to look up the DestinyActivityDefinition for additional data to show.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 }

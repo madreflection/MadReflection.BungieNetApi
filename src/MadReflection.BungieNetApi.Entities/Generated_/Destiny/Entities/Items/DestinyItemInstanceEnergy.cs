@@ -7,26 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Items;
 
-namespace BungieNet.Destiny.Entities.Items
+public partial class DestinyItemInstanceEnergy
 {
-	public partial class DestinyItemInstanceEnergy
-	{
-		[JsonProperty("energyTypeHash")]
-		public uint EnergyTypeHash { get; set; }
+	/// <summary>
+	/// The type of energy for this item. Plugs that require Energy can only be inserted if they have the "Any" Energy Type or the matching energy type of this item. This is a reference to the DestinyEnergyTypeDefinition for the energy type, where you can find extended info about it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyTypeHash")]
+	public uint? EnergyTypeHash { get; set; }
 
-		[JsonProperty("energyType")]
-		public Destiny.DestinyEnergyType EnergyType { get; set; }
+	/// <summary>
+	/// This is the enum version of the Energy Type value, for convenience.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyType")]
+	public global::BungieNet.Destiny.DestinyEnergyType EnergyType { get; set; }
 
-		[JsonProperty("energyCapacity")]
-		public int EnergyCapacity { get; set; }
+	/// <summary>
+	/// The total capacity of Energy that the item currently has, regardless of if it is currently being used.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyCapacity")]
+	public int? EnergyCapacity { get; set; }
 
-		[JsonProperty("energyUsed")]
-		public int EnergyUsed { get; set; }
+	/// <summary>
+	/// The amount of Energy currently in use by inserted plugs.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyUsed")]
+	public int? EnergyUsed { get; set; }
 
-		[JsonProperty("energyUnused")]
-		public int EnergyUnused { get; set; }
-	}
+	/// <summary>
+	/// The amount of energy still available for inserting new plugs.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyUnused")]
+	public int? EnergyUnused { get; set; }
 }

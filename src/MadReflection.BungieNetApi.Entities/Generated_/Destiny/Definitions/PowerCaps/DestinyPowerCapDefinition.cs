@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.PowerCaps;
 
-namespace BungieNet.Destiny.Definitions.PowerCaps
+/// <summary>
+/// Defines a 'power cap' (limit) for gear items, based on the rarity tier and season of release.
+/// </summary>
+public partial class DestinyPowerCapDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Defines a 'power cap' (limit) for gear items, based on the rarity tier and season of release.
+	/// The raw value for a power cap.
 	/// </summary>
-	public partial class DestinyPowerCapDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("powerCap")]
-		public int PowerCap { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("powerCap")]
+	public int? PowerCap { get; set; }
 }

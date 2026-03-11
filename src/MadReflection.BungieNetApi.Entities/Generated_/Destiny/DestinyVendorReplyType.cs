@@ -7,19 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyVendorReplyType
 {
-	/// <summary>
-	/// This determines the type of reply that a Vendor will have during an Interaction.
-	/// </summary>
-	public enum DestinyVendorReplyType
-	{
-		Accept = 0,
+	Accept = 0,
 
-		Decline = 1,
+	Decline = 1,
 
-		Complete = 2
-	}
+	Complete = 2
 }

@@ -1,20 +1,18 @@
 ﻿using System.Collections.Generic;
-using Newtonsoft.Json;
 
-namespace BungieNet.Destiny.Definitions
+namespace BungieNet.Destiny.Definitions;
+
+public class DestinySandboxPatternFilterDefinition
 {
-	public class DestinySandboxPatternFilterDefinition
-	{
-		[JsonProperty("artArrangementRegionHash")]
-		public uint ArtArrangementRegionHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("artArrangementRegionHash")]
+	public uint ArtArrangementRegionHash { get; set; }
 
-		[JsonProperty("artArrangementRegionIndex")]
-		public int ArtArrangementRegionIndex { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("artArrangementRegionIndex")]
+	public int ArtArrangementRegionIndex { get; set; }
 
-		[JsonProperty("statHash")]
-		public uint StatHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("statHash")]
+	public uint StatHash { get; set; }
 
-		[JsonProperty("arrangementIndexByStatValue")]
-		public Dictionary<int, int> ArrangementIndexByStatValue { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("arrangementIndexByStatValue")]
+	public required Dictionary<int, int> ArrangementIndexByStatValue { get; set; }
 }

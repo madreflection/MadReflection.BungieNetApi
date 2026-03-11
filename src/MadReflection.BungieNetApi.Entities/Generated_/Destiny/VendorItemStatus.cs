@@ -7,41 +7,41 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+[global::System.Flags]
+public enum VendorItemStatus
 {
-	[Flags]
-	public enum VendorItemStatus
-	{
-		Success = 0x0,
+	Success = 0x0,
 
-		NoInventorySpace = 0x1,
+	NoInventorySpace = 0x1,
 
-		NoFunds = 0x2,
+	NoFunds = 0x2,
 
-		NoProgression = 0x4,
+	NoProgression = 0x4,
 
-		NoUnlock = 0x8,
+	NoUnlock = 0x8,
 
-		NoQuantity = 0x10,
+	NoQuantity = 0x10,
 
-		OutsidePurchaseWindow = 0x20,
+	OutsidePurchaseWindow = 0x20,
 
-		NotAvailable = 0x40,
+	NotAvailable = 0x40,
 
-		UniquenessViolation = 0x80,
+	UniquenessViolation = 0x80,
 
-		UnknownError = 0x100,
+	UnknownError = 0x100,
 
-		AlreadySelling = 0x200,
+	AlreadySelling = 0x200,
 
-		Unsellable = 0x400,
+	Unsellable = 0x400,
 
-		SellingInhibited = 0x800,
+	SellingInhibited = 0x800,
 
-		AlreadyOwned = 0x1000,
+	/// <summary>
+	/// DEPRECATED - Owned items use the NoUnlock state and a failure string indicating the proper display state.
+	/// </summary>
+	AlreadyOwned = 0x1000,
 
-		DisplayOnly = 0x2000
-	}
+	DisplayOnly = 0x2000
 }

@@ -7,32 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Director;
 
-namespace BungieNet.Destiny.Definitions.Director
+/// <summary>
+/// This describes links between the current graph and others, as well as when that link is relevant.
+/// </summary>
+public partial class DestinyLinkedGraphDefinition
 {
-	/// <summary>
-	/// This describes links between the current graph and others, as well as when that link is relevant.
-	/// </summary>
-	public partial class DestinyLinkedGraphDefinition
-	{
-		[JsonProperty("description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("unlockExpression")]
-		public Destiny.Definitions.DestinyUnlockExpressionDefinition UnlockExpression { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("linkedGraphId")]
+	public uint? LinkedGraphId { get; set; }
 
-		[JsonProperty("linkedGraphId")]
-		public uint LinkedGraphId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("linkedGraphs")]
+	public global::BungieNet.Destiny.Definitions.Director.DestinyLinkedGraphEntryDefinition[] LinkedGraphs { get; set; }
 
-		[JsonProperty("linkedGraphs")]
-		public Destiny.Definitions.Director.DestinyLinkedGraphEntryDefinition[] LinkedGraphs { get; set; }
-
-		[JsonProperty("overview")]
-		public string Overview { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("overview")]
+	public string Overview { get; set; }
 }

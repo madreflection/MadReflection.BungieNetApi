@@ -7,31 +7,42 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Characters can not only have Inventory buckets (containers of items that are generally matched by their type or functionality), they can also have Equipment Slots.
+/// The Equipment Slot is an indicator that the related bucket can have instanced items equipped on the character. For instance, the Primary Weapon bucket has an Equipment Slot that determines whether you can equip primary weapons, and holds the association between its slot and the inventory bucket from which it can have items equipped.
+/// An Equipment Slot must have a related Inventory Bucket, but not all inventory buckets must have Equipment Slots.
+/// </summary>
+public partial class DestinyEquipmentSlotDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Characters can not only have Inventory buckets (containers of items that are generally matched by their type or functionality), they can also have Equipment Slots.
-	/// The Equipment Slot is an indicator that the related bucket can have instanced items equipped on the character. For instance, the Primary Weapon bucket has an Equipment Slot that determines whether you can equip primary weapons, and holds the association between its slot and the inventory bucket from which it can have items equipped.
-	/// An Equipment Slot must have a related Inventory Bucket, but not all inventory buckets must have Equipment Slots.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyEquipmentSlotDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("equipmentCategoryHash")]
-		public uint EquipmentCategoryHash { get; set; }
+	/// <summary>
+	/// These technically point to "Equipment Category Definitions". But don't get excited. There's nothing of significant value in those definitions, so I didn't bother to expose them. You can use the hash here to group equipment slots by common functionality, which serves the same purpose as if we had the Equipment Category definitions exposed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("equipmentCategoryHash")]
+	public uint? EquipmentCategoryHash { get; set; }
 
-		[JsonProperty("bucketTypeHash")]
-		public uint BucketTypeHash { get; set; }
+	/// <summary>
+	/// The inventory bucket that owns this equipment slot.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bucketTypeHash")]
+	public uint? BucketTypeHash { get; set; }
 
-		[JsonProperty("applyCustomArtDyes")]
-		public bool ApplyCustomArtDyes { get; set; }
+	/// <summary>
+	/// If True, equipped items should have their custom art dyes applied when rendering the item. Otherwise, custom art dyes on an item should be ignored if the item is equipped in this slot.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("applyCustomArtDyes")]
+	public bool? ApplyCustomArtDyes { get; set; }
 
-		[JsonProperty("artDyeChannels")]
-		public Destiny.Definitions.DestinyArtDyeReference[] ArtDyeChannels { get; set; }
-	}
+	/// <summary>
+	/// The Art Dye Channels that apply to this equipment slot.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("artDyeChannels")]
+	public global::BungieNet.Destiny.Definitions.DestinyArtDyeReference[] ArtDyeChannels { get; set; }
 }

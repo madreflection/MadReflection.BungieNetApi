@@ -7,56 +7,98 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Responses;
 
-namespace BungieNet.Destiny.Responses
+public partial class DestinyProfileUserInfoCard
 {
-	public partial class DestinyProfileUserInfoCard
-	{
-		[JsonProperty("dateLastPlayed")]
-		public DateTime DateLastPlayed { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateLastPlayed")]
+	public global::System.DateTime? DateLastPlayed { get; set; }
 
-		[JsonProperty("isOverridden")]
-		public bool IsOverridden { get; set; }
+	/// <summary>
+	/// If this profile is being overridden/obscured by Cross Save, this will be set to true. We will still return the profile for display purposes where users need to know the info: it is up to any given area of the app/site to determine if this profile should still be shown.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isOverridden")]
+	public bool? IsOverridden { get; set; }
 
-		[JsonProperty("isCrossSavePrimary")]
-		public bool IsCrossSavePrimary { get; set; }
+	/// <summary>
+	/// If true, this account is hooked up as the "Primary" cross save account for one or more platforms.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isCrossSavePrimary")]
+	public bool? IsCrossSavePrimary { get; set; }
 
-		[JsonProperty("platformSilver")]
-		public Destiny.Components.Inventory.DestinyPlatformSilverComponent PlatformSilver { get; set; }
+	/// <summary>
+	/// This is the silver available on this Profile across any platforms on which they have purchased silver.
+	///  This is only available if you are requesting yourself.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("platformSilver")]
+	public global::BungieNet.Destiny.Components.Inventory.DestinyPlatformSilverComponent PlatformSilver { get; set; }
 
-		[JsonProperty("unpairedGameVersions")]
-		public UnpairedGameVersions? UnpairedGameVersions { get; set; }
+	/// <summary>
+	/// If this profile is not in a cross save pairing, this will return the game versions that we believe this profile has access to.
+	///  For the time being, we will not return this information for any membership that is in a cross save pairing. The gist is that, once the pairing occurs, we do not currently have a consistent way to get that information for the profile's original Platform, and thus gameVersions would be too inconsistent (based on the last platform they happened to play on) for the info to be useful.
+	///  If we ever can get this data, this field will be deprecated and replaced with data on the DestinyLinkedProfileResponse itself, with game versions per linked Platform. But since we can't get that, we have this as a stop-gap measure for getting the data in the only situation that we currently need it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("unpairedGameVersions")]
+	public global::BungieNet.Destiny.DestinyGameVersions UnpairedGameVersions { get; set; }
 
-		[JsonProperty("supplementalDisplayName")]
-		public string SupplementalDisplayName { get; set; }
+	/// <summary>
+	/// A platform specific additional display name - ex: psn Real Name, bnet Unique Name, etc.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("supplementalDisplayName")]
+	public string SupplementalDisplayName { get; set; }
 
-		[JsonProperty("iconPath")]
-		public string IconPath { get; set; }
+	/// <summary>
+	/// URL the Icon if available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconPath")]
+	public string IconPath { get; set; }
 
-		[JsonProperty("crossSaveOverride")]
-		public BungieMembershipType CrossSaveOverride { get; set; }
+	/// <summary>
+	/// If there is a cross save override in effect, this value will tell you the type that is overridding this one.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("crossSaveOverride")]
+	public global::BungieNet.BungieMembershipType CrossSaveOverride { get; set; }
 
-		[JsonProperty("applicableMembershipTypes")]
-		public BungieMembershipType[] ApplicableMembershipTypes { get; set; }
+	/// <summary>
+	/// The list of Membership Types indicating the platforms on which this Membership can be used.
+	///  Not in Cross Save = its original membership type. Cross Save Primary = Any membership types it is overridding, and its original membership type Cross Save Overridden = Empty list
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("applicableMembershipTypes")]
+	public global::BungieNet.BungieMembershipType[] ApplicableMembershipTypes { get; set; }
 
-		[JsonProperty("isPublic")]
-		public bool IsPublic { get; set; }
+	/// <summary>
+	/// If True, this is a public user membership.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublic")]
+	public bool? IsPublic { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
+	/// <summary>
+	/// Type of the membership. Not necessarily the native type.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 
-		[JsonProperty("membershipId")]
-		public long MembershipId { get; set; }
+	/// <summary>
+	/// Membership ID as they user is known in the Accounts service
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipId")]
+	public long? MembershipId { get; set; }
 
-		[JsonProperty("displayName")]
-		public string DisplayName { get; set; }
+	/// <summary>
+	/// Display Name the player has chosen for themselves. The display name is optional when the data type is used as input to a platform API.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
+	public string DisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayName")]
-		public string BungieGlobalDisplayName { get; set; }
+	/// <summary>
+	/// The bungie global display name, if set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayName")]
+	public string BungieGlobalDisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayNameCode")]
-		public short? BungieGlobalDisplayNameCode { get; set; }
-	}
+	/// <summary>
+	/// The bungie global display name code, if set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayNameCode")]
+	public short? BungieGlobalDisplayNameCode { get; set; }
 }

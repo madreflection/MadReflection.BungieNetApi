@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Presentation;
 
-namespace BungieNet.Destiny.Definitions.Presentation
+public partial class DestinyPresentationNodeChildEntry
 {
-	public partial class DestinyPresentationNodeChildEntry
-	{
-		[JsonProperty("presentationNodeHash")]
-		public uint PresentationNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodeHash")]
+	public uint? PresentationNodeHash { get; set; }
 
-		[JsonProperty("nodeDisplayPriority")]
-		public uint NodeDisplayPriority { get; set; }
-	}
+	/// <summary>
+	/// Use this value to sort the presentation node children in ascending order.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("nodeDisplayPriority")]
+	public uint? NodeDisplayPriority { get; set; }
 }

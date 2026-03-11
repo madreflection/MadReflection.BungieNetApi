@@ -7,18 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Represent a set of material requirements: Items that either need to be owned or need to be consumed in order to perform an action.
+/// A variety of other entities refer to these as gatekeepers and payments for actions that can be performed in game.
+/// </summary>
+public partial class DestinyMaterialRequirementSetDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Represent a set of material requirements: Items that either need to be owned or need to be consumed in order to perform an action.
-	/// A variety of other entities refer to these as gatekeepers and payments for actions that can be performed in game.
+	/// The list of all materials that are required.
 	/// </summary>
-	public partial class DestinyMaterialRequirementSetDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("materials")]
-		public Destiny.Definitions.DestinyMaterialRequirement[] Materials { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("materials")]
+	public global::BungieNet.Destiny.Definitions.DestinyMaterialRequirement[] Materials { get; set; }
 }

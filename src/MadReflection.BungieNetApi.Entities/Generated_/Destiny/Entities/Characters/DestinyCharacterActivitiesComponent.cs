@@ -7,41 +7,82 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Characters;
 
-namespace BungieNet.Destiny.Entities.Characters
+/// <summary>
+/// This component holds activity data for a character. It will tell you about the character's current activity status, as well as activities that are available to the user.
+/// </summary>
+public partial class DestinyCharacterActivitiesComponent
 {
 	/// <summary>
-	/// This component holds activity data for a character. It will tell you about the character's current activity status, as well as activities that are available to the user.
+	/// The last date that the user started playing an activity.
 	/// </summary>
-	public partial class DestinyCharacterActivitiesComponent
-	{
-		[JsonProperty("dateActivityStarted")]
-		public DateTime DateActivityStarted { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateActivityStarted")]
+	public global::System.DateTime? DateActivityStarted { get; set; }
 
-		[JsonProperty("availableActivities")]
-		public Destiny.DestinyActivity[] AvailableActivities { get; set; }
+	/// <summary>
+	/// The list of activities that the user can play.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("availableActivities")]
+	public global::BungieNet.Destiny.DestinyActivity[] AvailableActivities { get; set; }
 
-		[JsonProperty("currentActivityHash")]
-		public uint CurrentActivityHash { get; set; }
+	/// <summary>
+	/// The list of activity interactables that the player can interact with.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("availableActivityInteractables")]
+	public global::BungieNet.Destiny.Definitions.FireteamFinder.DestinyActivityInteractableReference[] AvailableActivityInteractables { get; set; }
 
-		[JsonProperty("currentActivityModeHash")]
-		public uint CurrentActivityModeHash { get; set; }
+	/// <summary>
+	/// The activity difficulty tier states for this character.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("difficultyTierCollections")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.DestinyActivityDifficultyTierCollectionComponent> DifficultyTierCollections { get; set; }
 
-		[JsonProperty("currentActivityModeType")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType? CurrentActivityModeType { get; set; }
+	/// <summary>
+	/// The selectable activity skulls states for this character.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("selectableSkullCollections")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.DestinyActivitySelectableSkullCollectionComponent> SelectableSkullCollections { get; set; }
 
-		[JsonProperty("currentActivityModeHashes")]
-		public uint[] CurrentActivityModeHashes { get; set; }
+	/// <summary>
+	/// If the user is in an activity, this will be the hash of the Activity being played. Note that you must combine this info with currentActivityModeHash to get a real picture of what the user is doing right now. For instance, PVP "Activities" are just maps: it's the ActivityMode that determines what type of PVP game they're playing.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentActivityHash")]
+	public uint? CurrentActivityHash { get; set; }
 
-		[JsonProperty("currentActivityModeTypes")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] CurrentActivityModeTypes { get; set; }
+	/// <summary>
+	/// If the user is in an activity, this will be the hash of the activity mode being played. Combine with currentActivityHash to give a person a full picture of what they're doing right now.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentActivityModeHash")]
+	public uint? CurrentActivityModeHash { get; set; }
 
-		[JsonProperty("currentPlaylistActivityHash")]
-		public uint? CurrentPlaylistActivityHash { get; set; }
+	/// <summary>
+	/// And the current activity's most specific mode type, if it can be found.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentActivityModeType")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType CurrentActivityModeType { get; set; }
 
-		[JsonProperty("lastCompletedStoryHash")]
-		public uint LastCompletedStoryHash { get; set; }
-	}
+	/// <summary>
+	/// If the user is in an activity, this will be the hashes of the DestinyActivityModeDefinition being played. Combine with currentActivityHash to give a person a full picture of what they're doing right now.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentActivityModeHashes")]
+	public uint[] CurrentActivityModeHashes { get; set; }
+
+	/// <summary>
+	/// All Activity Modes that apply to the current activity being played, in enum form.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentActivityModeTypes")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] CurrentActivityModeTypes { get; set; }
+
+	/// <summary>
+	/// If the user is in a playlist, this is the hash identifier for the playlist that they chose.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentPlaylistActivityHash")]
+	public uint? CurrentPlaylistActivityHash { get; set; }
+
+	/// <summary>
+	/// This will have the activity hash of the last completed story/campaign mission, in case you care about that.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastCompletedStoryHash")]
+	public uint? LastCompletedStoryHash { get; set; }
 }

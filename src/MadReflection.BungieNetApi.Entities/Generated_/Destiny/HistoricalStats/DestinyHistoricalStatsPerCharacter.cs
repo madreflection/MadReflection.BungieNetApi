@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalStatsPerCharacter
 {
-	public partial class DestinyHistoricalStatsPerCharacter
-	{
-		[JsonProperty("characterId")]
-		public long CharacterId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 
-		[JsonProperty("deleted")]
-		public bool Deleted { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("deleted")]
+	public bool? Deleted { get; set; }
 
-		[JsonProperty("results")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod> Results { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("results")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod> Results { get; set; }
 
-		[JsonProperty("merged")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod Merged { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("merged")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod Merged { get; set; }
 }

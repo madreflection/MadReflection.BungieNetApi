@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalStatsAccountResult
 {
-	public partial class DestinyHistoricalStatsAccountResult
-	{
-		[JsonProperty("mergedDeletedCharacters")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsWithMerged MergedDeletedCharacters { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("mergedDeletedCharacters")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsWithMerged MergedDeletedCharacters { get; set; }
 
-		[JsonProperty("mergedAllCharacters")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsWithMerged MergedAllCharacters { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("mergedAllCharacters")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsWithMerged MergedAllCharacters { get; set; }
 
-		[JsonProperty("characters")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsPerCharacter[] Characters { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("characters")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsPerCharacter[] Characters { get; set; }
 }

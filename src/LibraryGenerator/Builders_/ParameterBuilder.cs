@@ -1,4 +1,6 @@
-﻿namespace LibraryGenerator;
+﻿using Microsoft.OpenApi;
+
+namespace LibraryGenerator;
 
 public class ParameterBuilder : Builder
 {
@@ -8,12 +10,13 @@ public class ParameterBuilder : Builder
 	}
 
 
-	public BuilderParameterLocation Location { get; set; }
-
 	public TypeReference Type { get; set; }
+
+	public ParameterLocation Location { get; set; }
 
 	public bool IsParams { get; set; }
 
+	[Obsolete("Wrong responsibility.", true)]
 	public string StringExpression
 	{
 		get
@@ -22,18 +25,23 @@ public class ParameterBuilder : Builder
 
 			if (parameterType.Type is not null)
 			{
-				if (parameterType.Type == typeof(bool))
-					return $"{Name}.ToString().ToLower()";
+				if (parameterType.Type.IsArray)
+				{
+
+				}
+
+				if (parameterType.Type.IsPrimative)
+					return Name;
 
 				if (parameterType.Type == typeof(string))
 				{
-					if (Location == BuilderParameterLocation.Query)
+					if (Location == ParameterLocation.Query)
 						return $"({Name} ?? \"\")";
 
 					return Name;
 				}
 
-				if (!parameterType.Type.IsValueType && Location == BuilderParameterLocation.Query)
+				if (!parameterType.Type.IsValueType && Location == ParameterLocation.Query)
 					return $"({Name}?.ToString() ?? \"\")";
 
 				return Name + ".ToString()";
@@ -42,11 +50,12 @@ public class ParameterBuilder : Builder
 			if (parameterType.TypeBuilder is TypeBuilder typeBuilder)
 			{
 				if (typeBuilder is EnumBuilder enumBuilder)
-					return $"(({Util.GetEnumUnderlyingTypeKeyword(enumBuilder.UnderlyingType)}){Name}).ToString()";
+					//return $"(({Util.GetEnumUnderlyingTypeKeyword(enumBuilder.UnderlyingType)}){Name})";
+					return $"{Name}";
 
 				if (typeBuilder is ClassBuilder classBuilder)
 				{
-					if (Location == BuilderParameterLocation.Query)
+					if (Location == ParameterLocation.Query)
 						return $"({Name}?.ToString())";
 
 					return $"{Name}.ToString()";
@@ -55,13 +64,13 @@ public class ParameterBuilder : Builder
 				if (typeBuilder is ArrayBuilder arrayBuilder)
 					return $"string.Join(\",\", {Name})";
 
-				throw new System.Exception("What happened?!");
+				throw new Exception("What happened?!");
 			}
 
 			if (parameterType.JsonPath is not null)
-				throw new System.Exception("What happened?!");
+				throw new Exception("What happened?!");
 
-			throw new System.Exception("What happened?!");
+			throw new Exception("What happened?!");
 		}
 	}
 }

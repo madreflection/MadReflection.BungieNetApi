@@ -7,50 +7,52 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public partial class PostSearchResponse
 {
-	public partial class PostSearchResponse
-	{
-		[JsonProperty("relatedPosts")]
-		public Forum.PostResponse[] RelatedPosts { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("relatedPosts")]
+	public global::BungieNet.Forum.PostResponse[] RelatedPosts { get; set; }
 
-		[JsonProperty("authors")]
-		public User.GeneralUser[] Authors { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("authors")]
+	public global::BungieNet.User.GeneralUser[] Authors { get; set; }
 
-		[JsonProperty("groups")]
-		public GroupsV2.GroupResponse[] Groups { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groups")]
+	public global::BungieNet.GroupsV2.GroupResponse[] Groups { get; set; }
 
-		[JsonProperty("searchedTags")]
-		public Tags.Models.Contracts.TagResponse[] SearchedTags { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("searchedTags")]
+	public global::BungieNet.Tags.Models.Contracts.TagResponse[] SearchedTags { get; set; }
 
-		[JsonProperty("polls")]
-		public Forum.PollResponse[] Polls { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("polls")]
+	public global::BungieNet.Forum.PollResponse[] Polls { get; set; }
 
-		[JsonProperty("recruitmentDetails")]
-		public Forum.ForumRecruitmentDetail[] RecruitmentDetails { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("recruitmentDetails")]
+	public global::BungieNet.Forum.ForumRecruitmentDetail[] RecruitmentDetails { get; set; }
 
-		[JsonProperty("availablePages")]
-		public int? AvailablePages { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("availablePages")]
+	public int? AvailablePages { get; set; }
 
-		[JsonProperty("results")]
-		public Forum.PostResponse[] Results { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("results")]
+	public global::BungieNet.Forum.PostResponse[] Results { get; set; }
 
-		[JsonProperty("totalResults")]
-		public int TotalResults { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("totalResults")]
+	public int? TotalResults { get; set; }
 
-		[JsonProperty("hasMore")]
-		public bool HasMore { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasMore")]
+	public bool? HasMore { get; set; }
 
-		[JsonProperty("query")]
-		public Queries.PagedQuery Query { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("query")]
+	public global::BungieNet.Queries.PagedQuery Query { get; set; }
 
-		[JsonProperty("replacementContinuationToken")]
-		public string ReplacementContinuationToken { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("replacementContinuationToken")]
+	public string ReplacementContinuationToken { get; set; }
 
-		[JsonProperty("useTotalResults")]
-		public bool UseTotalResults { get; set; }
-	}
+	/// <summary>
+	/// If useTotalResults is true, then totalResults represents an accurate count.
+	/// If False, it does not, and may be estimated/only the size of the current page.
+	/// Either way, you should probably always only trust hasMore.
+	/// This is a long-held historical throwback to when we used to do paging with known total results. Those queries toasted our database, and we were left to hastily alter our endpoints and create backward- compatible shims, of which useTotalResults is one.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("useTotalResults")]
+	public bool? UseTotalResults { get; set; }
 }

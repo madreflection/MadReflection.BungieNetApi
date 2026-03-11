@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum ForumRecruitmentIntensityLabel : byte
 {
-	public enum ForumRecruitmentIntensityLabel : byte
-	{
-		None = 0,
+	None = 0,
 
-		Casual = 1,
+	Casual = 1,
 
-		Professional = 2
-	}
+	Professional = 2
 }

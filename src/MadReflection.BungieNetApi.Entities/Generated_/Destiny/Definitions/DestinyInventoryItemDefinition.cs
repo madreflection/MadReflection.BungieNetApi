@@ -7,198 +7,413 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// So much of what you see in Destiny is actually an Item used in a new and creative way. This is the definition for Items in Destiny, which started off as just entities that could exist in your Inventory but ended up being the backing data for so much more: quests, reward previews, slots, and subclasses.
+/// In practice, you will want to associate this data with "live" item data from a Bungie.Net Platform call: these definitions describe the item in generic, non-instanced terms: but an actual instance of an item can vary widely from these generic definitions.
+/// </summary>
+public partial class DestinyInventoryItemDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// So much of what you see in Destiny is actually an Item used in a new and creative way. This is the definition for Items in Destiny, which started off as just entities that could exist in your Inventory but ended up being the backing data for so much more: quests, reward previews, slots, and subclasses.
-	/// In practice, you will want to associate this data with "live" item data from a Bungie.Net Platform call: these definitions describe the item in generic, non-instanced terms: but an actual instance of an item can vary widely from these generic definitions.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyInventoryItemDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("tooltipNotifications")]
-		public Destiny.Definitions.DestinyItemTooltipNotification[] TooltipNotifications { get; set; }
+	/// <summary>
+	/// Tooltips that only come up conditionally for the item. Check the live data DestinyItemComponent.tooltipNotificationIndexes property for which of these should be shown at runtime.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tooltipNotifications")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemTooltipNotification[] TooltipNotifications { get; set; }
 
-		[JsonProperty("collectibleHash")]
-		public uint? CollectibleHash { get; set; }
+	/// <summary>
+	/// If this item has a collectible related to it, this is the hash identifier of that collectible entry.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectibleHash")]
+	public uint? CollectibleHash { get; set; }
 
-		[JsonProperty("iconWatermark")]
-		public string IconWatermark { get; set; }
+	/// <summary>
+	/// If available, this is the original 'active' release watermark overlay for the icon. If the item has different versions, this can be overridden by the 'display version watermark icon' from the 'quality' block. Alternatively, if there is no watermark for the version, and the item version has a power cap below the current season power cap, this can be overridden by the iconWatermarkShelved property.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconWatermark")]
+	public string IconWatermark { get; set; }
 
-		[JsonProperty("iconWatermarkShelved")]
-		public string IconWatermarkShelved { get; set; }
+	/// <summary>
+	/// If available, this is the 'shelved' release watermark overlay for the icon. If the item version has a power cap below the current season power cap, it can be treated as 'shelved', and should be shown with this 'shelved' watermark overlay.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconWatermarkShelved")]
+	public string IconWatermarkShelved { get; set; }
 
-		[JsonProperty("secondaryIcon")]
-		public string SecondaryIcon { get; set; }
+	/// <summary>
+	/// This is the active watermark for the item if it is currently Featured in-game. Clients should use the isFeaturedItem boolean to decide whether or not to show this as opposed to iconWatermark.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconWatermarkFeatured")]
+	public string IconWatermarkFeatured { get; set; }
 
-		[JsonProperty("secondaryOverlay")]
-		public string SecondaryOverlay { get; set; }
+	/// <summary>
+	/// A secondary icon associated with the item. Currently this is used in very context specific applications, such as Emblem Nameplates.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("secondaryIcon")]
+	public string SecondaryIcon { get; set; }
 
-		[JsonProperty("secondarySpecial")]
-		public string SecondarySpecial { get; set; }
+	/// <summary>
+	/// Pulled from the secondary icon, this is the "secondary background" of the secondary icon. Confusing? Sure, that's why I call it "overlay" here: because as far as it's been used thus far, it has been for an optional overlay image. We'll see if that holds up, but at least for now it explains what this image is a bit better.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("secondaryOverlay")]
+	public string SecondaryOverlay { get; set; }
 
-		[JsonProperty("backgroundColor")]
-		public Destiny.Misc.DestinyColor BackgroundColor { get; set; }
+	/// <summary>
+	/// Pulled from the Secondary Icon, this is the "special" background for the item. For Emblems, this is the background image used on the Details view: but it need not be limited to that for other types of items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("secondarySpecial")]
+	public string SecondarySpecial { get; set; }
 
-		[JsonProperty("screenshot")]
-		public string Screenshot { get; set; }
+	/// <summary>
+	/// Sometimes, an item will have a background color. Most notably this occurs with Emblems, who use the Background Color for small character nameplates such as the "friends" view you see in-game. There are almost certainly other items that have background color as well, though I have not bothered to investigate what items have it nor what purposes they serve: use it as you will.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("backgroundColor")]
+	public global::BungieNet.Destiny.Misc.DestinyColor BackgroundColor { get; set; }
 
-		[JsonProperty("itemTypeDisplayName")]
-		public string ItemTypeDisplayName { get; set; }
+	/// <summary>
+	/// Whether or not this item is currently featured in the game, giving it a special watermark
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isFeaturedItem")]
+	public bool? IsFeaturedItem { get; set; }
 
-		[JsonProperty("flavorText")]
-		public string FlavorText { get; set; }
+	/// <summary>
+	/// Whether or not this item is holofoil, which has special icon treatment and in-game appearance.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isHolofoil")]
+	public bool? IsHolofoil { get; set; }
 
-		[JsonProperty("uiItemDisplayStyle")]
-		public string UIItemDisplayStyle { get; set; }
+	/// <summary>
+	/// Whether or not this item is adept, which has increased stats and/or perks.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isAdept")]
+	public bool? IsAdept { get; set; }
 
-		[JsonProperty("itemTypeAndTierDisplayName")]
-		public string ItemTypeAndTierDisplayName { get; set; }
+	/// <summary>
+	/// If we were able to acquire an in-game screenshot for the item, the path to that screenshot will be returned here. Note that not all items have screenshots: particularly not any non-equippable items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("screenshot")]
+	public string Screenshot { get; set; }
 
-		[JsonProperty("displaySource")]
-		public string DisplaySource { get; set; }
+	/// <summary>
+	/// The localized title/name of the item's type. This can be whatever the designers want, and has no guarantee of consistency between items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemTypeDisplayName")]
+	public string ItemTypeDisplayName { get; set; }
 
-		[JsonProperty("tooltipStyle")]
-		public string TooltipStyle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("flavorText")]
+	public string FlavorText { get; set; }
 
-		[JsonProperty("action")]
-		public Destiny.Definitions.DestinyItemActionBlockDefinition Action { get; set; }
+	/// <summary>
+	/// A string identifier that the game's UI uses to determine how the item should be rendered in inventory screens and the like. This could really be anything - at the moment, we don't have the time to really breakdown and maintain all the possible strings this could be, partly because new ones could be added ad hoc. But if you want to use it to dictate your own UI, or look for items with a certain display style, go for it!
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("uiItemDisplayStyle")]
+	public string UIItemDisplayStyle { get; set; }
 
-		[JsonProperty("crafting")]
-		public Destiny.Definitions.DestinyItemCraftingBlockDefinition Crafting { get; set; }
+	/// <summary>
+	/// It became a common enough pattern in our UI to show Item Type and Tier combined into a single localized string that I'm just going to go ahead and start pre-creating these for items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemTypeAndTierDisplayName")]
+	public string ItemTypeAndTierDisplayName { get; set; }
 
-		[JsonProperty("inventory")]
-		public Destiny.Definitions.DestinyItemInventoryBlockDefinition Inventory { get; set; }
+	/// <summary>
+	/// In theory, it is a localized string telling you about how you can find the item. I really wish this was more consistent. Many times, it has nothing. Sometimes, it's instead a more narrative-forward description of the item. Which is cool, and I wish all properties had that data, but it should really be its own property.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displaySource")]
+	public string DisplaySource { get; set; }
 
-		[JsonProperty("setData")]
-		public Destiny.Definitions.DestinyItemSetBlockDefinition SetData { get; set; }
+	/// <summary>
+	/// An identifier that the game UI uses to determine what type of tooltip to show for the item. These have no corresponding definitions that BNet can link to: so it'll be up to you to interpret and display your UI differently according to these styles (or ignore it).
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tooltipStyle")]
+	public string TooltipStyle { get; set; }
 
-		[JsonProperty("stats")]
-		public Destiny.Definitions.DestinyItemStatBlockDefinition Stats { get; set; }
+	/// <summary>
+	/// If the item can be "used", this block will be non-null, and will have data related to the action performed when using the item. (Guess what? 99% of the time, this action is "dismantle". Shocker)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("action")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemActionBlockDefinition Action { get; set; }
 
-		[JsonProperty("emblemObjectiveHash")]
-		public uint? EmblemObjectiveHash { get; set; }
+	/// <summary>
+	/// Recipe items will have relevant crafting information available here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("crafting")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemCraftingBlockDefinition Crafting { get; set; }
 
-		[JsonProperty("equippingBlock")]
-		public Destiny.Definitions.DestinyEquippingBlockDefinition EquippingBlock { get; set; }
+	/// <summary>
+	/// If this item can exist in an inventory, this block will be non-null. In practice, every item that currently exists has one of these blocks. But note that it is not necessarily guaranteed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("inventory")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemInventoryBlockDefinition Inventory { get; set; }
 
-		[JsonProperty("translationBlock")]
-		public Destiny.Definitions.DestinyItemTranslationBlockDefinition TranslationBlock { get; set; }
+	/// <summary>
+	/// If this item is a quest, this block will be non-null. In practice, I wish I had called this the Quest block, but at the time it wasn't clear to me whether it would end up being used for purposes other than quests. It will contain data about the steps in the quest, and mechanics we can use for displaying and tracking the quest.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("setData")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemSetBlockDefinition SetData { get; set; }
 
-		[JsonProperty("preview")]
-		public Destiny.Definitions.DestinyItemPreviewBlockDefinition Preview { get; set; }
+	/// <summary>
+	/// If this item can have stats (such as a weapon, armor, or vehicle), this block will be non-null and populated with the stats found on the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stats")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemStatBlockDefinition Stats { get; set; }
 
-		[JsonProperty("quality")]
-		public Destiny.Definitions.DestinyItemQualityBlockDefinition Quality { get; set; }
+	/// <summary>
+	/// If the item is an emblem that has a special Objective attached to it - for instance, if the emblem tracks PVP Kills, or what-have-you. This is a bit different from, for example, the Vanguard Kill Tracker mod, which pipes data into the "art channel". When I get some time, I would like to standardize these so you can get at the values they expose without having to care about what they're being used for and how they are wired up, but for now here's the raw data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("emblemObjectiveHash")]
+	public uint? EmblemObjectiveHash { get; set; }
 
-		[JsonProperty("value")]
-		public Destiny.Definitions.DestinyItemValueBlockDefinition Value { get; set; }
+	/// <summary>
+	/// If this item can be equipped, this block will be non-null and will be populated with the conditions under which it can be equipped.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("equippingBlock")]
+	public global::BungieNet.Destiny.Definitions.DestinyEquippingBlockDefinition EquippingBlock { get; set; }
 
-		[JsonProperty("sourceData")]
-		public Destiny.Definitions.DestinyItemSourceBlockDefinition SourceData { get; set; }
+	/// <summary>
+	/// If this item can be rendered, this block will be non-null and will be populated with rendering information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("translationBlock")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemTranslationBlockDefinition TranslationBlock { get; set; }
 
-		[JsonProperty("objectives")]
-		public Destiny.Definitions.DestinyItemObjectiveBlockDefinition Objectives { get; set; }
+	/// <summary>
+	/// If this item can be Used or Acquired to gain other items (for instance, how Eververse Boxes can be consumed to get items from the box), this block will be non-null and will give summary information for the items that can be acquired.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("preview")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemPreviewBlockDefinition Preview { get; set; }
 
-		[JsonProperty("metrics")]
-		public Destiny.Definitions.DestinyItemMetricBlockDefinition Metrics { get; set; }
+	/// <summary>
+	/// If this item can have a level or stats, this block will be non-null and will be populated with default quality (item level, "quality", and infusion) data. See the block for more details, there's often less upfront information in D2 so you'll want to be aware of how you use quality and item level on the definition level now.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("quality")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemQualityBlockDefinition Quality { get; set; }
 
-		[JsonProperty("plug")]
-		public Destiny.Definitions.Items.DestinyItemPlugDefinition Plug { get; set; }
+	/// <summary>
+	/// The conceptual "Value" of an item, if any was defined. See the DestinyItemValueBlockDefinition for more details.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemValueBlockDefinition Value { get; set; }
 
-		[JsonProperty("gearset")]
-		public Destiny.Definitions.DestinyItemGearsetBlockDefinition Gearset { get; set; }
+	/// <summary>
+	/// If this item has a known source, this block will be non-null and populated with source information. Unfortunately, at this time we are not generating sources: that is some aggressively manual work which we didn't have time for, and I'm hoping to get back to at some point in the future.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sourceData")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemSourceBlockDefinition SourceData { get; set; }
 
-		[JsonProperty("sack")]
-		public Destiny.Definitions.DestinyItemSackBlockDefinition Sack { get; set; }
+	/// <summary>
+	/// If this item has Objectives (extra tasks that can be accomplished related to the item... most frequently when the item is a Quest Step and the Objectives need to be completed to move on to the next Quest Step), this block will be non-null and the objectives defined herein.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectives")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemObjectiveBlockDefinition Objectives { get; set; }
 
-		[JsonProperty("sockets")]
-		public Destiny.Definitions.DestinyItemSocketBlockDefinition Sockets { get; set; }
+	/// <summary>
+	/// If this item has available metrics to be shown, this block will be non-null have the appropriate hashes defined.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("metrics")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemMetricBlockDefinition Metrics { get; set; }
 
-		[JsonProperty("summary")]
-		public Destiny.Definitions.DestinyItemSummaryBlockDefinition Summary { get; set; }
+	/// <summary>
+	/// If this item *is* a Plug, this will be non-null and the info defined herein. See DestinyItemPlugDefinition for more information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plug")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyItemPlugDefinition Plug { get; set; }
 
-		[JsonProperty("talentGrid")]
-		public Destiny.Definitions.DestinyItemTalentGridBlockDefinition TalentGrid { get; set; }
+	/// <summary>
+	/// If this item has related items in a "Gear Set", this will be non-null and the relationships defined herein.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("gearset")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemGearsetBlockDefinition Gearset { get; set; }
 
-		[JsonProperty("investmentStats")]
-		public Destiny.Definitions.DestinyItemInvestmentStatDefinition[] InvestmentStats { get; set; }
+	/// <summary>
+	/// If this item is a "reward sack" that can be opened to provide other items, this will be non-null and the properties of the sack contained herein.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sack")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemSackBlockDefinition Sack { get; set; }
 
-		[JsonProperty("perks")]
-		public Destiny.Definitions.DestinyItemPerkEntryDefinition[] Perks { get; set; }
+	/// <summary>
+	/// If this item has any Sockets, this will be non-null and the individual sockets on the item will be defined herein.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sockets")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemSocketBlockDefinition Sockets { get; set; }
 
-		[JsonProperty("loreHash")]
-		public uint? LoreHash { get; set; }
+	/// <summary>
+	/// Summary data about the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("summary")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemSummaryBlockDefinition Summary { get; set; }
 
-		[JsonProperty("summaryItemHash")]
-		public uint? SummaryItemHash { get; set; }
+	/// <summary>
+	/// If the item has a Talent Grid, this will be non-null and the properties of the grid defined herein. Note that, while many items still have talent grids, the only ones with meaningful Nodes still on them will be Subclass/"Build" items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("talentGrid")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemTalentGridBlockDefinition TalentGrid { get; set; }
 
-		[JsonProperty("animations")]
-		public Destiny.Definitions.Animations.DestinyAnimationReference[] Animations { get; set; }
+	/// <summary>
+	/// If the item has stats, this block will be defined. It has the "raw" investment stats for the item. These investment stats don't take into account the ways that the items can spawn, nor do they take into account any Stat Group transformations. I have retained them for debugging purposes, but I do not know how useful people will find them.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("investmentStats")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemInvestmentStatDefinition[] InvestmentStats { get; set; }
 
-		[JsonProperty("allowActions")]
-		public bool AllowActions { get; set; }
+	/// <summary>
+	/// If the item has any *intrinsic* Perks (Perks that it will provide regardless of Sockets, Talent Grid, and other transitory state), they will be defined here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("perks")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemPerkEntryDefinition[] Perks { get; set; }
 
-		[JsonProperty("links")]
-		public Links.HyperlinkReference[] Links { get; set; }
+	/// <summary>
+	/// If the item has any related Lore (DestinyLoreDefinition), this will be the hash identifier you can use to look up the lore definition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("loreHash")]
+	public uint? LoreHash { get; set; }
 
-		[JsonProperty("doesPostmasterPullHaveSideEffects")]
-		public bool DoesPostmasterPullHaveSideEffects { get; set; }
+	/// <summary>
+	/// There are times when the game will show you a "summary/vague" version of an item - such as a description of its type represented as a DestinyInventoryItemDefinition - rather than display the item itself.
+	/// This happens sometimes when summarizing possible rewards in a tooltip. This is the item displayed instead, if it exists.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("summaryItemHash")]
+	public uint? SummaryItemHash { get; set; }
 
-		[JsonProperty("nonTransferrable")]
-		public bool NonTransferrable { get; set; }
+	/// <summary>
+	/// If any animations were extracted from game content for this item, these will be the definitions of those animations.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("animations")]
+	public global::BungieNet.Destiny.Definitions.Animations.DestinyAnimationReference[] Animations { get; set; }
 
-		[JsonProperty("itemCategoryHashes")]
-		public uint[] ItemCategoryHashes { get; set; }
+	/// <summary>
+	/// BNet may forbid the execution of actions on this item via the API. If that is occurring, allowActions will be set to false.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowActions")]
+	public bool? AllowActions { get; set; }
 
-		[JsonProperty("specialItemType")]
-		public Destiny.SpecialItemType SpecialItemType { get; set; }
+	/// <summary>
+	/// If we added any help or informational URLs about this item, these will be those links.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("links")]
+	public global::BungieNet.Links.HyperlinkReference[] Links { get; set; }
 
-		[JsonProperty("itemType")]
-		public Destiny.DestinyItemType ItemType { get; set; }
+	/// <summary>
+	/// The boolean will indicate to us (and you!) whether something *could* happen when you transfer this item from the Postmaster that might be considered a "destructive" action.
+	/// It is not feasible currently to tell you (or ourelves!) in a consistent way whether this *will* actually cause a destructive action, so we are playing it safe: if it has the potential to do so, we will not allow it to be transferred from the Postmaster by default. You will need to check for this flag before transferring an item from the Postmaster, or else you'll end up receiving an error.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("doesPostmasterPullHaveSideEffects")]
+	public bool? DoesPostmasterPullHaveSideEffects { get; set; }
 
-		[JsonProperty("itemSubType")]
-		public Destiny.DestinyItemSubType ItemSubType { get; set; }
+	/// <summary>
+	/// The intrinsic transferability of an item.
+	/// I hate that this boolean is negative - but there's a reason.
+	/// Just because an item is intrinsically transferrable doesn't mean that it can be transferred, and we don't want to imply that this is the only source of that transferability.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("nonTransferrable")]
+	public bool? NonTransferrable { get; set; }
 
-		[JsonProperty("classType")]
-		public Destiny.DestinyClass ClassType { get; set; }
+	/// <summary>
+	/// BNet attempts to make a more formal definition of item "Categories", as defined by DestinyItemCategoryDefinition. This is a list of all Categories that we were able to algorithmically determine that this item is a member of. (for instance, that it's a "Weapon", that it's an "Auto Rifle", etc...)
+	/// The algorithm for these is, unfortunately, volatile. If you believe you see a miscategorized item, please let us know on the Bungie API forums.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemCategoryHashes")]
+	public uint[] ItemCategoryHashes { get; set; }
 
-		[JsonProperty("breakerType")]
-		public Destiny.DestinyBreakerType BreakerType { get; set; }
+	/// <summary>
+	/// In Destiny 1, we identified some items as having particular categories that we'd like to know about for various internal logic purposes. These are defined in SpecialItemType, and while these days the itemCategoryHashes are the preferred way of identifying types, we have retained this enum for its convenience.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("specialItemType")]
+	public global::BungieNet.Destiny.SpecialItemType SpecialItemType { get; set; }
 
-		[JsonProperty("breakerTypeHash")]
-		public uint? BreakerTypeHash { get; set; }
+	/// <summary>
+	/// A value indicating the "base" the of the item. This enum is a useful but dramatic oversimplification of what it means for an item to have a "Type". Still, it's handy in many situations.
+	/// itemCategoryHashes are the preferred way of identifying types, we have retained this enum for its convenience.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemType")]
+	public global::BungieNet.Destiny.DestinyItemType ItemType { get; set; }
 
-		[JsonProperty("equippable")]
-		public bool Equippable { get; set; }
+	/// <summary>
+	/// A value indicating the "sub-type" of the item. For instance, where an item might have an itemType value "Weapon", this will be something more specific like "Auto Rifle".
+	/// itemCategoryHashes are the preferred way of identifying types, we have retained this enum for its convenience.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemSubType")]
+	public global::BungieNet.Destiny.DestinyItemSubType ItemSubType { get; set; }
 
-		[JsonProperty("damageTypeHashes")]
-		public uint[] DamageTypeHashes { get; set; }
+	/// <summary>
+	/// We run a similarly weak-sauce algorithm to try and determine whether an item is restricted to a specific class. If we find it to be restricted in such a way, we set this classType property to match the class' enumeration value so that users can easily identify class restricted items.
+	/// If you see a mis-classed item, please inform the developers in the Bungie API forum.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("classType")]
+	public global::BungieNet.Destiny.DestinyClass ClassType { get; set; }
 
-		[JsonProperty("damageTypes")]
-		public Destiny.DamageType[] DamageTypes { get; set; }
+	/// <summary>
+	/// Some weapons and plugs can have a "Breaker Type": a special ability that works sort of like damage type vulnerabilities. This is (almost?) always set on items by plugs.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("breakerType")]
+	public global::BungieNet.Destiny.DestinyBreakerType BreakerType { get; set; }
 
-		[JsonProperty("defaultDamageType")]
-		public Destiny.DamageType DefaultDamageType { get; set; }
+	/// <summary>
+	/// Since we also have a breaker type definition, this is the hash for that breaker type for your convenience. Whether you use the enum or hash and look up the definition depends on what's cleanest for your code.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("breakerTypeHash")]
+	public uint? BreakerTypeHash { get; set; }
 
-		[JsonProperty("defaultDamageTypeHash")]
-		public uint? DefaultDamageTypeHash { get; set; }
+	/// <summary>
+	/// If true, then you will be allowed to equip the item if you pass its other requirements.
+	/// This being false means that you cannot equip the item under any circumstances.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("equippable")]
+	public bool? Equippable { get; set; }
 
-		[JsonProperty("seasonHash")]
-		public uint? SeasonHash { get; set; }
+	/// <summary>
+	/// Theoretically, an item can have many possible damage types. In *practice*, this is not true, but just in case weapons start being made that have multiple (for instance, an item where a socket has reusable plugs for every possible damage type that you can choose from freely), this field will return all of the possible damage types that are available to the weapon by default.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("damageTypeHashes")]
+	public uint[] DamageTypeHashes { get; set; }
 
-		[JsonProperty("isWrapper")]
-		public bool IsWrapper { get; set; }
+	/// <summary>
+	/// This is the list of all damage types that we know ahead of time the item can take on. Unfortunately, this does not preclude the possibility of something funky happening to give the item a damage type that cannot be predicted beforehand: for example, if some designer decides to create arbitrary non-reusable plugs that cause damage type to change.
+	/// This damage type prediction will only use the following to determine potential damage types:
+	/// - Intrinsic perks
+	/// - Talent Node perks
+	/// - Known, reusable plugs for sockets
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("damageTypes")]
+	public global::BungieNet.Destiny.DamageType[] DamageTypes { get; set; }
 
-		[JsonProperty("traitIds")]
-		public string[] TraitIds { get; set; }
+	/// <summary>
+	/// If the item has a damage type that could be considered to be default, it will be populated here.
+	/// For various upsetting reasons, it's surprisingly cumbersome to figure this out. I hope you're happy.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultDamageType")]
+	public global::BungieNet.Destiny.DamageType DefaultDamageType { get; set; }
 
-		[JsonProperty("traitHashes")]
-		public uint[] TraitHashes { get; set; }
-	}
+	/// <summary>
+	/// Similar to defaultDamageType, but represented as the hash identifier for a DestinyDamageTypeDefinition.
+	/// I will likely regret leaving in the enumeration versions of these properties, but for now they're very convenient.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultDamageTypeHash")]
+	public uint? DefaultDamageTypeHash { get; set; }
+
+	/// <summary>
+	/// If this item is related directly to a Season of Destiny, this is the hash identifier for that season.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonHash")]
+	public uint? SeasonHash { get; set; }
+
+	/// <summary>
+	/// If true, this is a dummy vendor-wrapped item template. Items purchased from Eververse will be "wrapped" by one of these items so that we can safely provide refund capabilities before the item is "unwrapped".
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isWrapper")]
+	public bool? IsWrapper { get; set; }
+
+	/// <summary>
+	/// Traits are metadata tags applied to this item. For example: armor slot, weapon type, foundry, faction, etc. These IDs come from the game and don't map to any content, but should still be useful.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitIds")]
+	public string[] TraitIds { get; set; }
+
+	/// <summary>
+	/// These are the corresponding trait definition hashes for the entries in traitIds.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitHashes")]
+	public uint[] TraitHashes { get; set; }
 }

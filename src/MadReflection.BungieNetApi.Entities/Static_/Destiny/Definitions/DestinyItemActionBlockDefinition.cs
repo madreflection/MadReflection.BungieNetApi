@@ -1,19 +1,16 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyItemActionBlockDefinition
 {
-	partial class DestinyItemActionBlockDefinition
-	{
-		[Undocumented]
-		[JsonProperty("rewardSheetHash")]
-		public uint RewardSheetHash { get; set; }
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardSheetHash")]
+	public uint RewardSheetHash { get; set; }
 
-		[Undocumented]
-		[JsonProperty("rewardItemHash")]
-		public uint RewardItemHash { get; set; }
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardItemHash")]
+	public uint RewardItemHash { get; set; }
 
-		[Undocumented]
-		[JsonProperty("rewardSiteHash")]
-		public uint RewardSiteHash { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardSiteHash")]
+	public uint RewardSiteHash { get; set; }
 }

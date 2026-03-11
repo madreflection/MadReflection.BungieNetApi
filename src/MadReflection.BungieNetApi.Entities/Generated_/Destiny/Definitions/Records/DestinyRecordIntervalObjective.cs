@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+public partial class DestinyRecordIntervalObjective
 {
-	public partial class DestinyRecordIntervalObjective
-	{
-		[JsonProperty("intervalObjectiveHash")]
-		public uint IntervalObjectiveHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalObjectiveHash")]
+	public uint? IntervalObjectiveHash { get; set; }
 
-		[JsonProperty("intervalScoreValue")]
-		public int IntervalScoreValue { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalScoreValue")]
+	public int? IntervalScoreValue { get; set; }
 }

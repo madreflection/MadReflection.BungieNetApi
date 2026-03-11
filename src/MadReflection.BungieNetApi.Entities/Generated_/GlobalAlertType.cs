@@ -7,14 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet;
 
-namespace BungieNet
+public enum GlobalAlertType
 {
-	public enum GlobalAlertType
-	{
-		GlobalAlert = 0,
+	GlobalAlert = 0,
 
-		StreamingAlert = 1
-	}
+	StreamingAlert = 1
 }

@@ -7,56 +7,94 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// If an item can have an action performed on it (like "Dismantle"), it will be defined here if you care.
+/// </summary>
+public partial class DestinyItemActionBlockDefinition
 {
 	/// <summary>
-	/// If an item can have an action performed on it (like "Dismantle"), it will be defined here if you care.
+	/// Localized text for the verb of the action being performed.
 	/// </summary>
-	public partial class DestinyItemActionBlockDefinition
-	{
-		[JsonProperty("verbName")]
-		public string VerbName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("verbName")]
+	public string VerbName { get; set; }
 
-		[JsonProperty("verbDescription")]
-		public string VerbDescription { get; set; }
+	/// <summary>
+	/// Localized text describing the action being performed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("verbDescription")]
+	public string VerbDescription { get; set; }
 
-		[JsonProperty("isPositive")]
-		public bool IsPositive { get; set; }
+	/// <summary>
+	/// The content has this property, however it's not entirely clear how it is used.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPositive")]
+	public bool? IsPositive { get; set; }
 
-		[JsonProperty("overlayScreenName")]
-		public string OverlayScreenName { get; set; }
+	/// <summary>
+	/// If the action has an overlay screen associated with it, this is the name of that screen. Unfortunately, we cannot return the screen's data itself.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("overlayScreenName")]
+	public string OverlayScreenName { get; set; }
 
-		[JsonProperty("overlayIcon")]
-		public string OverlayIcon { get; set; }
+	/// <summary>
+	/// The icon associated with the overlay screen for the action, if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("overlayIcon")]
+	public string OverlayIcon { get; set; }
 
-		[JsonProperty("requiredCooldownSeconds")]
-		public int RequiredCooldownSeconds { get; set; }
+	/// <summary>
+	/// The number of seconds to delay before allowing this action to be performed again.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requiredCooldownSeconds")]
+	public int? RequiredCooldownSeconds { get; set; }
 
-		[JsonProperty("requiredItems")]
-		public Destiny.Definitions.DestinyItemActionRequiredItemDefinition[] RequiredItems { get; set; }
+	/// <summary>
+	/// If the action requires other items to exist or be destroyed, this is the list of those items and requirements.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requiredItems")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemActionRequiredItemDefinition[] RequiredItems { get; set; }
 
-		[JsonProperty("progressionRewards")]
-		public Destiny.Definitions.DestinyProgressionRewardDefinition[] ProgressionRewards { get; set; }
+	/// <summary>
+	/// If performing this action earns you Progression, this is the list of progressions and values granted for those progressions by performing this action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressionRewards")]
+	public global::BungieNet.Destiny.Definitions.DestinyProgressionRewardDefinition[] ProgressionRewards { get; set; }
 
-		[JsonProperty("actionTypeLabel")]
-		public string ActionTypeLabel { get; set; }
+	/// <summary>
+	/// The internal identifier for the action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionTypeLabel")]
+	public string ActionTypeLabel { get; set; }
 
-		[JsonProperty("requiredLocation")]
-		public string RequiredLocation { get; set; }
+	/// <summary>
+	/// Theoretically, an item could have a localized string for a hint about the location in which the action should be performed. In practice, no items yet have this property.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requiredLocation")]
+	public string RequiredLocation { get; set; }
 
-		[JsonProperty("requiredCooldownHash")]
-		public uint RequiredCooldownHash { get; set; }
+	/// <summary>
+	/// The identifier hash for the Cooldown associated with this action. We have not pulled this data yet for you to have more data to use for cooldowns.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requiredCooldownHash")]
+	public uint? RequiredCooldownHash { get; set; }
 
-		[JsonProperty("deleteOnAction")]
-		public bool DeleteOnAction { get; set; }
+	/// <summary>
+	/// If true, the item is deleted when the action completes.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("deleteOnAction")]
+	public bool? DeleteOnAction { get; set; }
 
-		[JsonProperty("consumeEntireStack")]
-		public bool ConsumeEntireStack { get; set; }
+	/// <summary>
+	/// If true, the entire stack is deleted when the action completes.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("consumeEntireStack")]
+	public bool? ConsumeEntireStack { get; set; }
 
-		[JsonProperty("useOnAcquire")]
-		public bool UseOnAcquire { get; set; }
-	}
+	/// <summary>
+	/// If true, this action will be performed as soon as you earn this item. Some rewards work this way, providing you a single item to pick up from a reward-granting vendor in-game and then immediately consuming itself to provide you multiple items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("useOnAcquire")]
+	public bool? UseOnAcquire { get; set; }
 }

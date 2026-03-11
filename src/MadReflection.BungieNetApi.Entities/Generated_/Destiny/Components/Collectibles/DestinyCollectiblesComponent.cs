@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Collectibles;
 
-namespace BungieNet.Destiny.Components.Collectibles
+public partial class DestinyCollectiblesComponent
 {
-	public partial class DestinyCollectiblesComponent
-	{
-		[JsonProperty("collectibles")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Components.Collectibles.DestinyCollectibleComponent> Collectibles { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectibles")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Components.Collectibles.DestinyCollectibleComponent> Collectibles { get; set; }
 
-		[JsonProperty("collectionCategoriesRootNodeHash")]
-		public uint CollectionCategoriesRootNodeHash { get; set; }
+	/// <summary>
+	/// The hash for the root presentation node definition of Collection categories.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectionCategoriesRootNodeHash")]
+	public uint? CollectionCategoriesRootNodeHash { get; set; }
 
-		[JsonProperty("collectionBadgesRootNodeHash")]
-		public uint CollectionBadgesRootNodeHash { get; set; }
-	}
+	/// <summary>
+	/// The hash for the root presentation node definition of Collection Badges.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectionBadgesRootNodeHash")]
+	public uint? CollectionBadgesRootNodeHash { get; set; }
 }

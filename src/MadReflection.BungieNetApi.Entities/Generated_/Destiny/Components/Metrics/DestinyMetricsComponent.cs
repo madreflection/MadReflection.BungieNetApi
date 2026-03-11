@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Metrics;
 
-namespace BungieNet.Destiny.Components.Metrics
+public partial class DestinyMetricsComponent
 {
-	public partial class DestinyMetricsComponent
-	{
-		[JsonProperty("metrics")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Components.Metrics.DestinyMetricComponent> Metrics { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("metrics")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Components.Metrics.DestinyMetricComponent> Metrics { get; set; }
 
-		[JsonProperty("metricsRootNodeHash")]
-		public uint MetricsRootNodeHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("metricsRootNodeHash")]
+	public uint? MetricsRootNodeHash { get; set; }
 }

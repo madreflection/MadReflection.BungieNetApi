@@ -7,18 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.Requests.Actions;
 
-namespace BungieNet.Destiny.Requests.Actions
+public enum DestinySocketArrayType
 {
-	/// <summary>
-	/// If you look in the DestinyInventoryItemDefinition's "sockets" property, you'll see that there are two types of sockets: intrinsic, and "socketEntry."
-	/// Unfortunately, because Intrinsic sockets are a whole separate array, it is no longer sufficient to know the index into that array to know which socket we're talking about. You have to know whether it's in the default "socketEntries" or if it's in the "intrinsic" list.
-	/// </summary>
-	public enum DestinySocketArrayType
-	{
-		Default = 0,
+	Default = 0,
 
-		Intrinsic = 1
-	}
+	Intrinsic = 1
 }

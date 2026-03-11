@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Compare this sackType to the sack identifier in the DestinyInventoryItemDefinition.vendorSackType property of items. If they match, show this sack with this interaction.
+/// </summary>
+public partial class DestinyVendorInteractionSackEntryDefinition
 {
-	/// <summary>
-	/// Compare this sackType to the sack identifier in the DestinyInventoryItemDefinition.vendorSackType property of items. If they match, show this sack with this interaction.
-	/// </summary>
-	public partial class DestinyVendorInteractionSackEntryDefinition
-	{
-		[JsonProperty("sackType")]
-		public uint SackType { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("sackType")]
+	public uint? SackType { get; set; }
 }

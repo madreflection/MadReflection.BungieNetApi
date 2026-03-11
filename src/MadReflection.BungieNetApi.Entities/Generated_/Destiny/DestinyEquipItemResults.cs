@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+/// <summary>
+/// The results of a bulk Equipping operation performed through the Destiny API.
+/// </summary>
+public partial class DestinyEquipItemResults
 {
-	/// <summary>
-	/// The results of a bulk Equipping operation performed through the Destiny API.
-	/// </summary>
-	public partial class DestinyEquipItemResults
-	{
-		[JsonProperty("equipResults")]
-		public Destiny.DestinyEquipItemResult[] EquipResults { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("equipResults")]
+	public global::BungieNet.Destiny.DestinyEquipItemResult[] EquipResults { get; set; }
 }

@@ -7,41 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// If a vendor can ever end up performing actions, these are the properties that will be related to those actions. I'm not going to bother documenting this yet, as it is unused and unclear if it will ever be used... but in case it is ever populated and someone finds it useful, it is defined here.
+/// </summary>
+public partial class DestinyVendorActionDefinition
 {
-	/// <summary>
-	/// If a vendor can ever end up performing actions, these are the properties that will be related to those actions. I'm not going to bother documenting this yet, as it is unused and unclear if it will ever be used... but in case it is ever populated and someone finds it useful, it is defined here.
-	/// </summary>
-	public partial class DestinyVendorActionDefinition
-	{
-		[JsonProperty("description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 
-		[JsonProperty("executeSeconds")]
-		public int ExecuteSeconds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("executeSeconds")]
+	public int? ExecuteSeconds { get; set; }
 
-		[JsonProperty("icon")]
-		public string Icon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("icon")]
+	public string Icon { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("verb")]
-		public string Verb { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("verb")]
+	public string Verb { get; set; }
 
-		[JsonProperty("isPositive")]
-		public bool IsPositive { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPositive")]
+	public bool? IsPositive { get; set; }
 
-		[JsonProperty("actionId")]
-		public string ActionId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionId")]
+	public string ActionId { get; set; }
 
-		[JsonProperty("actionHash")]
-		public uint ActionHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionHash")]
+	public uint? ActionHash { get; set; }
 
-		[JsonProperty("autoPerformAction")]
-		public bool AutoPerformAction { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("autoPerformAction")]
+	public bool? AutoPerformAction { get; set; }
 }

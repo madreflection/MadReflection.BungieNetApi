@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Interpolation;
 
-namespace BungieNet.Interpolation
+public partial class InterpolationPoint
 {
-	public partial class InterpolationPoint
-	{
-		[JsonProperty("value")]
-		public int Value { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public int? Value { get; set; }
 
-		[JsonProperty("weight")]
-		public int Weight { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("weight")]
+	public int? Weight { get; set; }
 }

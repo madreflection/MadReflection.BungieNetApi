@@ -7,20 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Responses;
 
-namespace BungieNet.Destiny.Responses
+/// <summary>
+/// Returns the detailed information about a Collectible Presentation Node and any Collectibles that are direct descendants.
+/// </summary>
+public partial class DestinyCollectibleNodeDetailResponse
 {
 	/// <summary>
-	/// Returns the detailed information about a Collectible Presentation Node and any Collectibles that are direct descendants.
+	/// COMPONENT TYPE: Collectibles
 	/// </summary>
-	public partial class DestinyCollectibleNodeDetailResponse
-	{
-		[JsonProperty("collectibles")]
-		public SingleComponentResponseOfDestinyCollectiblesComponent Collectibles { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectibles")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCollectiblesComponent Collectibles { get; set; }
 
-		[JsonProperty("collectibleItemComponents")]
-		public DestinyItemComponentSetOfuint32 CollectibleItemComponents { get; set; }
-	}
+	/// <summary>
+	/// Item components, keyed by the item hash of the items pointed at collectibles found under the requested Presentation Node.
+	/// NOTE: I had a lot of hemming and hawing about whether these should be keyed by collectible hash or item hash... but ultimately having it be keyed by item hash meant that UI that already uses DestinyItemComponentSet data wouldn't have to have a special override to do the collectible -&gt; item lookup once you delve into an item's details, and it also meant that you didn't have to remember that the Hash being used as the key for plugSets was different from the Hash being used for the other Dictionaries. As a result, using the Item Hash felt like the least crappy solution.
+	/// We may all come to regret this decision. We will see.
+	/// COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectibleItemComponents")]
+	public global::BungieNet.DestinyItemComponentSetOfuint32 CollectibleItemComponents { get; set; }
 }

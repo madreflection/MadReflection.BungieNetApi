@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupApplicationResolveState
 {
-	public enum GroupApplicationResolveState
-	{
-		Unresolved = 0,
+	Unresolved = 0,
 
-		Accepted = 1,
+	Accepted = 1,
 
-		Denied = 2,
+	Denied = 2,
 
-		Rescinded = 3
-	}
+	Rescinded = 3
 }

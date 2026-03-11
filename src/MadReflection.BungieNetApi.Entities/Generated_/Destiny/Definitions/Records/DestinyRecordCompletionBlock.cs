@@ -7,23 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+public partial class DestinyRecordCompletionBlock
 {
-	public partial class DestinyRecordCompletionBlock
-	{
-		[JsonProperty("partialCompletionObjectiveCountThreshold")]
-		public int PartialCompletionObjectiveCountThreshold { get; set; }
+	/// <summary>
+	/// The number of objectives that must be completed before the objective is considered "complete"
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("partialCompletionObjectiveCountThreshold")]
+	public int? PartialCompletionObjectiveCountThreshold { get; set; }
 
-		[JsonProperty("ScoreValue")]
-		public int ScoreValue { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ScoreValue")]
+	public int? ScoreValue { get; set; }
 
-		[JsonProperty("shouldFireToast")]
-		public bool ShouldFireToast { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("shouldFireToast")]
+	public bool? ShouldFireToast { get; set; }
 
-		[JsonProperty("toastStyle")]
-		public Destiny.DestinyRecordToastStyle ToastStyle { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("toastStyle")]
+	public global::BungieNet.Destiny.DestinyRecordToastStyle ToastStyle { get; set; }
 }

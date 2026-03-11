@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// The definition of a known, reusable plug that can be applied to a socket.
+/// </summary>
+public partial class DestinyItemSocketEntryPlugItemDefinition
 {
 	/// <summary>
-	/// The definition of a known, reusable plug that can be applied to a socket.
+	/// The hash identifier of a DestinyInventoryItemDefinition representing the plug that can be inserted.
 	/// </summary>
-	public partial class DestinyItemSocketEntryPlugItemDefinition
-	{
-		[JsonProperty("plugItemHash")]
-		public uint PlugItemHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugItemHash")]
+	public uint? PlugItemHash { get; set; }
 }

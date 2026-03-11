@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Artifacts;
 
-namespace BungieNet.Destiny.Artifacts
+public partial class DestinyArtifactCharacterScoped
 {
-	public partial class DestinyArtifactCharacterScoped
-	{
-		[JsonProperty("artifactHash")]
-		public uint ArtifactHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("artifactHash")]
+	public uint? ArtifactHash { get; set; }
 
-		[JsonProperty("pointsUsed")]
-		public int PointsUsed { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("pointsUsed")]
+	public int? PointsUsed { get; set; }
 
-		[JsonProperty("resetCount")]
-		public int ResetCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("resetCount")]
+	public int? ResetCount { get; set; }
 
-		[JsonProperty("tiers")]
-		public Destiny.Artifacts.DestinyArtifactTier[] Tiers { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("tiers")]
+	public global::BungieNet.Destiny.Artifacts.DestinyArtifactTier[] Tiers { get; set; }
 }

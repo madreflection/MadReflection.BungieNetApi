@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyPlugItemCraftingUnlockRequirement
 {
-	public partial class DestinyPlugItemCraftingUnlockRequirement
-	{
-		[JsonProperty("failureDescription")]
-		public string FailureDescription { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("failureDescription")]
+	public string FailureDescription { get; set; }
 }

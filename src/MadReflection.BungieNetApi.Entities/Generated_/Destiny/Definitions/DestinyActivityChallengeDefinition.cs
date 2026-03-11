@@ -7,20 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Represents a reference to a Challenge, which for now is just an Objective.
+/// </summary>
+public partial class DestinyActivityChallengeDefinition
 {
 	/// <summary>
-	/// Represents a reference to a Challenge, which for now is just an Objective.
+	/// The hash for the Objective that matches this challenge. Use it to look up the DestinyObjectiveDefinition.
 	/// </summary>
-	public partial class DestinyActivityChallengeDefinition
-	{
-		[JsonProperty("objectiveHash")]
-		public uint ObjectiveHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveHash")]
+	public uint? ObjectiveHash { get; set; }
 
-		[JsonProperty("dummyRewards")]
-		public Destiny.DestinyItemQuantity[] DummyRewards { get; set; }
-	}
+	/// <summary>
+	/// The rewards as they're represented in the UI. Note that they generally link to "dummy" items that give a summary of rewards rather than direct, real items themselves.
+	/// If the quantity is 0, don't show the quantity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("dummyRewards")]
+	public global::BungieNet.Destiny.DestinyItemQuantity[] DummyRewards { get; set; }
 }

@@ -7,48 +7,61 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Sockets;
 
-namespace BungieNet.Destiny.Definitions.Sockets
+/// <summary>
+/// All Sockets have a "Type": a set of common properties that determine when the socket allows Plugs to be inserted, what Categories of Plugs can be inserted, and whether the socket is even visible at all given the current game/character/account state.
+/// See DestinyInventoryItemDefinition for more information about Socketed items and Plugs.
+/// </summary>
+public partial class DestinySocketTypeDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// All Sockets have a "Type": a set of common properties that determine when the socket allows Plugs to be inserted, what Categories of Plugs can be inserted, and whether the socket is even visible at all given the current game/character/account state.
-	/// See DestinyInventoryItemDefinition for more information about Socketed items and Plugs.
+	/// There are fields for this display data, but they appear to be unpopulated as of now. I am not sure where in the UI these would show if they even were populated, but I will continue to return this data in case it becomes useful.
 	/// </summary>
-	public partial class DestinySocketTypeDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("insertAction")]
-		public Destiny.Definitions.Sockets.DestinyInsertPlugActionDefinition InsertAction { get; set; }
+	/// <summary>
+	/// Defines what happens when a plug is inserted into sockets of this type.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("insertAction")]
+	public global::BungieNet.Destiny.Definitions.Sockets.DestinyInsertPlugActionDefinition InsertAction { get; set; }
 
-		[JsonProperty("plugWhitelist")]
-		public Destiny.Definitions.Sockets.DestinyPlugWhitelistEntryDefinition[] PlugWhitelist { get; set; }
+	/// <summary>
+	/// A list of Plug "Categories" that are allowed to be plugged into sockets of this type.
+	/// These should be compared against a given plug item's DestinyInventoryItemDefinition.plug.plugCategoryHash, which indicates the plug item's category.
+	/// If the plug's category matches any whitelisted plug, or if the whitelist is empty, it is allowed to be inserted.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugWhitelist")]
+	public global::BungieNet.Destiny.Definitions.Sockets.DestinyPlugWhitelistEntryDefinition[] PlugWhitelist { get; set; }
 
-		[JsonProperty("socketCategoryHash")]
-		public uint SocketCategoryHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketCategoryHash")]
+	public uint? SocketCategoryHash { get; set; }
 
-		[JsonProperty("visibility")]
-		public Destiny.DestinySocketVisibility Visibility { get; set; }
+	/// <summary>
+	/// Sometimes a socket isn't visible. These are some of the conditions under which sockets of this type are not visible. Unfortunately, the truth of visibility is much, much more complex. Best to rely on the live data for whether the socket is visible and enabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("visibility")]
+	public global::BungieNet.Destiny.DestinySocketVisibility Visibility { get; set; }
 
-		[JsonProperty("alwaysRandomizeSockets")]
-		public bool AlwaysRandomizeSockets { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("alwaysRandomizeSockets")]
+	public bool? AlwaysRandomizeSockets { get; set; }
 
-		[JsonProperty("isPreviewEnabled")]
-		public bool IsPreviewEnabled { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPreviewEnabled")]
+	public bool? IsPreviewEnabled { get; set; }
 
-		[JsonProperty("hideDuplicateReusablePlugs")]
-		public bool HideDuplicateReusablePlugs { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hideDuplicateReusablePlugs")]
+	public bool? HideDuplicateReusablePlugs { get; set; }
 
-		[JsonProperty("overridesUiAppearance")]
-		public bool OverridesUiAppearance { get; set; }
+	/// <summary>
+	/// This property indicates if the socket type determines whether Emblem icons and nameplates should be overridden by the inserted plug item's icon and nameplate.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("overridesUiAppearance")]
+	public bool? OverridesUiAppearance { get; set; }
 
-		[JsonProperty("avoidDuplicatesOnInitialization")]
-		public bool AvoidDuplicatesOnInitialization { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("avoidDuplicatesOnInitialization")]
+	public bool? AvoidDuplicatesOnInitialization { get; set; }
 
-		[JsonProperty("currencyScalars")]
-		public Destiny.Definitions.Sockets.DestinySocketTypeScalarMaterialRequirementEntry[] CurrencyScalars { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("currencyScalars")]
+	public global::BungieNet.Destiny.Definitions.Sockets.DestinySocketTypeScalarMaterialRequirementEntry[] CurrencyScalars { get; set; }
 }

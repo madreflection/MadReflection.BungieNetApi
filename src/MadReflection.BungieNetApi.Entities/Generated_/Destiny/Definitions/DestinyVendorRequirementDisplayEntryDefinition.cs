@@ -7,26 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// The localized properties of the requirementsDisplay, allowing information about the requirement or item being featured to be seen.
+/// </summary>
+public partial class DestinyVendorRequirementDisplayEntryDefinition
 {
-	/// <summary>
-	/// The localized properties of the requirementsDisplay, allowing information about the requirement or item being featured to be seen.
-	/// </summary>
-	public partial class DestinyVendorRequirementDisplayEntryDefinition
-	{
-		[JsonProperty("icon")]
-		public string Icon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("icon")]
+	public string Icon { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("source")]
-		public string Source { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("source")]
+	public string Source { get; set; }
 
-		[JsonProperty("type")]
-		public string Type { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("type")]
+	public string Type { get; set; }
 }

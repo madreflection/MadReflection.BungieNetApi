@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public partial class DyeReference
 {
-	public partial class DyeReference
-	{
-		[JsonProperty("channelHash")]
-		public uint ChannelHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("channelHash")]
+	public uint? ChannelHash { get; set; }
 
-		[JsonProperty("dyeHash")]
-		public uint DyeHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("dyeHash")]
+	public uint? DyeHash { get; set; }
 }

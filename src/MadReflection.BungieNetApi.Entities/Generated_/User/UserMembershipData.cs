@@ -7,20 +7,30 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class UserMembershipData
 {
-	public partial class UserMembershipData
-	{
-		[JsonProperty("destinyMemberships")]
-		public GroupsV2.GroupUserInfoCard[] DestinyMemberships { get; set; }
+	/// <summary>
+	/// this allows you to see destiny memberships that are visible and linked to this account (regardless of whether or not they have characters on the world server)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyMemberships")]
+	public global::BungieNet.GroupsV2.GroupUserInfoCard[] DestinyMemberships { get; set; }
 
-		[JsonProperty("primaryMembershipId")]
-		public long? PrimaryMembershipId { get; set; }
+	/// <summary>
+	/// If this property is populated, it will have the membership ID of the account considered to be "primary" in this user's cross save relationship.
+	///  If null, this user has no cross save relationship, nor primary account.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("primaryMembershipId")]
+	public long? PrimaryMembershipId { get; set; }
 
-		[JsonProperty("bungieNetUser")]
-		public User.GeneralUser BungieNetUser { get; set; }
-	}
+	/// <summary>
+	/// If this property is populated, it will have the membershipId for the Marathon Membership on this user's account
+	///  If null, this user has no Marathon (i.e. "GoliathGame") membership.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("marathonMembershipId")]
+	public long? MarathonMembershipId { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetUser")]
+	public global::BungieNet.User.GeneralUser BungieNetUser { get; set; }
 }

@@ -7,20 +7,24 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class SingleComponentResponseOfDestinyCurrenciesComponent
 {
-	public partial class SingleComponentResponseOfDestinyCurrenciesComponent
-	{
-		[JsonProperty("data")]
-		public Destiny.Components.Inventory.DestinyCurrenciesComponent Data { get; set; }
+	/// <summary>
+	/// This component provides a quick lookup of every item the requested character has and how much of that item they have.
+	/// Requesting this component will allow you to circumvent manually putting together the list of which currencies you have for the purpose of testing currency requirements on an item being purchased, or operations that have costs.
+	/// You *could* figure this out yourself by doing a GetCharacter or GetProfile request and forming your own lookup table, but that is inconvenient enough that this feels like a worthwhile (and optional) redundancy. Don't bother requesting it if you have already created your own lookup from prior GetCharacter/GetProfile calls.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("data")]
+	public global::BungieNet.Destiny.Components.Inventory.DestinyCurrenciesComponent Data { get; set; }
 
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

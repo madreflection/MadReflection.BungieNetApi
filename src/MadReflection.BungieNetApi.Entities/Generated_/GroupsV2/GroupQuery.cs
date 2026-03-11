@@ -7,48 +7,44 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+/// <summary>
+/// NOTE: GroupQuery, as of Destiny 2, has essentially two totally different and incompatible "modes".
+/// If you are querying for a group, you can pass any of the properties below.
+/// If you are querying for a Clan, you MUST NOT pass any of the following properties (they must be null or undefined in your request, not just empty string/default values):
+/// - groupMemberCountFilter - localeFilter - tagText
+/// If you pass these, you will get a useless InvalidParameters error.
+/// </summary>
+public partial class GroupQuery
 {
-	/// <summary>
-	/// NOTE: GroupQuery, as of Destiny 2, has essentially two totally different and incompatible "modes".
-	/// If you are querying for a group, you can pass any of the properties below.
-	/// If you are querying for a Clan, you MUST NOT pass any of the following properties (they must be null or undefined in your request, not just empty string/default values):
-	/// - groupMemberCountFilter - localeFilter - tagText
-	/// If you pass these, you will get a useless InvalidParameters error.
-	/// </summary>
-	public partial class GroupQuery
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("groupType")]
-		public GroupsV2.GroupType GroupType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupType")]
+	public global::BungieNet.GroupsV2.GroupType GroupType { get; set; }
 
-		[JsonProperty("creationDate")]
-		public GroupsV2.GroupDateRange CreationDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("creationDate")]
+	public global::BungieNet.GroupsV2.GroupDateRange CreationDate { get; set; }
 
-		[JsonProperty("sortBy")]
-		public GroupsV2.GroupSortBy SortBy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("sortBy")]
+	public global::BungieNet.GroupsV2.GroupSortBy SortBy { get; set; }
 
-		[JsonProperty("groupMemberCountFilter")]
-		public GroupsV2.GroupMemberCountFilter? GroupMemberCountFilter { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupMemberCountFilter")]
+	public global::BungieNet.GroupsV2.GroupMemberCountFilter GroupMemberCountFilter { get; set; }
 
-		[JsonProperty("localeFilter")]
-		public string LocaleFilter { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("localeFilter")]
+	public string LocaleFilter { get; set; }
 
-		[JsonProperty("tagText")]
-		public string TagText { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tagText")]
+	public string TagText { get; set; }
 
-		[JsonProperty("itemsPerPage")]
-		public int ItemsPerPage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemsPerPage")]
+	public int? ItemsPerPage { get; set; }
 
-		[JsonProperty("currentPage")]
-		public int CurrentPage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentPage")]
+	public int? CurrentPage { get; set; }
 
-		[JsonProperty("requestContinuationToken")]
-		public string RequestContinuationToken { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("requestContinuationToken")]
+	public string RequestContinuationToken { get; set; }
 }

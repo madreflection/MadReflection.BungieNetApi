@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Applications;
 
-namespace BungieNet.Applications
+public partial class ApiUsage
 {
-	public partial class ApiUsage
-	{
-		[JsonProperty("apiCalls")]
-		public Applications.Series[] ApiCalls { get; set; }
+	/// <summary>
+	/// Counts for on API calls made for the time range.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("apiCalls")]
+	public global::BungieNet.Applications.Series[] ApiCalls { get; set; }
 
-		[JsonProperty("throttledRequests")]
-		public Applications.Series[] ThrottledRequests { get; set; }
-	}
+	/// <summary>
+	/// Instances of blocked requests or requests that crossed the warn threshold during the time range.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("throttledRequests")]
+	public global::BungieNet.Applications.Series[] ThrottledRequests { get; set; }
 }

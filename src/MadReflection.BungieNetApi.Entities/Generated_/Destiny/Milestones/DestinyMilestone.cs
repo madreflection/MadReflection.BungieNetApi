@@ -7,44 +7,72 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// Represents a runtime instance of a user's milestone status. Live Milestone data should be combined with DestinyMilestoneDefinition data to show the user a picture of what is available for them to do in the game, and their status in regards to said "things to do." Consider it a big, wonky to-do list, or Advisors 3.0 for those who remember the Destiny 1 API.
+/// </summary>
+public partial class DestinyMilestone
 {
 	/// <summary>
-	/// Represents a runtime instance of a user's milestone status. Live Milestone data should be combined with DestinyMilestoneDefinition data to show the user a picture of what is available for them to do in the game, and their status in regards to said "things to do." Consider it a big, wonky to-do list, or Advisors 3.0 for those who remember the Destiny 1 API.
+	/// The unique identifier for the Milestone. Use it to look up the DestinyMilestoneDefinition, so you can combine the other data in this contract with static definition data.
 	/// </summary>
-	public partial class DestinyMilestone
-	{
-		[JsonProperty("milestoneHash")]
-		public uint MilestoneHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("milestoneHash")]
+	public uint? MilestoneHash { get; set; }
 
-		[JsonProperty("availableQuests")]
-		public Destiny.Milestones.DestinyMilestoneQuest[] AvailableQuests { get; set; }
+	/// <summary>
+	/// Indicates what quests are available for this Milestone. Usually this will be only a single Quest, but some quests have multiple available that you can choose from at any given time. All possible quests for a milestone can be found in the DestinyMilestoneDefinition, but they must be combined with this Live data to determine which one(s) are actually active right now. It is possible for Milestones to not have any quests.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("availableQuests")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneQuest[] AvailableQuests { get; set; }
 
-		[JsonProperty("activities")]
-		public Destiny.Milestones.DestinyMilestoneChallengeActivity[] Activities { get; set; }
+	/// <summary>
+	/// The currently active Activities in this milestone, when the Milestone is driven by Challenges.
+	/// Not all Milestones have Challenges, but when they do this will indicate the Activities and Challenges under those Activities related to this Milestone.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activities")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneChallengeActivity[] Activities { get; set; }
 
-		[JsonProperty("values")]
-		public System.Collections.Generic.Dictionary<string, decimal> Values { get; set; }
+	/// <summary>
+	/// Milestones may have arbitrary key/value pairs associated with them, for data that users will want to know about but that doesn't fit neatly into any of the common components such as Quests. A good example of this would be - if this existed in Destiny 1 - the number of wins you currently have on your Trials of Osiris ticket. Looking in the DestinyMilestoneDefinition, you can use the string identifier of this dictionary to look up more info about the value, including localized string content for displaying the value. The value in the dictionary is the floating point number. The definition will tell you how to format this number.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("values")]
+	public global::System.Collections.Generic.Dictionary<string, float> Values { get; set; }
 
-		[JsonProperty("vendorHashes")]
-		public uint[] VendorHashes { get; set; }
+	/// <summary>
+	/// A milestone may have one or more active vendors that are "related" to it (that provide rewards, or that are the initiators of the Milestone). I already regret this, even as I'm typing it. [I told you I'd regret this] You see, sometimes a milestone may be directly correlated with a set of vendors that provide varying tiers of rewards. The player may not be able to interact with one or more of those vendors. This will return the hashes of the Vendors that the player *can* interact with, allowing you to show their current inventory as rewards or related items to the Milestone or its activities.
+	/// Before we even use it, it's already deprecated! How much of a bummer is that? We need more data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorHashes")]
+	public uint[] VendorHashes { get; set; }
 
-		[JsonProperty("vendors")]
-		public Destiny.Milestones.DestinyMilestoneVendor[] Vendors { get; set; }
+	/// <summary>
+	/// Replaces vendorHashes, which I knew was going to be trouble the day it walked in the door. This will return not only what Vendors are active and relevant to the activity (in an implied order that you can choose to ignore), but also other data - for example, if the Vendor is featuring a specific item relevant to this event that you should show with them.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendors")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneVendor[] Vendors { get; set; }
 
-		[JsonProperty("rewards")]
-		public Destiny.Milestones.DestinyMilestoneRewardCategory[] Rewards { get; set; }
+	/// <summary>
+	/// If the entity to which this component is attached has known active Rewards for the player, this will detail information about those rewards, keyed by the RewardEntry Hash. (See DestinyMilestoneDefinition for more information about Reward Entries) Note that these rewards are not for the Quests related to the Milestone. Think of these as "overview/checklist" rewards that may be provided for Milestones that may provide rewards for performing a variety of tasks that aren't under a specific Quest.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewards")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneRewardCategory[] Rewards { get; set; }
 
-		[JsonProperty("startDate")]
-		public DateTime? StartDate { get; set; }
+	/// <summary>
+	/// If known, this is the date when the event last began or refreshed. It will only be populated for events with fixed and repeating start and end dates.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("startDate")]
+	public global::System.DateTime? StartDate { get; set; }
 
-		[JsonProperty("endDate")]
-		public DateTime? EndDate { get; set; }
+	/// <summary>
+	/// If known, this is the date when the event will next end or repeat. It will only be populated for events with fixed and repeating start and end dates.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("endDate")]
+	public global::System.DateTime? EndDate { get; set; }
 
-		[JsonProperty("order")]
-		public int Order { get; set; }
-	}
+	/// <summary>
+	/// Used for ordering milestones in a display to match how we order them in BNet. May pull from static data, or possibly in the future from dynamic information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("order")]
+	public int? Order { get; set; }
 }

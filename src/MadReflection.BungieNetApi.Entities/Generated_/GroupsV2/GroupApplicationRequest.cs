@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupApplicationRequest
 {
-	public partial class GroupApplicationRequest
-	{
-		[JsonProperty("message")]
-		public string Message { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("message")]
+	public string Message { get; set; }
 }

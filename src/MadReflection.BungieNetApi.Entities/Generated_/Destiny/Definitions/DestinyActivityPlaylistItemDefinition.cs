@@ -7,29 +7,40 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// If the activity is a playlist, this is the definition for a specific entry in the playlist: a single possible combination of Activity and Activity Mode that can be chosen.
+/// </summary>
+public partial class DestinyActivityPlaylistItemDefinition
 {
 	/// <summary>
-	/// If the activity is a playlist, this is the definition for a specific entry in the playlist: a single possible combination of Activity and Activity Mode that can be chosen.
+	/// The hash identifier of the Activity that can be played. Use it to look up the DestinyActivityDefinition.
 	/// </summary>
-	public partial class DestinyActivityPlaylistItemDefinition
-	{
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("directActivityModeHash")]
-		public uint? DirectActivityModeHash { get; set; }
+	/// <summary>
+	/// If this playlist entry had an activity mode directly defined on it, this will be the hash of that mode.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("directActivityModeHash")]
+	public uint? DirectActivityModeHash { get; set; }
 
-		[JsonProperty("directActivityModeType")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType? DirectActivityModeType { get; set; }
+	/// <summary>
+	/// If the playlist entry had an activity mode directly defined on it, this will be the enum value of that mode.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("directActivityModeType")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType DirectActivityModeType { get; set; }
 
-		[JsonProperty("activityModeHashes")]
-		public uint[] ActivityModeHashes { get; set; }
+	/// <summary>
+	/// The hash identifiers for Activity Modes relevant to this entry.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityModeHashes")]
+	public uint[] ActivityModeHashes { get; set; }
 
-		[JsonProperty("activityModeTypes")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] ActivityModeTypes { get; set; }
-	}
+	/// <summary>
+	/// The activity modes - if any - in enum form. Because we can't seem to escape the enums.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityModeTypes")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] ActivityModeTypes { get; set; }
 }

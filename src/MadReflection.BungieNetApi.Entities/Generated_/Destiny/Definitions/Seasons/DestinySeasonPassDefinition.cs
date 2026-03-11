@@ -7,20 +7,38 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Seasons;
 
-namespace BungieNet.Destiny.Definitions.Seasons
+public partial class DestinySeasonPassDefinition : Destiny.Definitions.DestinyDefinition
 {
-	public partial class DestinySeasonPassDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("rewardProgressionHash")]
-		public uint RewardProgressionHash { get; set; }
+	/// <summary>
+	/// This is the progression definition related to the progression for the initial levels 1-100 that provide item rewards for the Season pass. Further experience after you reach the limit is provided in the "Prestige" progression referred to by prestigeProgressionHash.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardProgressionHash")]
+	public uint? RewardProgressionHash { get; set; }
 
-		[JsonProperty("prestigeProgressionHash")]
-		public uint PrestigeProgressionHash { get; set; }
-	}
+	/// <summary>
+	/// I know what you're thinking, but I promise we're not going to duplicate and drown you. Instead, we're giving you sweet, sweet power bonuses.
+	///  Prestige progression is further progression that you can make on the Season pass after you gain max ranks, that will ultimately increase your power/light level over the theoretical limit.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("prestigeProgressionHash")]
+	public uint? PrestigeProgressionHash { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("linkRedirectPath")]
+	public string LinkRedirectPath { get; set; }
+
+	/// <summary>
+	/// Represents a color whose RGBA values are all represented as values between 0 and 255.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("color")]
+	public global::BungieNet.Destiny.Misc.DestinyColor Color { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("images")]
+	public global::BungieNet.Destiny.Definitions.Seasons.DestinySeasonPassImages Images { get; set; }
 }

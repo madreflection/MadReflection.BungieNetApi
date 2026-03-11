@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Vendors;
 
-namespace BungieNet.Destiny.Entities.Vendors
+/// <summary>
+/// Information about the category and items currently sold in that category.
+/// </summary>
+public partial class DestinyVendorCategory
 {
 	/// <summary>
-	/// Information about the category and items currently sold in that category.
+	/// An index into the DestinyVendorDefinition.displayCategories property, so you can grab the display data for this category.
 	/// </summary>
-	public partial class DestinyVendorCategory
-	{
-		[JsonProperty("displayCategoryIndex")]
-		public int DisplayCategoryIndex { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayCategoryIndex")]
+	public int? DisplayCategoryIndex { get; set; }
 
-		[JsonProperty("itemIndexes")]
-		public int[] ItemIndexes { get; set; }
-	}
+	/// <summary>
+	/// An ordered list of indexes into items being sold in this category (DestinyVendorDefinition.itemList) which will contain more information about the items being sold themselves. Can also be used to index into DestinyVendorSaleItemComponent data, if you asked for that data to be returned.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemIndexes")]
+	public int[] ItemIndexes { get; set; }
 }

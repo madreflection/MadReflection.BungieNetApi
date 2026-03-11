@@ -7,17 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyPostGameCarnageReportExtendedData
 {
-	public partial class DestinyPostGameCarnageReportExtendedData
-	{
-		[JsonProperty("weapons")]
-		public Destiny.HistoricalStats.DestinyHistoricalWeaponStats[] Weapons { get; set; }
+	/// <summary>
+	/// List of weapons and their perspective values.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("weapons")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalWeaponStats[] Weapons { get; set; }
 
-		[JsonProperty("values")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
-	}
+	/// <summary>
+	/// Collection of stats for the player in this activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("values")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
+
+	/// <summary>
+	/// Collection of stats from the player scoreboard in this activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("scoreboardValues")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> ScoreboardValues { get; set; }
 }

@@ -7,17 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum VendorDisplayCategorySortOrder
 {
-	/// <summary>
-	/// Display categories can have custom sort orders. These are the possible options.
-	/// </summary>
-	public enum VendorDisplayCategorySortOrder
-	{
-		Default = 0,
+	Default = 0,
 
-		SortByTier = 1
-	}
+	SortByTier = 1
 }

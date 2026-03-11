@@ -7,35 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class PartnerOfferHistoryResponse
 {
-	public partial class PartnerOfferHistoryResponse
-	{
-		[JsonProperty("PartnerOfferKey")]
-		public string PartnerOfferKey { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("PartnerOfferKey")]
+	public string PartnerOfferKey { get; set; }
 
-		[JsonProperty("MembershipId")]
-		public long? MembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("MembershipId")]
+	public long? MembershipId { get; set; }
 
-		[JsonProperty("MembershipType")]
-		public BungieMembershipType? MembershipType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("MembershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 
-		[JsonProperty("LocalizedName")]
-		public string LocalizedName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("LocalizedName")]
+	public string LocalizedName { get; set; }
 
-		[JsonProperty("LocalizedDescription")]
-		public string LocalizedDescription { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("LocalizedDescription")]
+	public string LocalizedDescription { get; set; }
 
-		[JsonProperty("IsConsumable")]
-		public bool IsConsumable { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("IsConsumable")]
+	public bool? IsConsumable { get; set; }
 
-		[JsonProperty("QuantityApplied")]
-		public int QuantityApplied { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("QuantityApplied")]
+	public int? QuantityApplied { get; set; }
 
-		[JsonProperty("ApplyDate")]
-		public DateTime? ApplyDate { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("ApplyDate")]
+	public global::System.DateTime? ApplyDate { get; set; }
 }

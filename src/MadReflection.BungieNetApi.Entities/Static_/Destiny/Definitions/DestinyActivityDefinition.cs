@@ -1,19 +1,16 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyActivityDefinition
 {
-	partial class DestinyActivityDefinition
-	{
-		[Undocumented]
-		[JsonProperty("completionUnlockHash")]
-		public uint CompletionUnlockHash { get; set; }
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("completionUnlockHash")]
+	public uint CompletionUnlockHash { get; set; }
 
-		[Undocumented]
-		[JsonProperty("inheritFromFreeRoam")]
-		public bool InheritFromFreeRoam { get; set; }
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("inheritFromFreeRoam")]
+	public bool InheritFromFreeRoam { get; set; }
 
-		[Undocumented]
-		[JsonProperty("suppressOtherRewards")]
-		public bool SuppressOtherRewards { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("suppressOtherRewards")]
+	public bool SuppressOtherRewards { get; set; }
 }

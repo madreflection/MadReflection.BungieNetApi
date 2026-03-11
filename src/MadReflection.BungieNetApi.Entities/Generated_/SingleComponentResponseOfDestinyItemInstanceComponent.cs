@@ -7,20 +7,24 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class SingleComponentResponseOfDestinyItemInstanceComponent
 {
-	public partial class SingleComponentResponseOfDestinyItemInstanceComponent
-	{
-		[JsonProperty("data")]
-		public Destiny.Entities.Items.DestinyItemInstanceComponent Data { get; set; }
+	/// <summary>
+	/// If an item is "instanced", this will contain information about the item's instance that doesn't fit easily into other components. One might say this is the "essential" instance data for the item.
+	/// Items are instanced if they require information or state that can vary. For instance, weapons are Instanced: they are given a unique identifier, uniquely generated stats, and can have their properties altered. Non-instanced items have none of these things: for instance, Glimmer has no unique properties aside from how much of it you own.
+	/// You can tell from an item's definition whether it will be instanced or not by looking at the DestinyInventoryItemDefinition's definition.inventory.isInstanceItem property.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("data")]
+	public global::BungieNet.Destiny.Entities.Items.DestinyItemInstanceComponent Data { get; set; }
 
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

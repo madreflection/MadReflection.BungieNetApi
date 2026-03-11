@@ -1,9 +1,8 @@
-﻿namespace BungieNet.Api
+﻿namespace BungieNet.Api;
+
+public enum BungieEndpointBase
 {
-	public enum BungieEndpointBase
-	{
-		Default,
-		Destiny1,
-		Stats
-	}
+	Default,
+	Destiny1,
+	Stats
 }

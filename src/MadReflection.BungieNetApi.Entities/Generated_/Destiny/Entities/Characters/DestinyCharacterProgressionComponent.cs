@@ -7,38 +7,70 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Characters;
 
-namespace BungieNet.Destiny.Entities.Characters
+/// <summary>
+/// This component returns anything that could be considered "Progression" on a user: data where the user is gaining levels, reputation, completions, rewards, etc...
+/// </summary>
+public partial class DestinyCharacterProgressionComponent
 {
 	/// <summary>
-	/// This component returns anything that could be considered "Progression" on a user: data where the user is gaining levels, reputation, completions, rewards, etc...
+	/// A Dictionary of all known progressions for the Character, keyed by the Progression's hash.
+	/// Not all progressions have user-facing data, but those who do will have that data contained in the DestinyProgressionDefinition.
 	/// </summary>
-	public partial class DestinyCharacterProgressionComponent
-	{
-		[JsonProperty("progressions")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.DestinyProgression> Progressions { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressions")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.DestinyProgression> Progressions { get; set; }
 
-		[JsonProperty("factions")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Progression.DestinyFactionProgression> Factions { get; set; }
+	/// <summary>
+	/// A dictionary of all known Factions, keyed by the Faction's hash. It contains data about this character's status with the faction.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("factions")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Progression.DestinyFactionProgression> Factions { get; set; }
 
-		[JsonProperty("milestones")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Milestones.DestinyMilestone> Milestones { get; set; }
+	/// <summary>
+	/// Milestones are related to the simple progressions shown in the game, but return additional and hopefully helpful information for users about the specifics of the Milestone's status.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("milestones")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Milestones.DestinyMilestone> Milestones { get; set; }
 
-		[JsonProperty("quests")]
-		public Destiny.Quests.DestinyQuestStatus[] Quests { get; set; }
+	/// <summary>
+	/// If the user has any active quests, the quests' statuses will be returned here.
+	///  Note that quests have been largely supplanted by Milestones, but that doesn't mean that they won't make a comeback independent of milestones at some point.
+	///  (Fun fact: quests came back as I feared they would, but we never looped back to populate this... I'm going to put that in the backlog.)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("quests")]
+	public global::BungieNet.Destiny.Quests.DestinyQuestStatus[] Quests { get; set; }
 
-		[JsonProperty("uninstancedItemObjectives")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Quests.DestinyObjectiveProgress[]> UninstancedItemObjectives { get; set; }
+	/// <summary>
+	/// Sometimes, you have items in your inventory that don't have instances, but still have Objective information. This provides you that objective information for uninstanced items. 
+	/// This dictionary is keyed by the item's hash: which you can use to look up the name and description for the overall task(s) implied by the objective. The value is the list of objectives for this item, and their statuses.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("uninstancedItemObjectives")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Quests.DestinyObjectiveProgress[]> UninstancedItemObjectives { get; set; }
 
-		[JsonProperty("uninstancedItemPerks")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Entities.Items.DestinyItemPerksComponent> UninstancedItemPerks { get; set; }
+	/// <summary>
+	/// Sometimes, you have items in your inventory that don't have instances, but still have perks (for example: Trials passage cards). This gives you the perk information for uninstanced items.
+	/// This dictionary is keyed by item hash, which you can use to look up the corresponding item definition. The value is the list of perks states for the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("uninstancedItemPerks")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Entities.Items.DestinyItemPerksComponent> UninstancedItemPerks { get; set; }
 
-		[JsonProperty("checklists")]
-		public System.Collections.Generic.Dictionary<uint, System.Collections.Generic.Dictionary<uint, bool>> Checklists { get; set; }
+	/// <summary>
+	/// The set of checklists that can be examined for this specific character, keyed by the hash identifier of the Checklist (DestinyChecklistDefinition)
+	/// For each checklist returned, its value is itself a Dictionary keyed by the checklist's hash identifier with the value being a boolean indicating if it's been discovered yet.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("checklists")]
+	public global::System.Collections.Generic.Dictionary<uint, global::System.Collections.Generic.Dictionary<uint, bool>> Checklists { get; set; }
 
-		[JsonProperty("seasonalArtifact")]
-		public Destiny.Artifacts.DestinyArtifactCharacterScoped SeasonalArtifact { get; set; }
-	}
+	/// <summary>
+	/// Data related to your progress on the current season's artifact that can vary per character.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonalArtifact")]
+	public global::BungieNet.Destiny.Artifacts.DestinyArtifactCharacterScoped SeasonalArtifact { get; set; }
+
+	/// <summary>
+	/// Unclaimed rewards earned by completing Orders.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("unclaimedOrderRewards")]
+	public global::System.Collections.Generic.Dictionary<uint, int> UnclaimedOrderRewards { get; set; }
 }

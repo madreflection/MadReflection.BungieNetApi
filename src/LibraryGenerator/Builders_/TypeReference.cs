@@ -1,8 +1,6 @@
-﻿
-using static LibraryGenerator.Util;
+﻿namespace LibraryGenerator;
 
-namespace LibraryGenerator;
-
+[DebuggerDisplay($"{{{nameof(DebuggerDisplay)},nq}}")]
 public readonly struct TypeReference
 {
 	public static readonly string ComponentsSchemasRootPath = "#/components/schemas/";
@@ -79,7 +77,7 @@ public readonly struct TypeReference
 			if (TypeBuilder is not null)
 			{
 				if (TypeBuilder is DictionaryBuilder dictionaryBuilder)
-					return $"System.Collections.Generic.Dictionary<{dictionaryBuilder.KeyType.Name}, {dictionaryBuilder.ItemType.Name}>";
+					return $"Dictionary<{dictionaryBuilder.KeyType.Name}, {dictionaryBuilder.ItemType.Name}>";
 
 				if (TypeBuilder is ArrayBuilder arrayBuilder)
 					return $"{arrayBuilder.ElementType.Name}[]";
@@ -104,18 +102,15 @@ public readonly struct TypeReference
 			if (TypeBuilder is not null)
 			{
 				if (TypeBuilder is DictionaryBuilder dictionaryBuilder)
-					return $"System.Collections.Generic.Dictionary<{dictionaryBuilder.KeyType.QualifiedName}, {dictionaryBuilder.ItemType.QualifiedName}>";
+					return $"global::System.Collections.Generic.Dictionary<{dictionaryBuilder.KeyType.QualifiedName}, {dictionaryBuilder.ItemType.QualifiedName}>";
 
 				if (TypeBuilder is ArrayBuilder arrayBuilder)
 					return $"{arrayBuilder.ElementType.QualifiedName}[]";
 
-				if (TypeBuilder is NullableEnumBuilder nullableEnumBuilder)
-					return new TypeReference(nullableEnumBuilder.EnumBuilder).QualifiedName + "?";
-
 				if (string.IsNullOrEmpty(TypeBuilder.Namespace))
-					return TypeBuilder.Name;
+					return $"global::{Constants.RootNamespace}." + TypeBuilder.Name;
 
-				return TypeBuilder.Namespace + "." + TypeBuilder.Name;
+				return $"global::{Constants.RootNamespace}." + TypeBuilder.Namespace + "." + TypeBuilder.Name;
 			}
 
 			if (JsonPath is not null)
@@ -124,6 +119,8 @@ public readonly struct TypeReference
 			return "object";
 		}
 	}
+
+	public string DebuggerDisplay => QualifiedName;
 
 
 	public static implicit operator TypeReference(Type type) => new TypeReference(type);

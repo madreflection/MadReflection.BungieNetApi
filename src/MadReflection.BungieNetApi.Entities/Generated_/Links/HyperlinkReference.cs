@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Links;
 
-namespace BungieNet.Links
+public partial class HyperlinkReference
 {
-	public partial class HyperlinkReference
-	{
-		[JsonProperty("title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("title")]
+	public string Title { get; set; }
 
-		[JsonProperty("url")]
-		public string Url { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("url")]
+	public string Url { get; set; }
 }

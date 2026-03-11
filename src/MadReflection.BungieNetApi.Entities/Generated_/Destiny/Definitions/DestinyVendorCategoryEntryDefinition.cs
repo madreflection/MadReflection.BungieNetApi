@@ -7,62 +7,100 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// This is the definition for a single Vendor Category, into which Sale Items are grouped.
+/// </summary>
+public partial class DestinyVendorCategoryEntryDefinition
 {
 	/// <summary>
-	/// This is the definition for a single Vendor Category, into which Sale Items are grouped.
+	/// The index of the category in the original category definitions for the vendor.
 	/// </summary>
-	public partial class DestinyVendorCategoryEntryDefinition
-	{
-		[JsonProperty("categoryIndex")]
-		public int CategoryIndex { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("categoryIndex")]
+	public int? CategoryIndex { get; set; }
 
-		[JsonProperty("sortValue")]
-		public int SortValue { get; set; }
+	/// <summary>
+	/// Used in sorting items in vendors... but there's a lot more to it. Just go with the order provided in the itemIndexes property on the DestinyVendorCategoryComponent instead, it should be more reliable than trying to recalculate it yourself.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sortValue")]
+	public int? SortValue { get; set; }
 
-		[JsonProperty("categoryHash")]
-		public uint CategoryHash { get; set; }
+	/// <summary>
+	/// The hashed identifier for the category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("categoryHash")]
+	public uint? CategoryHash { get; set; }
 
-		[JsonProperty("quantityAvailable")]
-		public int QuantityAvailable { get; set; }
+	/// <summary>
+	/// The amount of items that will be available when this category is shown.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("quantityAvailable")]
+	public int? QuantityAvailable { get; set; }
 
-		[JsonProperty("showUnavailableItems")]
-		public bool ShowUnavailableItems { get; set; }
+	/// <summary>
+	/// If items aren't up for sale in this category, should we still show them (greyed out)?
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("showUnavailableItems")]
+	public bool? ShowUnavailableItems { get; set; }
 
-		[JsonProperty("hideIfNoCurrency")]
-		public bool HideIfNoCurrency { get; set; }
+	/// <summary>
+	/// If you don't have the currency required to buy items from this category, should the items be hidden?
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("hideIfNoCurrency")]
+	public bool? HideIfNoCurrency { get; set; }
 
-		[JsonProperty("hideFromRegularPurchase")]
-		public bool HideFromRegularPurchase { get; set; }
+	/// <summary>
+	/// True if this category doesn't allow purchases.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("hideFromRegularPurchase")]
+	public bool? HideFromRegularPurchase { get; set; }
 
-		[JsonProperty("buyStringOverride")]
-		public string BuyStringOverride { get; set; }
+	/// <summary>
+	/// The localized string for making purchases from this category, if it is different from the vendor's string for purchasing.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("buyStringOverride")]
+	public string BuyStringOverride { get; set; }
 
-		[JsonProperty("disabledDescription")]
-		public string DisabledDescription { get; set; }
+	/// <summary>
+	/// If the category is disabled, this is the localized description to show.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabledDescription")]
+	public string DisabledDescription { get; set; }
 
-		[JsonProperty("displayTitle")]
-		public string DisplayTitle { get; set; }
+	/// <summary>
+	/// The localized title of the category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayTitle")]
+	public string DisplayTitle { get; set; }
 
-		[JsonProperty("overlay")]
-		public Destiny.Definitions.DestinyVendorCategoryOverlayDefinition Overlay { get; set; }
+	/// <summary>
+	/// If this category has an overlay prompt that should appear, this contains the details of that prompt.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("overlay")]
+	public global::BungieNet.Destiny.Definitions.DestinyVendorCategoryOverlayDefinition Overlay { get; set; }
 
-		[JsonProperty("vendorItemIndexes")]
-		public int[] VendorItemIndexes { get; set; }
+	/// <summary>
+	/// A shortcut for the vendor item indexes sold under this category. Saves us from some expensive reorganization at runtime.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorItemIndexes")]
+	public int[] VendorItemIndexes { get; set; }
 
-		[JsonProperty("isPreview")]
-		public bool IsPreview { get; set; }
+	/// <summary>
+	/// Sometimes a category isn't actually used to sell items, but rather to preview them. This implies different UI (and manual placement of the category in the UI) in the game, and special treatment.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPreview")]
+	public bool? IsPreview { get; set; }
 
-		[JsonProperty("isDisplayOnly")]
-		public bool IsDisplayOnly { get; set; }
+	/// <summary>
+	/// If true, this category only displays items: you can't purchase anything in them.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isDisplayOnly")]
+	public bool? IsDisplayOnly { get; set; }
 
-		[JsonProperty("resetIntervalMinutesOverride")]
-		public int ResetIntervalMinutesOverride { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("resetIntervalMinutesOverride")]
+	public int? ResetIntervalMinutesOverride { get; set; }
 
-		[JsonProperty("resetOffsetMinutesOverride")]
-		public int ResetOffsetMinutesOverride { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("resetOffsetMinutesOverride")]
+	public int? ResetOffsetMinutesOverride { get; set; }
 }

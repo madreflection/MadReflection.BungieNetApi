@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class SingleComponentResponseOfDestinyItemObjectivesComponent
 {
-	public partial class SingleComponentResponseOfDestinyItemObjectivesComponent
-	{
-		[JsonProperty("data")]
-		public Destiny.Entities.Items.DestinyItemObjectivesComponent Data { get; set; }
+	/// <summary>
+	/// Items can have objectives and progression. When you request this block, you will obtain information about any Objectives and progression tied to this item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("data")]
+	public global::BungieNet.Destiny.Entities.Items.DestinyItemObjectivesComponent Data { get; set; }
 
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

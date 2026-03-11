@@ -7,41 +7,59 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Display Categories are different from "categories" in that these are specifically for visual grouping and display of categories in Vendor UI. The "categories" structure is for validation of the contained items, and can be categorized entirely separately from "Display Categories", there need be and often will be no meaningful relationship between the two.
+/// </summary>
+public partial class DestinyDisplayCategoryDefinition
 {
+	[global::System.Text.Json.Serialization.JsonPropertyName("index")]
+	public int? Index { get; set; }
+
 	/// <summary>
-	/// Display Categories are different from "categories" in that these are specifically for visual grouping and display of categories in Vendor UI. The "categories" structure is for validation of the contained items, and can be categorized entirely separately from "Display Categories", there need be and often will be no meaningful relationship between the two.
+	/// A string identifier for the display category.
 	/// </summary>
-	public partial class DestinyDisplayCategoryDefinition
-	{
-		[JsonProperty("index")]
-		public int Index { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("identifier")]
+	public string Identifier { get; set; }
 
-		[JsonProperty("identifier")]
-		public string Identifier { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayCategoryHash")]
+	public uint? DisplayCategoryHash { get; set; }
 
-		[JsonProperty("displayCategoryHash")]
-		public uint DisplayCategoryHash { get; set; }
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// If true, this category should be displayed in the "Banner" section of the vendor's UI.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayInBanner")]
+	public bool? DisplayInBanner { get; set; }
 
-		[JsonProperty("displayInBanner")]
-		public bool DisplayInBanner { get; set; }
+	/// <summary>
+	/// If it exists, this is the hash identifier of a DestinyProgressionDefinition that represents the progression to show on this display category.
+	/// Specific categories can now have thier own distinct progression, apparently. So that's cool.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressionHash")]
+	public uint? ProgressionHash { get; set; }
 
-		[JsonProperty("progressionHash")]
-		public uint? ProgressionHash { get; set; }
+	/// <summary>
+	/// If this category sorts items in a nonstandard way, this will be the way we sort.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sortOrder")]
+	public global::BungieNet.Destiny.VendorDisplayCategorySortOrder SortOrder { get; set; }
 
-		[JsonProperty("sortOrder")]
-		public Destiny.VendorDisplayCategorySortOrder SortOrder { get; set; }
+	/// <summary>
+	/// An indicator of how the category will be displayed in the UI. It's up to you to do something cool or interesting in response to this, or just to treat it as a normal category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayStyleHash")]
+	public uint? DisplayStyleHash { get; set; }
 
-		[JsonProperty("displayStyleHash")]
-		public uint? DisplayStyleHash { get; set; }
-
-		[JsonProperty("displayStyleIdentifier")]
-		public string DisplayStyleIdentifier { get; set; }
-	}
+	/// <summary>
+	/// An indicator of how the category will be displayed in the UI. It's up to you to do something cool or interesting in response to this, or just to treat it as a normal category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayStyleIdentifier")]
+	public string DisplayStyleIdentifier { get; set; }
 }

@@ -1,5 +1,5 @@
-﻿using Microsoft.OpenApi.Models;
-using Microsoft.OpenApi.Readers;
+﻿using Microsoft.OpenApi;
+using Microsoft.OpenApi.Reader;
 
 namespace LibraryGenerator;
 
@@ -14,11 +14,12 @@ internal class Application : IApplication
 	{
 		try
 		{
-			OpenApiDocument openapi = LoadApiSpecification(typeof(Program).Namespace + ".Properties.openapi.json");
+			OpenApiDocument openapi = await LoadApiSpecification(typeof(Program).Namespace + ".Properties.openapi.json");
 
 			CodeGenerator generator = new CodeGenerator(openapi);
-			generator.GenerateEntities(writeFiles: false);
-			generator.GenerateClient(writeFiles: false);
+			generator.ProcessDocument();
+			generator.GenerateEntities(writeFiles: true);
+			generator.GenerateClient(writeFiles: true);
 		}
 		catch (Exception exception)
 		{
@@ -26,7 +27,7 @@ internal class Application : IApplication
 		}
 	}
 
-	private static OpenApiDocument LoadApiSpecification(string name)
+	private static async Task<OpenApiDocument> LoadApiSpecification(string name)
 	{
 		using Stream? stream = typeof(Program).Assembly.GetManifestResourceStream(name);
 		if (stream is null)
@@ -35,6 +36,13 @@ internal class Application : IApplication
 			throw new DocumentLoadException([error], []);
 		}
 
-		return new OpenApiStreamReader().Read(stream);
+		OpenApiReaderSettings settings = new OpenApiReaderSettings();
+
+		var (document, diagnostic) = await OpenApiDocument.LoadAsync(stream, settings: settings);
+
+		if (document is null)
+			throw new DocumentLoadException(diagnostic?.Errors ?? [], diagnostic?.Warnings ?? []);
+
+		return document;
 	}
 }

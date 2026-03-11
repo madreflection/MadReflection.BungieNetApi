@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyRace
 {
-	public enum DestinyRace
-	{
-		Human = 0,
+	Human = 0,
 
-		Awoken = 1,
+	Awoken = 1,
 
-		Exo = 2,
+	Exo = 2,
 
-		Unknown = 3
-	}
+	Unknown = 3
 }

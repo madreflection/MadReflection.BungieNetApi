@@ -7,18 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Items;
 
-namespace BungieNet.Destiny.Definitions.Items
+/// <summary>
+/// Dictates a rule around whether the plug is enabled or insertable.
+/// In practice, the live Destiny data will refer to these entries by index. You can then look up that index in the appropriate property (enabledRules or insertionRules) to get the localized string for the failure message if it failed.
+/// </summary>
+public partial class DestinyPlugRuleDefinition
 {
 	/// <summary>
-	/// Dictates a rule around whether the plug is enabled or insertable.
-	/// In practice, the live Destiny data will refer to these entries by index. You can then look up that index in the appropriate property (enabledRules or insertionRules) to get the localized string for the failure message if it failed.
+	/// The localized string to show if this rule fails.
 	/// </summary>
-	public partial class DestinyPlugRuleDefinition
-	{
-		[JsonProperty("failureMessage")]
-		public string FailureMessage { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("failureMessage")]
+	public string FailureMessage { get; set; }
 }

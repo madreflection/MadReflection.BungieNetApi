@@ -1,4 +1,6 @@
-﻿namespace LibraryGenerator;
+﻿using LibraryGenerator.Writing;
+
+namespace LibraryGenerator;
 
 public abstract class Builder
 {
@@ -15,7 +17,7 @@ public abstract class Builder
 	public string? Description { get; set; }
 
 
-	public virtual void Write(TextWriter writer)
+	public virtual void Write(TextWriter writer, IndentationProvider indent)
 	{
 	}
 }

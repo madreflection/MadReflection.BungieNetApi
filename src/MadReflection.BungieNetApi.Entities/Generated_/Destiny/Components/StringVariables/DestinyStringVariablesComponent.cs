@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.StringVariables;
 
-namespace BungieNet.Destiny.Components.StringVariables
+public partial class DestinyStringVariablesComponent
 {
-	public partial class DestinyStringVariablesComponent
-	{
-		[JsonProperty("integerValuesByHash")]
-		public System.Collections.Generic.Dictionary<uint, int> IntegerValuesByHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("integerValuesByHash")]
+	public global::System.Collections.Generic.Dictionary<uint, int> IntegerValuesByHash { get; set; }
 }

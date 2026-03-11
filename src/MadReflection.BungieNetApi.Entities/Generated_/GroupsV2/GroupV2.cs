@@ -7,95 +7,97 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupV2
 {
-	public partial class GroupV2
-	{
-		[JsonProperty("groupId")]
-		public long GroupId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupId")]
+	public long? GroupId { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("groupType")]
-		public GroupsV2.GroupType GroupType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupType")]
+	public global::BungieNet.GroupsV2.GroupType GroupType { get; set; }
 
-		[JsonProperty("membershipIdCreated")]
-		public long MembershipIdCreated { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipIdCreated")]
+	public long? MembershipIdCreated { get; set; }
 
-		[JsonProperty("creationDate")]
-		public DateTime CreationDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("creationDate")]
+	public global::System.DateTime? CreationDate { get; set; }
 
-		[JsonProperty("modificationDate")]
-		public DateTime ModificationDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("modificationDate")]
+	public global::System.DateTime? ModificationDate { get; set; }
 
-		[JsonProperty("about")]
-		public string About { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("about")]
+	public string About { get; set; }
 
-		[JsonProperty("tags")]
-		public string[] Tags { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tags")]
+	public string[] Tags { get; set; }
 
-		[JsonProperty("memberCount")]
-		public int MemberCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("memberCount")]
+	public int? MemberCount { get; set; }
 
-		[JsonProperty("isPublic")]
-		public bool IsPublic { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublic")]
+	public bool? IsPublic { get; set; }
 
-		[JsonProperty("isPublicTopicAdminOnly")]
-		public bool IsPublicTopicAdminOnly { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublicTopicAdminOnly")]
+	public bool? IsPublicTopicAdminOnly { get; set; }
 
-		[JsonProperty("motto")]
-		public string Motto { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("motto")]
+	public string Motto { get; set; }
 
-		[JsonProperty("allowChat")]
-		public bool AllowChat { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowChat")]
+	public bool? AllowChat { get; set; }
 
-		[JsonProperty("isDefaultPostPublic")]
-		public bool IsDefaultPostPublic { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isDefaultPostPublic")]
+	public bool? IsDefaultPostPublic { get; set; }
 
-		[JsonProperty("chatSecurity")]
-		public GroupsV2.ChatSecuritySetting ChatSecurity { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("chatSecurity")]
+	public global::BungieNet.GroupsV2.ChatSecuritySetting ChatSecurity { get; set; }
 
-		[JsonProperty("locale")]
-		public string Locale { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("locale")]
+	public string Locale { get; set; }
 
-		[JsonProperty("avatarImageIndex")]
-		public int AvatarImageIndex { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("avatarImageIndex")]
+	public int? AvatarImageIndex { get; set; }
 
-		[JsonProperty("homepage")]
-		public GroupsV2.GroupHomepage Homepage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("homepage")]
+	public global::BungieNet.GroupsV2.GroupHomepage Homepage { get; set; }
 
-		[JsonProperty("membershipOption")]
-		public GroupsV2.MembershipOption MembershipOption { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipOption")]
+	public global::BungieNet.GroupsV2.MembershipOption MembershipOption { get; set; }
 
-		[JsonProperty("defaultPublicity")]
-		public GroupsV2.GroupPostPublicity DefaultPublicity { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultPublicity")]
+	public global::BungieNet.GroupsV2.GroupPostPublicity DefaultPublicity { get; set; }
 
-		[JsonProperty("theme")]
-		public string Theme { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("theme")]
+	public string Theme { get; set; }
 
-		[JsonProperty("bannerPath")]
-		public string BannerPath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bannerPath")]
+	public string BannerPath { get; set; }
 
-		[JsonProperty("avatarPath")]
-		public string AvatarPath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("avatarPath")]
+	public string AvatarPath { get; set; }
 
-		[JsonProperty("conversationId")]
-		public long ConversationId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("conversationId")]
+	public long? ConversationId { get; set; }
 
-		[JsonProperty("enableInvitationMessagingForAdmins")]
-		public bool EnableInvitationMessagingForAdmins { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("enableInvitationMessagingForAdmins")]
+	public bool? EnableInvitationMessagingForAdmins { get; set; }
 
-		[JsonProperty("banExpireDate")]
-		public DateTime? BanExpireDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("banExpireDate")]
+	public global::System.DateTime? BanExpireDate { get; set; }
 
-		[JsonProperty("features")]
-		public GroupsV2.GroupFeatures Features { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("features")]
+	public global::BungieNet.GroupsV2.GroupFeatures Features { get; set; }
 
-		[JsonProperty("clanInfo")]
-		public GroupsV2.GroupV2ClanInfoAndInvestment ClanInfo { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("remoteGroupId")]
+	public long? RemoteGroupId { get; set; }
+
+	/// <summary>
+	/// The same as GroupV2ClanInfo, but includes any investment data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanInfo")]
+	public global::BungieNet.GroupsV2.GroupV2ClanInfoAndInvestment ClanInfo { get; set; }
 }

@@ -7,23 +7,29 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// The information for how the vendor purchase should override a given socket with custom plug data.
+/// </summary>
+public partial class DestinyVendorItemSocketOverride
 {
 	/// <summary>
-	/// The information for how the vendor purchase should override a given socket with custom plug data.
+	/// If this is populated, the socket will be overridden with a specific plug.
+	/// If this isn't populated, it's being overridden by something more complicated that is only known by the Game Server and God, which means we can't tell you in advance what it'll be.
 	/// </summary>
-	public partial class DestinyVendorItemSocketOverride
-	{
-		[JsonProperty("singleItemHash")]
-		public uint? SingleItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("singleItemHash")]
+	public uint? SingleItemHash { get; set; }
 
-		[JsonProperty("randomizedOptionsCount")]
-		public int RandomizedOptionsCount { get; set; }
+	/// <summary>
+	/// If this is greater than -1, the number of randomized plugs on this socket will be set to this quantity instead of whatever it's set to by default.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("randomizedOptionsCount")]
+	public int? RandomizedOptionsCount { get; set; }
 
-		[JsonProperty("socketTypeHash")]
-		public uint SocketTypeHash { get; set; }
-	}
+	/// <summary>
+	/// This appears to be used to select which socket ultimately gets the override defined here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketTypeHash")]
+	public uint? SocketTypeHash { get; set; }
 }

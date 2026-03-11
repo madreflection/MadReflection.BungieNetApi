@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tags.Models.Contracts;
 
-namespace BungieNet.Tags.Models.Contracts
+public partial class TagResponse
 {
-	public partial class TagResponse
-	{
-		[JsonProperty("tagText")]
-		public string TagText { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tagText")]
+	public string TagText { get; set; }
 
-		[JsonProperty("ignoreStatus")]
-		public Ignores.IgnoreResponse IgnoreStatus { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("ignoreStatus")]
+	public global::BungieNet.Ignores.IgnoreResponse IgnoreStatus { get; set; }
 }

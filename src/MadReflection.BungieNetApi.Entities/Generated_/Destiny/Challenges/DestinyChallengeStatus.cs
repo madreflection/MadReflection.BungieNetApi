@@ -7,18 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Challenges;
 
-namespace BungieNet.Destiny.Challenges
+/// <summary>
+/// Represents the status and other related information for a challenge that is - or was - available to a player. 
+/// A challenge is a bonus objective, generally tacked onto Quests or Activities, that provide additional variations on play.
+/// </summary>
+public partial class DestinyChallengeStatus
 {
 	/// <summary>
-	/// Represents the status and other related information for a challenge that is - or was - available to a player. 
-	/// A challenge is a bonus objective, generally tacked onto Quests or Activities, that provide additional variations on play.
+	/// The progress - including completion status - of the active challenge.
 	/// </summary>
-	public partial class DestinyChallengeStatus
-	{
-		[JsonProperty("objective")]
-		public Destiny.Quests.DestinyObjectiveProgress Objective { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("objective")]
+	public global::BungieNet.Destiny.Quests.DestinyObjectiveProgress Objective { get; set; }
 }

@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// The metrics available for display and selection on an item.
+/// </summary>
+public partial class DestinyItemMetricBlockDefinition
 {
 	/// <summary>
-	/// The metrics available for display and selection on an item.
+	/// Hash identifiers for any DestinyPresentationNodeDefinition entry that can be used to list available metrics. Any metric listed directly below these nodes, or in any of these nodes' children will be made available for selection.
 	/// </summary>
-	public partial class DestinyItemMetricBlockDefinition
-	{
-		[JsonProperty("availableMetricCategoryNodeHashes")]
-		public uint[] AvailableMetricCategoryNodeHashes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("availableMetricCategoryNodeHashes")]
+	public uint[] AvailableMetricCategoryNodeHashes { get; set; }
 }

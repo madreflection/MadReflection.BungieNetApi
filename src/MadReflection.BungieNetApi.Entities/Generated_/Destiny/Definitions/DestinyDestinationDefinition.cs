@@ -7,33 +7,50 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// On to one of the more confusing subjects of the API. What is a Destination, and what is the relationship between it, Activities, Locations, and Places?
+/// A "Destination" is a specific region/city/area of a larger "Place". For instance, a Place might be Earth where a Destination might be Bellevue, Washington. (Please, pick a more interesting destination if you come to visit Earth).
+/// </summary>
+public partial class DestinyDestinationDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// On to one of the more confusing subjects of the API. What is a Destination, and what is the relationship between it, Activities, Locations, and Places?
-	/// A "Destination" is a specific region/city/area of a larger "Place". For instance, a Place might be Earth where a Destination might be Bellevue, Washington. (Please, pick a more interesting destination if you come to visit Earth).
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyDestinationDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("placeHash")]
-		public uint PlaceHash { get; set; }
+	/// <summary>
+	/// The place that "owns" this Destination. Use this hash to look up the DestinyPlaceDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("placeHash")]
+	public uint? PlaceHash { get; set; }
 
-		[JsonProperty("defaultFreeroamActivityHash")]
-		public uint DefaultFreeroamActivityHash { get; set; }
+	/// <summary>
+	/// If this Destination has a default Free-Roam activity, this is the hash for that Activity. Use it to look up the DestinyActivityDefintion.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultFreeroamActivityHash")]
+	public uint? DefaultFreeroamActivityHash { get; set; }
 
-		[JsonProperty("activityGraphEntries")]
-		public Destiny.Definitions.DestinyActivityGraphListEntryDefinition[] ActivityGraphEntries { get; set; }
+	/// <summary>
+	/// If the Destination has default Activity Graphs (i.e. "Map") that should be shown in the director, this is the list of those Graphs. At most, only one should be active at any given time for a Destination: these would represent, for example, different variants on a Map if the Destination is changing on a macro level based on game state.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphEntries")]
+	public global::BungieNet.Destiny.Definitions.DestinyActivityGraphListEntryDefinition[] ActivityGraphEntries { get; set; }
 
-		[JsonProperty("bubbleSettings")]
-		public Destiny.Definitions.DestinyDestinationBubbleSettingDefinition[] BubbleSettings { get; set; }
+	/// <summary>
+	/// A Destination may have many "Bubbles" zones with human readable properties.
+	/// We don't get as much info as I'd like about them - I'd love to return info like where on the map they are located - but at least this gives you the name of those bubbles. bubbleSettings and bubbles both have the identical number of entries, and you should match up their indexes to provide matching bubble and bubbleSettings data.
+	/// DEPRECATED - Just use bubbles, it now has this data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bubbleSettings")]
+	public global::BungieNet.Destiny.Definitions.DestinyDestinationBubbleSettingDefinition[] BubbleSettings { get; set; }
 
-		[JsonProperty("bubbles")]
-		public Destiny.Definitions.DestinyBubbleDefinition[] Bubbles { get; set; }
-	}
+	/// <summary>
+	/// This provides the unique identifiers for every bubble in the destination (only guaranteed unique within the destination), and any intrinsic properties of the bubble.
+	/// bubbleSettings and bubbles both have the identical number of entries, and you should match up their indexes to provide matching bubble and bubbleSettings data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bubbles")]
+	public global::BungieNet.Destiny.Definitions.DestinyBubbleDefinition[] Bubbles { get; set; }
 }

@@ -7,20 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class SingleComponentResponseOfDestinyItemSocketsComponent
 {
-	public partial class SingleComponentResponseOfDestinyItemSocketsComponent
-	{
-		[JsonProperty("data")]
-		public Destiny.Entities.Items.DestinyItemSocketsComponent Data { get; set; }
+	/// <summary>
+	/// Instanced items can have sockets, which are slots on the item where plugs can be inserted.
+	/// Sockets are a bit complex: be sure to examine the documentation on the DestinyInventoryItemDefinition's "socket" block and elsewhere on these objects for more details.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("data")]
+	public global::BungieNet.Destiny.Entities.Items.DestinyItemSocketsComponent Data { get; set; }
 
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

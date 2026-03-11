@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalWeaponStatsData
 {
-	public partial class DestinyHistoricalWeaponStatsData
-	{
-		[JsonProperty("weapons")]
-		public Destiny.HistoricalStats.DestinyHistoricalWeaponStats[] Weapons { get; set; }
-	}
+	/// <summary>
+	/// List of weapons and their perspective values.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("weapons")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalWeaponStats[] Weapons { get; set; }
 }

@@ -1,37 +1,67 @@
 ﻿using System.Collections;
-using Microsoft.OpenApi.Models;
-using Microsoft.OpenApi.Readers;
+using Microsoft.OpenApi;
 
 namespace LibraryGenerator;
 
 public static class ExtensionMethods
 {
-	extension(IEnumerable source)
+	extension<T>(IEnumerable<T?> source)
+		where T : notnull
 	{
-		public IEnumerable<TResult> OfExactType<TResult>()
+		public IEnumerable<T> WhereNotNull()
 		{
-			ArgumentNullException.ThrowIfNull(source);
-
-			return IsTypeIterator(source, typeof(TResult));
-
-			static IEnumerable<TResult> IsTypeIterator(IEnumerable source, Type targetType)
+			foreach (T? item in source)
 			{
-				foreach (object item in source)
-				{
-					if (item is TResult result && item.GetType() == targetType)
-						yield return result;
-				}
+				if (item is not null)
+					yield return item;
 			}
 		}
 	}
 
-	extension(OpenApiStreamReader reader)
+	extension(HttpMethod method)
 	{
-		public OpenApiDocument Read(Stream input)
+		public string AsPascalCase
 		{
-			ArgumentNullException.ThrowIfNull(reader);
+			get
+			{
+				ArgumentNullException.ThrowIfNull(method);
 
-			return reader.Read(input, out OpenApiDiagnostic _);
+				string verb = method.Method;
+
+				return verb switch
+				{
+					"GET" => "Get",
+					"POST" => "Post",
+					// GET and POST are the only ones used.
+					_ => string.Concat(char.ToUpperInvariant(verb[0]), verb[1..].ToLowerInvariant())
+				};
+
+			}
+		}
+	}
+
+	extension(ParameterLocation)
+	{
+		public static ParameterLocation Body => (ParameterLocation)(-1);
+	}
+
+	extension(Type type)
+	{
+		public string QualifiedName => ((TypeReference)type).QualifiedName;
+
+		public bool IsPrimative
+		{
+			get
+			{
+				return type == typeof(bool) ||
+					type == typeof(short) ||
+					type == typeof(int) ||
+					type == typeof(long) ||
+					type == typeof(uint) ||
+					type == typeof(float) ||
+					type == typeof(double) ||
+					type == typeof(decimal);
+			}
 		}
 	}
 }

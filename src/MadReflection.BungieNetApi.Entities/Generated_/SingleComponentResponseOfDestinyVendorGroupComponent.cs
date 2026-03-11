@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class SingleComponentResponseOfDestinyVendorGroupComponent
 {
-	public partial class SingleComponentResponseOfDestinyVendorGroupComponent
-	{
-		[JsonProperty("data")]
-		public Destiny.Components.Vendors.DestinyVendorGroupComponent Data { get; set; }
+	/// <summary>
+	/// This component returns references to all of the Vendors in the response, grouped by categorizations that Bungie has deemed to be interesting, in the order in which both the groups and the vendors within that group should be rendered.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("data")]
+	public global::BungieNet.Destiny.Components.Vendors.DestinyVendorGroupComponent Data { get; set; }
 
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

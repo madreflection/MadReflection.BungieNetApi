@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Sockets;
 
-namespace BungieNet.Destiny.Definitions.Sockets
+public partial class DestinySocketTypeScalarMaterialRequirementEntry
 {
-	public partial class DestinySocketTypeScalarMaterialRequirementEntry
-	{
-		[JsonProperty("currencyItemHash")]
-		public uint CurrencyItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("currencyItemHash")]
+	public uint? CurrencyItemHash { get; set; }
 
-		[JsonProperty("scalarValue")]
-		public int ScalarValue { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("scalarValue")]
+	public int? ScalarValue { get; set; }
 }

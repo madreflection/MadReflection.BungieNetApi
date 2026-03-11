@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Sockets are grouped into categories in the UI. These define which category and which sockets are under that category.
+/// </summary>
+public partial class DestinyItemSocketCategoryDefinition
 {
 	/// <summary>
-	/// Sockets are grouped into categories in the UI. These define which category and which sockets are under that category.
+	/// The hash for the Socket Category: a quick way to go get the header display information for the category. Use it to look up DestinySocketCategoryDefinition info.
 	/// </summary>
-	public partial class DestinyItemSocketCategoryDefinition
-	{
-		[JsonProperty("socketCategoryHash")]
-		public uint SocketCategoryHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketCategoryHash")]
+	public uint? SocketCategoryHash { get; set; }
 
-		[JsonProperty("socketIndexes")]
-		public int[] SocketIndexes { get; set; }
-	}
+	/// <summary>
+	/// Use these indexes to look up the sockets in the "sockets.socketEntries" property on the item definition. These are the indexes under the category, in game-rendered order.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketIndexes")]
+	public int[] SocketIndexes { get; set; }
 }

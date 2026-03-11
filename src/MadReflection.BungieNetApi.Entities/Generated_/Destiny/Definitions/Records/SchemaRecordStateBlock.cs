@@ -7,17 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+public partial class SchemaRecordStateBlock
 {
-	public partial class SchemaRecordStateBlock
-	{
-		[JsonProperty("featuredPriority")]
-		public int FeaturedPriority { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("featuredPriority")]
+	public int? FeaturedPriority { get; set; }
 
-		[JsonProperty("obscuredString")]
-		public string ObscuredString { get; set; }
-	}
+	/// <summary>
+	/// A display name override to show when this record is 'obscured' instead of the default obscured display name.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("obscuredName")]
+	public string ObscuredName { get; set; }
+
+	/// <summary>
+	/// A display description override to show when this record is 'obscured' instead of the default obscured display description.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("obscuredDescription")]
+	public string ObscuredDescription { get; set; }
 }

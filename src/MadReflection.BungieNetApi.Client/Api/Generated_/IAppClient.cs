@@ -7,98 +7,96 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface IAppClient
 {
-	public interface IAppClient
+	global::System.Threading.Tasks.Task<global::BungieNet.Applications.ApiUsage> GetApplicationApiUsage(global::System.DateTime end, global::System.DateTime start, int applicationId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Applications.Application[]> GetBungieApplications(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, string>> GetAvailableLocales(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Common.Models.CoreSettingsConfiguration> GetCommonSettings(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Common.Models.CoreSystem>> GetUserSystemOverrides(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GlobalAlert[]> GetGlobalAlerts(bool includestreaming, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.IAppClient App { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.IAppClient
+{
+	public global::BungieNet.Api.IAppClient App => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Applications.ApiUsage> global::BungieNet.Api.IAppClient.GetApplicationApiUsage(global::System.DateTime end, global::System.DateTime start, int applicationId, global::System.Threading.CancellationToken cancellationToken)
 	{
-		Applications.ApiUsage GetApplicationApiUsage(int applicationId, DateTime end, DateTime start);
-		Task<Applications.ApiUsage> GetApplicationApiUsageAsync(int applicationId, DateTime end, DateTime start);
-
-		Applications.Application[] GetBungieApplications();
-		Task<Applications.Application[]> GetBungieApplicationsAsync();
-
-		System.Collections.Generic.Dictionary<string, string> GetAvailableLocales();
-		Task<System.Collections.Generic.Dictionary<string, string>> GetAvailableLocalesAsync();
-
-		Common.Models.CoreSettingsConfiguration GetCommonSettings();
-		Task<Common.Models.CoreSettingsConfiguration> GetCommonSettingsAsync();
-
-		System.Collections.Generic.Dictionary<string, Common.Models.CoreSystem> GetUserSystemOverrides();
-		Task<System.Collections.Generic.Dictionary<string, Common.Models.CoreSystem>> GetUserSystemOverridesAsync();
-
-		GlobalAlert[] GetGlobalAlerts(bool includestreaming);
-		Task<GlobalAlert[]> GetGlobalAlertsAsync(bool includestreaming);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/App/ApiUsage/"),
+			global::BungieNet.Api.PathPart.Parameter(applicationId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
+		{
+			global::BungieNet.Api.QueryStringItem.Create("end", end),
+			global::BungieNet.Api.QueryStringItem.Create("start", start)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Applications.ApiUsage>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Applications.Application[]> global::BungieNet.Api.IAppClient.GetBungieApplications(global::System.Threading.CancellationToken cancellationToken)
 	{
-		IAppClient App { get; }
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/App/FirstParty/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Applications.Application[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : IAppClient
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, string>> global::BungieNet.Api.IAppClient.GetAvailableLocales(global::System.Threading.CancellationToken cancellationToken)
 	{
-		public IAppClient App => this;
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GetAvailableLocales/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, string>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
+	async global::System.Threading.Tasks.Task<global::BungieNet.Common.Models.CoreSettingsConfiguration> global::BungieNet.Api.IAppClient.GetCommonSettings(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Settings/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Common.Models.CoreSettingsConfiguration>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Applications.ApiUsage IAppClient.GetApplicationApiUsage(int applicationId, DateTime end, DateTime start) => App.GetApplicationApiUsageAsync(applicationId, end, start).GetAwaiter().GetResult();
-		Task<Applications.ApiUsage> IAppClient.GetApplicationApiUsageAsync(int applicationId, DateTime end, DateTime start)
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Common.Models.CoreSystem>> global::BungieNet.Api.IAppClient.GetUserSystemOverrides(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/UserSystemOverrides/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Common.Models.CoreSystem>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.GlobalAlert[]> global::BungieNet.Api.IAppClient.GetGlobalAlerts(bool includestreaming, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GlobalAlerts/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "App", "ApiUsage", applicationId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("end", end.ToString()),
-				new QueryStringItem("start", start.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Applications.ApiUsage>(uri);
-		}
-
-		Applications.Application[] IAppClient.GetBungieApplications() => App.GetBungieApplicationsAsync().GetAwaiter().GetResult();
-		Task<Applications.Application[]> IAppClient.GetBungieApplicationsAsync()
-		{
-			string[] pathSegments = new string[] { "App", "FirstParty" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityArrayAsync<Applications.Application>(uri);
-		}
-
-		System.Collections.Generic.Dictionary<string, string> IAppClient.GetAvailableLocales() => App.GetAvailableLocalesAsync().GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, string>> IAppClient.GetAvailableLocalesAsync()
-		{
-			string[] pathSegments = new string[] { "GetAvailableLocales" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, string>>(uri);
-		}
-
-		Common.Models.CoreSettingsConfiguration IAppClient.GetCommonSettings() => App.GetCommonSettingsAsync().GetAwaiter().GetResult();
-		Task<Common.Models.CoreSettingsConfiguration> IAppClient.GetCommonSettingsAsync()
-		{
-			string[] pathSegments = new string[] { "Settings" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Common.Models.CoreSettingsConfiguration>(uri);
-		}
-
-		System.Collections.Generic.Dictionary<string, Common.Models.CoreSystem> IAppClient.GetUserSystemOverrides() => App.GetUserSystemOverridesAsync().GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, Common.Models.CoreSystem>> IAppClient.GetUserSystemOverridesAsync()
-		{
-			string[] pathSegments = new string[] { "UserSystemOverrides" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, Common.Models.CoreSystem>>(uri);
-		}
-
-		GlobalAlert[] IAppClient.GetGlobalAlerts(bool includestreaming) => App.GetGlobalAlertsAsync(includestreaming).GetAwaiter().GetResult();
-		Task<GlobalAlert[]> IAppClient.GetGlobalAlertsAsync(bool includestreaming)
-		{
-			string[] pathSegments = new string[] { "GlobalAlerts" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("includestreaming", includestreaming.ToString().ToLower())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityArrayAsync<GlobalAlert>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("includestreaming", includestreaming)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.GlobalAlert[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

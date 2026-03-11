@@ -7,68 +7,73 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Fireteam;
 
-namespace BungieNet.Fireteam
+public partial class FireteamSummary
 {
-	public partial class FireteamSummary
-	{
-		[JsonProperty("fireteamId")]
-		public long FireteamId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("fireteamId")]
+	public long? FireteamId { get; set; }
 
-		[JsonProperty("groupId")]
-		public long GroupId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupId")]
+	public long? GroupId { get; set; }
 
-		[JsonProperty("platform")]
-		public Fireteam.FireteamPlatform Platform { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("platform")]
+	public global::BungieNet.Fireteam.FireteamPlatform Platform { get; set; }
 
-		[JsonProperty("activityType")]
-		public int ActivityType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityType")]
+	public int? ActivityType { get; set; }
 
-		[JsonProperty("isImmediate")]
-		public bool IsImmediate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isImmediate")]
+	public bool? IsImmediate { get; set; }
 
-		[JsonProperty("scheduledTime")]
-		public DateTime? ScheduledTime { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("scheduledTime")]
+	public global::System.DateTime? ScheduledTime { get; set; }
 
-		[JsonProperty("ownerMembershipId")]
-		public long OwnerMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ownerMembershipId")]
+	public long? OwnerMembershipId { get; set; }
 
-		[JsonProperty("playerSlotCount")]
-		public int PlayerSlotCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("playerSlotCount")]
+	public int? PlayerSlotCount { get; set; }
 
-		[JsonProperty("alternateSlotCount")]
-		public int? AlternateSlotCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("alternateSlotCount")]
+	public int? AlternateSlotCount { get; set; }
 
-		[JsonProperty("availablePlayerSlotCount")]
-		public int AvailablePlayerSlotCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("availablePlayerSlotCount")]
+	public int? AvailablePlayerSlotCount { get; set; }
 
-		[JsonProperty("availableAlternateSlotCount")]
-		public int AvailableAlternateSlotCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("availableAlternateSlotCount")]
+	public int? AvailableAlternateSlotCount { get; set; }
 
-		[JsonProperty("title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("title")]
+	public string Title { get; set; }
 
-		[JsonProperty("dateCreated")]
-		public DateTime DateCreated { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateCreated")]
+	public global::System.DateTime? DateCreated { get; set; }
 
-		[JsonProperty("dateModified")]
-		public DateTime? DateModified { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateModified")]
+	public global::System.DateTime? DateModified { get; set; }
 
-		[JsonProperty("isPublic")]
-		public bool IsPublic { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublic")]
+	public bool? IsPublic { get; set; }
 
-		[JsonProperty("locale")]
-		public string Locale { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("locale")]
+	public string Locale { get; set; }
 
-		[JsonProperty("isValid")]
-		public bool IsValid { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isValid")]
+	public bool? IsValid { get; set; }
 
-		[JsonProperty("datePlayerModified")]
-		public DateTime DatePlayerModified { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("datePlayerModified")]
+	public global::System.DateTime? DatePlayerModified { get; set; }
 
-		[JsonProperty("titleBeforeModeration")]
-		public string TitleBeforeModeration { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("titleBeforeModeration")]
+	public string TitleBeforeModeration { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("ownerCurrentGuardianRankSnapshot")]
+	public int? OwnerCurrentGuardianRankSnapshot { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("ownerHighestLifetimeGuardianRankSnapshot")]
+	public int? OwnerHighestLifetimeGuardianRankSnapshot { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("ownerTotalCommendationScoreSnapshot")]
+	public int? OwnerTotalCommendationScoreSnapshot { get; set; }
 }

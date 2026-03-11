@@ -1,15 +1,12 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions.Sockets;
 
-namespace BungieNet.Destiny.Definitions.Sockets
+partial class DestinyInsertPlugActionDefinition
 {
-	partial class DestinyInsertPlugActionDefinition
-	{
-		[Undocumented]
-		[JsonProperty("actionSoundHash")]
-		public uint ActionSoundHash { get; set; }
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionSoundHash")]
+	public uint ActionSoundHash { get; set; }
 
-		[Undocumented]
-		[JsonProperty("isPositiveAction")]
-		public bool IsPositiveAction { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPositiveAction")]
+	public bool IsPositiveAction { get; set; }
 }

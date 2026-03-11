@@ -7,18 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// A reference to an Activity Modifier from another entity, such as an Activity (for now, just Activities).
+/// This defines some
+/// </summary>
+public partial class DestinyActivityModifierReferenceDefinition
 {
 	/// <summary>
-	/// A reference to an Activity Modifier from another entity, such as an Activity (for now, just Activities).
-	/// This defines some
+	/// The hash identifier for the DestinyActivityModifierDefinition referenced by this activity.
 	/// </summary>
-	public partial class DestinyActivityModifierReferenceDefinition
-	{
-		[JsonProperty("activityModifierHash")]
-		public uint ActivityModifierHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityModifierHash")]
+	public uint? ActivityModifierHash { get; set; }
 }

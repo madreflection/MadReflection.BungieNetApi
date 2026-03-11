@@ -7,20 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum BucketCategory
 {
-	public enum BucketCategory
-	{
-		Invisible = 0,
+	Invisible = 0,
 
-		Item = 1,
+	Item = 1,
 
-		Currency = 2,
+	Currency = 2,
 
-		Equippable = 3,
+	Equippable = 3,
 
-		Ignored = 4
-	}
+	Ignored = 4
 }

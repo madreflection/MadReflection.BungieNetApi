@@ -7,20 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum ForumTopicsQuickDateEnum
 {
-	public enum ForumTopicsQuickDateEnum
-	{
-		All = 0,
+	All = 0,
 
-		LastYear = 1,
+	LastYear = 1,
 
-		LastMonth = 2,
+	LastMonth = 2,
 
-		LastWeek = 3,
+	LastWeek = 3,
 
-		LastDay = 4
-	}
+	LastDay = 4
 }

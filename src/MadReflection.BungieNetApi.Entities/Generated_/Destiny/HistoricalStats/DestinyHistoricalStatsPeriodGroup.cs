@@ -7,20 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalStatsPeriodGroup
 {
-	public partial class DestinyHistoricalStatsPeriodGroup
-	{
-		[JsonProperty("period")]
-		public DateTime Period { get; set; }
+	/// <summary>
+	/// Period for the group. If the stat periodType is day, then this will have a specific day. If the type is monthly, then this value will be the first day of the applicable month. This value is not set when the periodType is 'all time'.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("period")]
+	public global::System.DateTime? Period { get; set; }
 
-		[JsonProperty("activityDetails")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsActivity ActivityDetails { get; set; }
+	/// <summary>
+	/// If the period group is for a specific activity, this property will be set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityDetails")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsActivity ActivityDetails { get; set; }
 
-		[JsonProperty("values")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
-	}
+	/// <summary>
+	/// Collection of stats for the period.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("values")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
 }

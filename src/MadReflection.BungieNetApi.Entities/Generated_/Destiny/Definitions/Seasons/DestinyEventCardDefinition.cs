@@ -7,44 +7,58 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Seasons;
 
-namespace BungieNet.Destiny.Definitions.Seasons
+/// <summary>
+/// Defines the properties of an 'Event Card' in Destiny 2, to coincide with a seasonal event for additional challenges, premium rewards, a new seal, and a special title. For example: Solstice of Heroes 2022.
+/// </summary>
+public partial class DestinyEventCardDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Defines the properties of an 'Event Card' in Destiny 2, to coincide with a seasonal event for additional challenges, premium rewards, a new seal, and a special title. For example: Solstice of Heroes 2022.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyEventCardDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("linkRedirectPath")]
-		public string LinkRedirectPath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("linkRedirectPath")]
+	public string LinkRedirectPath { get; set; }
 
-		[JsonProperty("color")]
-		public Destiny.Misc.DestinyColor Color { get; set; }
+	/// <summary>
+	/// Represents a color whose RGBA values are all represented as values between 0 and 255.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("color")]
+	public global::BungieNet.Destiny.Misc.DestinyColor Color { get; set; }
 
-		[JsonProperty("images")]
-		public Destiny.Definitions.Seasons.DestinyEventCardImages Images { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("images")]
+	public global::BungieNet.Destiny.Definitions.Seasons.DestinyEventCardImages Images { get; set; }
 
-		[JsonProperty("triumphsPresentationNodeHash")]
-		public uint TriumphsPresentationNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("triumphsPresentationNodeHash")]
+	public uint? TriumphsPresentationNodeHash { get; set; }
 
-		[JsonProperty("sealPresentationNodeHash")]
-		public uint SealPresentationNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("sealPresentationNodeHash")]
+	public uint? SealPresentationNodeHash { get; set; }
 
-		[JsonProperty("ticketCurrencyItemHash")]
-		public uint TicketCurrencyItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("eventCardCurrencyList")]
+	public uint[] EventCardCurrencyList { get; set; }
 
-		[JsonProperty("ticketVendorHash")]
-		public uint TicketVendorHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ticketCurrencyItemHash")]
+	public uint? TicketCurrencyItemHash { get; set; }
 
-		[JsonProperty("ticketVendorCategoryHash")]
-		public uint TicketVendorCategoryHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ticketVendorHash")]
+	public uint? TicketVendorHash { get; set; }
 
-		[JsonProperty("endTime")]
-		public long EndTime { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("ticketVendorCategoryHash")]
+	public uint? TicketVendorCategoryHash { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("endTime")]
+	public long? EndTime { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardProgressionHash")]
+	public uint? RewardProgressionHash { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardProgressionHashList")]
+	public uint[] RewardProgressionHashList { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("weeklyChallengesPresentationNodeHash")]
+	public uint? WeeklyChallengesPresentationNodeHash { get; set; }
 }

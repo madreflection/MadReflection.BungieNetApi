@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Responses;
 
-namespace BungieNet.Destiny.Responses
+/// <summary>
+/// A response containing all of the components for all requested vendors.
+/// </summary>
+public partial class InventoryChangedResponse
 {
 	/// <summary>
-	/// A response containing all of the components for all requested vendors.
+	/// Items that appeared in the inventory possibly as a result of an action.
 	/// </summary>
-	public partial class InventoryChangedResponse
-	{
-		[JsonProperty("addedInventoryItems")]
-		public Destiny.Entities.Items.DestinyItemComponent[] AddedInventoryItems { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("addedInventoryItems")]
+	public global::BungieNet.Destiny.Entities.Items.DestinyItemComponent[] AddedInventoryItems { get; set; }
 
-		[JsonProperty("removedInventoryItems")]
-		public Destiny.Entities.Items.DestinyItemComponent[] RemovedInventoryItems { get; set; }
-	}
+	/// <summary>
+	/// Items that disappeared from the inventory possibly as a result of an action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("removedInventoryItems")]
+	public global::BungieNet.Destiny.Entities.Items.DestinyItemComponent[] RemovedInventoryItems { get; set; }
 }

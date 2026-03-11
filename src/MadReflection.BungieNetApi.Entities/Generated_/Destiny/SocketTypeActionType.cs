@@ -7,19 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum SocketTypeActionType
 {
-	/// <summary>
-	/// Indicates the type of actions that can be performed
-	/// </summary>
-	public enum SocketTypeActionType
-	{
-		InsertPlug = 0,
+	InsertPlug = 0,
 
-		InfuseItem = 1,
+	InfuseItem = 1,
 
-		ReinitializeSocket = 2
-	}
+	ReinitializeSocket = 2
 }

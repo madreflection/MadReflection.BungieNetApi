@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class ExactSearchRequest
 {
-	public partial class ExactSearchRequest
-	{
-		[JsonProperty("displayName")]
-		public string DisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
+	public string DisplayName { get; set; }
 
-		[JsonProperty("displayNameCode")]
-		public short DisplayNameCode { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayNameCode")]
+	public short? DisplayNameCode { get; set; }
 }

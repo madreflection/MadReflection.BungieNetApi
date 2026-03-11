@@ -7,19 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum HostGuidedGamesPermissionLevel
 {
-	/// <summary>
-	/// Used for setting the guided game permission level override (admins and founders can always host guided games).
-	/// </summary>
-	public enum HostGuidedGamesPermissionLevel
-	{
-		None = 0,
+	None = 0,
 
-		Beginner = 1,
+	Beginner = 1,
 
-		Member = 2
-	}
+	Member = 2
 }

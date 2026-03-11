@@ -7,32 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Seasons;
 
-namespace BungieNet.Destiny.Definitions.Seasons
+public partial class DestinyEventCardImages
 {
-	public partial class DestinyEventCardImages
-	{
-		[JsonProperty("unownedCardSleeveImagePath")]
-		public string UnownedCardSleeveImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("unownedCardSleeveImagePath")]
+	public string UnownedCardSleeveImagePath { get; set; }
 
-		[JsonProperty("unownedCardSleeveWrapImagePath")]
-		public string UnownedCardSleeveWrapImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("unownedCardSleeveWrapImagePath")]
+	public string UnownedCardSleeveWrapImagePath { get; set; }
 
-		[JsonProperty("cardIncompleteImagePath")]
-		public string CardIncompleteImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("cardIncompleteImagePath")]
+	public string CardIncompleteImagePath { get; set; }
 
-		[JsonProperty("cardCompleteImagePath")]
-		public string CardCompleteImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("cardCompleteImagePath")]
+	public string CardCompleteImagePath { get; set; }
 
-		[JsonProperty("cardCompleteWrapImagePath")]
-		public string CardCompleteWrapImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("cardCompleteWrapImagePath")]
+	public string CardCompleteWrapImagePath { get; set; }
 
-		[JsonProperty("progressIconImagePath")]
-		public string ProgressIconImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressIconImagePath")]
+	public string ProgressIconImagePath { get; set; }
 
-		[JsonProperty("themeBackgroundImagePath")]
-		public string ThemeBackgroundImagePath { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("themeBackgroundImagePath")]
+	public string ThemeBackgroundImagePath { get; set; }
 }

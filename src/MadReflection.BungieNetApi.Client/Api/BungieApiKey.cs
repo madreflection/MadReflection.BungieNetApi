@@ -1,14 +1,16 @@
 ﻿using System;
-namespace BungieNet.Api
+
+namespace BungieNet.Api;
+
+public sealed class BungieApiKey : IBungieApiKey
 {
-	public sealed class BungieApiKey : IBungieApiKey
+	public BungieApiKey(string key)
 	{
-		public BungieApiKey(string key)
-		{
-			Value = key ?? throw new ArgumentNullException(nameof(key));
-		}
+		ArgumentNullException.ThrowIfNull(key);
 
-
-		public string Value { get; }
+		Value = key;
 	}
+
+
+	public string Value { get; }
 }

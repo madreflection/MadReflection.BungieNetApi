@@ -7,56 +7,59 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content;
 
-namespace BungieNet.Content
+public partial class ContentItemPublicContract
 {
-	public partial class ContentItemPublicContract
-	{
-		[JsonProperty("contentId")]
-		public long ContentId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("contentId")]
+	public long? ContentId { get; set; }
 
-		[JsonProperty("cType")]
-		public string CType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("cType")]
+	public string CType { get; set; }
 
-		[JsonProperty("cmsPath")]
-		public string CmsPath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("cmsPath")]
+	public string CmsPath { get; set; }
 
-		[JsonProperty("creationDate")]
-		public DateTime CreationDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("creationDate")]
+	public global::System.DateTime? CreationDate { get; set; }
 
-		[JsonProperty("modifyDate")]
-		public DateTime ModifyDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("modifyDate")]
+	public global::System.DateTime? ModifyDate { get; set; }
 
-		[JsonProperty("allowComments")]
-		public bool AllowComments { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowComments")]
+	public bool? AllowComments { get; set; }
 
-		[JsonProperty("hasAgeGate")]
-		public bool HasAgeGate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasAgeGate")]
+	public bool? HasAgeGate { get; set; }
 
-		[JsonProperty("minimumAge")]
-		public int MinimumAge { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("minimumAge")]
+	public int? MinimumAge { get; set; }
 
-		[JsonProperty("ratingImagePath")]
-		public string RatingImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ratingImagePath")]
+	public string RatingImagePath { get; set; }
 
-		[JsonProperty("author")]
-		public User.GeneralUser Author { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("author")]
+	public global::BungieNet.User.GeneralUser Author { get; set; }
 
-		[JsonProperty("autoEnglishPropertyFallback")]
-		public bool AutoEnglishPropertyFallback { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("autoEnglishPropertyFallback")]
+	public bool? AutoEnglishPropertyFallback { get; set; }
 
-		[JsonProperty("properties")]
-		public System.Collections.Generic.Dictionary<string, object> Properties { get; set; }
+	/// <summary>
+	/// Firehose content is really a collection of metadata and "properties", which are the potentially-but-not-strictly localizable data that comprises the meat of whatever content is being shown.
+	/// As Cole Porter would have crooned, "Anything Goes" with Firehose properties. They are most often strings, but they can theoretically be anything. They are JSON encoded, and could be JSON structures, simple strings, numbers etc... The Content Type of the item (cType) will describe the properties, and thus how they ought to be deserialized.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("properties")]
+	public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.Nodes.JsonNode> Properties { get; set; }
 
-		[JsonProperty("representations")]
-		public Content.ContentRepresentation[] Representations { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("representations")]
+	public global::BungieNet.Content.ContentRepresentation[] Representations { get; set; }
 
-		[JsonProperty("tags")]
-		public string[] Tags { get; set; }
+	/// <summary>
+	/// NOTE: Tags will always be lower case.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tags")]
+	public string[] Tags { get; set; }
 
-		[JsonProperty("commentSummary")]
-		public Content.CommentSummary CommentSummary { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("commentSummary")]
+	public global::BungieNet.Content.CommentSummary CommentSummary { get; set; }
 }

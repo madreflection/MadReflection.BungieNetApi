@@ -7,22 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyPresentationNodeType
 {
-	public enum DestinyPresentationNodeType
-	{
-		Default = 0,
+	Default = 0,
 
-		Category = 1,
+	Category = 1,
 
-		Collectibles = 2,
+	Collectibles = 2,
 
-		Records = 3,
+	Records = 3,
 
-		Metric = 4,
+	Metric = 4,
 
-		Craftable = 5
-	}
+	Craftable = 5
 }

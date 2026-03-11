@@ -7,20 +7,24 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Items;
 
-namespace BungieNet.Destiny.Entities.Items
+/// <summary>
+/// Many items can be rendered in 3D. When you request this block, you will obtain the custom data needed to render this specific instance of the item.
+/// </summary>
+public partial class DestinyItemRenderComponent
 {
 	/// <summary>
-	/// Many items can be rendered in 3D. When you request this block, you will obtain the custom data needed to render this specific instance of the item.
+	/// If you should use custom dyes on this item, it will be indicated here.
 	/// </summary>
-	public partial class DestinyItemRenderComponent
-	{
-		[JsonProperty("useCustomDyes")]
-		public bool UseCustomDyes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("useCustomDyes")]
+	public bool? UseCustomDyes { get; set; }
 
-		[JsonProperty("artRegions")]
-		public System.Collections.Generic.Dictionary<int, int> ArtRegions { get; set; }
-	}
+	/// <summary>
+	/// A dictionary for rendering gear components, with:
+	/// key = Art Arrangement Region Index
+	/// value = The chosen Arrangement Index for the Region, based on the value of a stat on the item used for making the choice.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("artRegions")]
+	public global::System.Collections.Generic.Dictionary<int, int> ArtRegions { get; set; }
 }

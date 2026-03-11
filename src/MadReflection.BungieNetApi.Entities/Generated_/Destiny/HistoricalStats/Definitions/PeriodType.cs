@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.HistoricalStats.Definitions;
 
-namespace BungieNet.Destiny.HistoricalStats.Definitions
+public enum PeriodType
 {
-	public enum PeriodType
-	{
-		None = 0,
+	None = 0,
 
-		Daily = 1,
+	Daily = 1,
 
-		AllTime = 2,
+	AllTime = 2,
 
-		Activity = 3
-	}
+	Activity = 3
 }

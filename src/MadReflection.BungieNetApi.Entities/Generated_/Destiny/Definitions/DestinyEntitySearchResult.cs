@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// The results of a search for Destiny content. This will be improved on over time, I've been doing some experimenting to see what might be useful.
+/// </summary>
+public partial class DestinyEntitySearchResult
 {
 	/// <summary>
-	/// The results of a search for Destiny content. This will be improved on over time, I've been doing some experimenting to see what might be useful.
+	/// A list of suggested words that might make for better search results, based on the text searched for.
 	/// </summary>
-	public partial class DestinyEntitySearchResult
-	{
-		[JsonProperty("suggestedWords")]
-		public string[] SuggestedWords { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("suggestedWords")]
+	public string[] SuggestedWords { get; set; }
 
-		[JsonProperty("results")]
-		public SearchResultOfDestinyEntitySearchResultItem Results { get; set; }
-	}
+	/// <summary>
+	/// The items found that are matches/near matches for the searched-for term, sorted by something vaguely resembling "relevance". Hopefully this will get better in the future.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("results")]
+	public global::BungieNet.SearchResultOfDestinyEntitySearchResultItem Results { get; set; }
 }

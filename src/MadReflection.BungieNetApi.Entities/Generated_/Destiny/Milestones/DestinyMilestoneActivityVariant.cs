@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// Represents custom data that we know about an individual variant of an activity.
+/// </summary>
+public partial class DestinyMilestoneActivityVariant
 {
 	/// <summary>
-	/// Represents custom data that we know about an individual variant of an activity.
+	/// The hash for the specific variant of the activity related to this milestone. You can pull more detailed static info from the DestinyActivityDefinition, such as difficulty level.
 	/// </summary>
-	public partial class DestinyMilestoneActivityVariant
-	{
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("completionStatus")]
-		public Destiny.Milestones.DestinyMilestoneActivityCompletionStatus CompletionStatus { get; set; }
+	/// <summary>
+	/// An OPTIONAL component: if it makes sense to talk about this activity variant in terms of whether or not it has been completed or what progress you have made in it, this will be returned. Otherwise, this will be NULL.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("completionStatus")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneActivityCompletionStatus CompletionStatus { get; set; }
 
-		[JsonProperty("activityModeHash")]
-		public uint? ActivityModeHash { get; set; }
+	/// <summary>
+	/// The hash identifier of the most specific Activity Mode under which this activity is played. This is useful for situations where the activity in question is - for instance - a PVP map, but it's not clear what mode the PVP map is being played under. If it's a playlist, this will be less specific: but hopefully useful in some way.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityModeHash")]
+	public uint? ActivityModeHash { get; set; }
 
-		[JsonProperty("activityModeType")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType? ActivityModeType { get; set; }
-	}
+	/// <summary>
+	/// The enumeration equivalent of the most specific Activity Mode under which this activity is played.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityModeType")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType ActivityModeType { get; set; }
 }

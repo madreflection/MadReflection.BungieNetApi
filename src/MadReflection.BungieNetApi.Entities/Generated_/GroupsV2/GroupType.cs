@@ -7,14 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupType
 {
-	public enum GroupType
-	{
-		General = 0,
+	General = 0,
 
-		Clan = 1
-	}
+	Clan = 1
 }

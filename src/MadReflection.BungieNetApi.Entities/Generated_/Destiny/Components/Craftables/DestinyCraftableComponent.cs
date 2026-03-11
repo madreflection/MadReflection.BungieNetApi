@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Craftables;
 
-namespace BungieNet.Destiny.Components.Craftables
+public partial class DestinyCraftableComponent
 {
-	public partial class DestinyCraftableComponent
-	{
-		[JsonProperty("visible")]
-		public bool Visible { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("visible")]
+	public bool? Visible { get; set; }
 
-		[JsonProperty("failedRequirementIndexes")]
-		public int[] FailedRequirementIndexes { get; set; }
+	/// <summary>
+	/// If the requirements are not met for crafting this item, these will index into the list of failure strings.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("failedRequirementIndexes")]
+	public int[] FailedRequirementIndexes { get; set; }
 
-		[JsonProperty("sockets")]
-		public Destiny.Components.Craftables.DestinyCraftableSocketComponent[] Sockets { get; set; }
-	}
+	/// <summary>
+	/// Plug item state for the crafting sockets.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sockets")]
+	public global::BungieNet.Destiny.Components.Craftables.DestinyCraftableSocketComponent[] Sockets { get; set; }
 }

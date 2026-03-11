@@ -7,35 +7,52 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Advanced;
 
-namespace BungieNet.Destiny.Advanced
+public partial class AwaAuthorizationResult
 {
-	public partial class AwaAuthorizationResult
-	{
-		[JsonProperty("userSelection")]
-		public Destiny.Advanced.AwaUserSelection UserSelection { get; set; }
+	/// <summary>
+	/// Indication of how the user responded to the request. If the value is "Approved" the actionToken will contain the token that can be presented when performing the advanced write action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("userSelection")]
+	public global::BungieNet.Destiny.Advanced.AwaUserSelection UserSelection { get; set; }
 
-		[JsonProperty("responseReason")]
-		public Destiny.Advanced.AwaResponseReason ResponseReason { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("responseReason")]
+	public global::BungieNet.Destiny.Advanced.AwaResponseReason ResponseReason { get; set; }
 
-		[JsonProperty("developerNote")]
-		public string DeveloperNote { get; set; }
+	/// <summary>
+	/// Message to the app developer to help understand the response.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("developerNote")]
+	public string DeveloperNote { get; set; }
 
-		[JsonProperty("actionToken")]
-		public string ActionToken { get; set; }
+	/// <summary>
+	/// Credential used to prove the user authorized an advanced write action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionToken")]
+	public string ActionToken { get; set; }
 
-		[JsonProperty("maximumNumberOfUses")]
-		public int MaximumNumberOfUses { get; set; }
+	/// <summary>
+	/// This token may be used to perform the requested action this number of times, at a maximum. If this value is 0, then there is no limit.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("maximumNumberOfUses")]
+	public int? MaximumNumberOfUses { get; set; }
 
-		[JsonProperty("validUntil")]
-		public DateTime? ValidUntil { get; set; }
+	/// <summary>
+	/// Time, UTC, when token expires.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("validUntil")]
+	public global::System.DateTime? ValidUntil { get; set; }
 
-		[JsonProperty("type")]
-		public Destiny.Advanced.AwaType Type { get; set; }
+	/// <summary>
+	/// Advanced Write Action Type from the permission request.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("type")]
+	public global::BungieNet.Destiny.Advanced.AwaType Type { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
-	}
+	/// <summary>
+	/// MembershipType from the permission request.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 }

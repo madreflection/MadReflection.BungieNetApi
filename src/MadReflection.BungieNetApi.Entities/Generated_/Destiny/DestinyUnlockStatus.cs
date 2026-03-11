@@ -7,21 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+/// <summary>
+/// Indicates the status of an "Unlock Flag" on a Character or Profile.
+/// These are individual bits of state that can be either set or not set, and sometimes provide interesting human-readable information in their related DestinyUnlockDefinition.
+/// </summary>
+public partial class DestinyUnlockStatus
 {
 	/// <summary>
-	/// Indicates the status of an "Unlock Flag" on a Character or Profile.
-	/// These are individual bits of state that can be either set or not set, and sometimes provide interesting human-readable information in their related DestinyUnlockDefinition.
+	/// The hash identifier for the Unlock Flag. Use to lookup DestinyUnlockDefinition for static data. Not all unlocks have human readable data - in fact, most don't. But when they do, it can be very useful to show. Even if they don't have human readable data, you might be able to infer the meaning of an unlock flag with a bit of experimentation...
 	/// </summary>
-	public partial class DestinyUnlockStatus
-	{
-		[JsonProperty("unlockHash")]
-		public uint UnlockHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("unlockHash")]
+	public uint? UnlockHash { get; set; }
 
-		[JsonProperty("isSet")]
-		public bool IsSet { get; set; }
-	}
+	/// <summary>
+	/// Whether the unlock flag is set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isSet")]
+	public bool? IsSet { get; set; }
 }

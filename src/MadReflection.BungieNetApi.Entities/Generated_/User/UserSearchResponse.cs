@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class UserSearchResponse
 {
-	public partial class UserSearchResponse
-	{
-		[JsonProperty("searchResults")]
-		public User.UserSearchResponseDetail[] SearchResults { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("searchResults")]
+	public global::BungieNet.User.UserSearchResponseDetail[] SearchResults { get; set; }
 
-		[JsonProperty("page")]
-		public int Page { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("page")]
+	public int? Page { get; set; }
 
-		[JsonProperty("hasMore")]
-		public bool HasMore { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasMore")]
+	public bool? HasMore { get; set; }
 }

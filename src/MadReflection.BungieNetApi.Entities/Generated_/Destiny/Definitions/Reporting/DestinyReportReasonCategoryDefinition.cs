@@ -7,21 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Reporting;
 
-namespace BungieNet.Destiny.Definitions.Reporting
+/// <summary>
+/// If you're going to report someone for a Terms of Service violation, you need to choose a category and reason for the report. This definition holds both the categories and the reasons within those categories, for simplicity and my own laziness' sake.
+/// Note tha this means that, to refer to a Reason by reasonHash, you need a combination of the reasonHash *and* the associated ReasonCategory's hash: there are some reasons defined under multiple categories.
+/// </summary>
+public partial class DestinyReportReasonCategoryDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// If you're going to report someone for a Terms of Service violation, you need to choose a category and reason for the report. This definition holds both the categories and the reasons within those categories, for simplicity and my own laziness' sake.
-	/// Note tha this means that, to refer to a Reason by reasonHash, you need a combination of the reasonHash *and* the associated ReasonCategory's hash: there are some reasons defined under multiple categories.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyReportReasonCategoryDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("reasons")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Definitions.Reporting.DestinyReportReasonDefinition> Reasons { get; set; }
-	}
+	/// <summary>
+	/// The specific reasons for the report under this category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("reasons")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Definitions.Reporting.DestinyReportReasonDefinition> Reasons { get; set; }
 }

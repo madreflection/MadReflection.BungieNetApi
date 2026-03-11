@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Items;
 
-namespace BungieNet.Destiny.Definitions.Items
+/// <summary>
+/// Items can have Energy Capacity, and plugs can provide that capacity such as on a piece of Armor in Armor 2.0. This is how much "Energy" can be spent on activating plugs for this item.
+/// </summary>
+public partial class DestinyEnergyCapacityEntry
 {
 	/// <summary>
-	/// Items can have Energy Capacity, and plugs can provide that capacity such as on a piece of Armor in Armor 2.0. This is how much "Energy" can be spent on activating plugs for this item.
+	/// How much energy capacity this plug provides.
 	/// </summary>
-	public partial class DestinyEnergyCapacityEntry
-	{
-		[JsonProperty("capacityValue")]
-		public int CapacityValue { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("capacityValue")]
+	public int? CapacityValue { get; set; }
 
-		[JsonProperty("energyTypeHash")]
-		public uint EnergyTypeHash { get; set; }
+	/// <summary>
+	/// Energy provided by a plug is always of a specific type - this is the hash identifier for the energy type for which it provides Capacity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyTypeHash")]
+	public uint? EnergyTypeHash { get; set; }
 
-		[JsonProperty("energyType")]
-		public Destiny.DestinyEnergyType EnergyType { get; set; }
-	}
+	/// <summary>
+	/// The Energy Type for this energy capacity, in enum form for easy use.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyType")]
+	public global::BungieNet.Destiny.DestinyEnergyType EnergyType { get; set; }
 }

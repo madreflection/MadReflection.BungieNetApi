@@ -7,56 +7,85 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// A specific "spot" referred to by a location. Only one of these can be active at a time for a given Location.
+/// </summary>
+public partial class DestinyLocationReleaseDefinition
 {
 	/// <summary>
-	/// A specific "spot" referred to by a location. Only one of these can be active at a time for a given Location.
+	/// Sadly, these don't appear to be populated anymore (ever?)
 	/// </summary>
-	public partial class DestinyLocationReleaseDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("smallTransparentIcon")]
-		public string SmallTransparentIcon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("smallTransparentIcon")]
+	public string SmallTransparentIcon { get; set; }
 
-		[JsonProperty("mapIcon")]
-		public string MapIcon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("mapIcon")]
+	public string MapIcon { get; set; }
 
-		[JsonProperty("largeTransparentIcon")]
-		public string LargeTransparentIcon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("largeTransparentIcon")]
+	public string LargeTransparentIcon { get; set; }
 
-		[JsonProperty("spawnPoint")]
-		public uint SpawnPoint { get; set; }
+	/// <summary>
+	/// If we had map information, this spawnPoint would be interesting. But sadly, we don't have that info.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("spawnPoint")]
+	public uint? SpawnPoint { get; set; }
 
-		[JsonProperty("destinationHash")]
-		public uint DestinationHash { get; set; }
+	/// <summary>
+	/// The Destination being pointed to by this location.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinationHash")]
+	public uint? DestinationHash { get; set; }
 
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	/// <summary>
+	/// The Activity being pointed to by this location.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("activityGraphHash")]
-		public uint ActivityGraphHash { get; set; }
+	/// <summary>
+	/// The Activity Graph being pointed to by this location.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphHash")]
+	public uint? ActivityGraphHash { get; set; }
 
-		[JsonProperty("activityGraphNodeHash")]
-		public uint ActivityGraphNodeHash { get; set; }
+	/// <summary>
+	/// The Activity Graph Node being pointed to by this location. (Remember that Activity Graph Node hashes are only unique within an Activity Graph: so use the combination to find the node being spoken of)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphNodeHash")]
+	public uint? ActivityGraphNodeHash { get; set; }
 
-		[JsonProperty("activityBubbleName")]
-		public uint ActivityBubbleName { get; set; }
+	/// <summary>
+	/// The Activity Bubble within the Destination. Look this up in the DestinyDestinationDefinition's bubbles and bubbleSettings properties.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityBubbleName")]
+	public uint? ActivityBubbleName { get; set; }
 
-		[JsonProperty("activityPathBundle")]
-		public uint ActivityPathBundle { get; set; }
+	/// <summary>
+	/// If we had map information, this would tell us something cool about the path this location wants you to take. I wish we had map information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityPathBundle")]
+	public uint? ActivityPathBundle { get; set; }
 
-		[JsonProperty("activityPathDestination")]
-		public uint ActivityPathDestination { get; set; }
+	/// <summary>
+	/// If we had map information, this would tell us about path information related to destination on the map. Sad. Maybe you can do something cool with it. Go to town man.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityPathDestination")]
+	public uint? ActivityPathDestination { get; set; }
 
-		[JsonProperty("navPointType")]
-		public Destiny.DestinyActivityNavPointType NavPointType { get; set; }
+	/// <summary>
+	/// The type of Nav Point that this represents. See the enumeration for more info.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("navPointType")]
+	public global::BungieNet.Destiny.DestinyActivityNavPointType NavPointType { get; set; }
 
-		[JsonProperty("worldPosition")]
-		public int[] WorldPosition { get; set; }
-	}
+	/// <summary>
+	/// Looks like it should be the position on the map, but sadly it does not look populated... yet?
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("worldPosition")]
+	public int[] WorldPosition { get; set; }
 }

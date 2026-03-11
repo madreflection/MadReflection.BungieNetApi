@@ -7,26 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalStatsValue
 {
-	public partial class DestinyHistoricalStatsValue
-	{
-		[JsonProperty("statId")]
-		public string StatId { get; set; }
+	/// <summary>
+	/// Unique ID for this stat
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("statId")]
+	public string StatId { get; set; }
 
-		[JsonProperty("basic")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValuePair Basic { get; set; }
+	/// <summary>
+	/// Basic stat value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("basic")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValuePair Basic { get; set; }
 
-		[JsonProperty("pga")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValuePair Pga { get; set; }
+	/// <summary>
+	/// Per game average for the statistic, if applicable
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("pga")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValuePair Pga { get; set; }
 
-		[JsonProperty("weighted")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValuePair Weighted { get; set; }
+	/// <summary>
+	/// Weighted value of the stat if a weight greater than 1 has been assigned.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("weighted")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValuePair Weighted { get; set; }
 
-		[JsonProperty("activityId")]
-		public long? ActivityId { get; set; }
-	}
+	/// <summary>
+	/// When a stat represents the best, most, longest, fastest or some other personal best, the actual activity ID where that personal best was established is available on this property.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityId")]
+	public long? ActivityId { get; set; }
 }

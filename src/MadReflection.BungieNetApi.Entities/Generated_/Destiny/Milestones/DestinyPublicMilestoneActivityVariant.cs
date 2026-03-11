@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// Represents a variant of an activity that's relevant to a milestone.
+/// </summary>
+public partial class DestinyPublicMilestoneActivityVariant
 {
 	/// <summary>
-	/// Represents a variant of an activity that's relevant to a milestone.
+	/// The hash identifier of this activity variant. Examine the activity's definition in the Manifest database to determine what makes it a distinct variant. Usually it will be difficulty level or whether or not it is a guided game variant of the activity, but theoretically it could be distinguished in any arbitrary way.
 	/// </summary>
-	public partial class DestinyPublicMilestoneActivityVariant
-	{
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("activityModeHash")]
-		public uint? ActivityModeHash { get; set; }
+	/// <summary>
+	/// The hash identifier of the most specific Activity Mode under which this activity is played. This is useful for situations where the activity in question is - for instance - a PVP map, but it's not clear what mode the PVP map is being played under. If it's a playlist, this will be less specific: but hopefully useful in some way.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityModeHash")]
+	public uint? ActivityModeHash { get; set; }
 
-		[JsonProperty("activityModeType")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType? ActivityModeType { get; set; }
-	}
+	/// <summary>
+	/// The enumeration equivalent of the most specific Activity Mode under which this activity is played.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityModeType")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType ActivityModeType { get; set; }
 }

@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupSortBy
 {
-	public enum GroupSortBy
-	{
-		Name = 0,
+	Name = 0,
 
-		Date = 1,
+	Date = 1,
 
-		Popularity = 2,
+	Popularity = 2,
 
-		Id = 3
-	}
+	Id = 3
 }

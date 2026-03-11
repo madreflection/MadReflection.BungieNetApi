@@ -7,26 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum ForumTopicsSortEnum : byte
 {
-	public enum ForumTopicsSortEnum : byte
-	{
-		Default = 0,
+	Default = 0,
 
-		LastReplied = 1,
+	LastReplied = 1,
 
-		MostReplied = 2,
+	MostReplied = 2,
 
-		Popularity = 3,
+	Popularity = 3,
 
-		Controversiality = 4,
+	Controversiality = 4,
 
-		Liked = 5,
+	Liked = 5,
 
-		HighestRated = 6,
+	HighestRated = 6,
 
-		MostUpvoted = 7
-	}
+	MostUpvoted = 7
 }

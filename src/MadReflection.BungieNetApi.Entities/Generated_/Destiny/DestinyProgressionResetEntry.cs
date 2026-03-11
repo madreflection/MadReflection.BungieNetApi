@@ -7,21 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+/// <summary>
+/// Represents a season and the number of resets you had in that season.
+///  We do not necessarily - even for progressions with resets - track it over all seasons. So be careful and check the season numbers being returned.
+/// </summary>
+public partial class DestinyProgressionResetEntry
 {
-	/// <summary>
-	/// Represents a season and the number of resets you had in that season.
-	///  We do not necessarily - even for progressions with resets - track it over all seasons. So be careful and check the season numbers being returned.
-	/// </summary>
-	public partial class DestinyProgressionResetEntry
-	{
-		[JsonProperty("season")]
-		public int Season { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("season")]
+	public int? Season { get; set; }
 
-		[JsonProperty("resets")]
-		public int Resets { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("resets")]
+	public int? Resets { get; set; }
 }

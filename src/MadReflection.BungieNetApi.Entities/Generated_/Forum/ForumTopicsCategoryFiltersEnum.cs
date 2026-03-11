@@ -7,29 +7,26 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+[global::System.Flags]
+public enum ForumTopicsCategoryFiltersEnum
 {
-	[Flags]
-	public enum ForumTopicsCategoryFiltersEnum
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Links = 0x1,
+	Links = 0x1,
 
-		Questions = 0x2,
+	Questions = 0x2,
 
-		AnsweredQuestions = 0x4,
+	AnsweredQuestions = 0x4,
 
-		Media = 0x8,
+	Media = 0x8,
 
-		TextOnly = 0x10,
+	TextOnly = 0x10,
 
-		Announcement = 0x20,
+	Announcement = 0x20,
 
-		BungieOfficial = 0x40,
+	BungieOfficial = 0x40,
 
-		Polls = 0x80
-	}
+	Polls = 0x80
 }

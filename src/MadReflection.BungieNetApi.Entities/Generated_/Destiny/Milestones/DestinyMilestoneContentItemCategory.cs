@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// Part of our dynamic, localized Milestone content is arbitrary categories of items. These are built in our content management system, and thus aren't the same as programmatically generated rewards.
+/// </summary>
+public partial class DestinyMilestoneContentItemCategory
 {
-	/// <summary>
-	/// Part of our dynamic, localized Milestone content is arbitrary categories of items. These are built in our content management system, and thus aren't the same as programmatically generated rewards.
-	/// </summary>
-	public partial class DestinyMilestoneContentItemCategory
-	{
-		[JsonProperty("title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("title")]
+	public string Title { get; set; }
 
-		[JsonProperty("itemHashes")]
-		public uint[] ItemHashes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHashes")]
+	public uint[] ItemHashes { get; set; }
 }

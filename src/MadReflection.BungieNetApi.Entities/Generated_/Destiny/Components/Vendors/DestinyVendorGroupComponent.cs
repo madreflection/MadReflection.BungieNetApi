@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Vendors;
 
-namespace BungieNet.Destiny.Components.Vendors
+/// <summary>
+/// This component returns references to all of the Vendors in the response, grouped by categorizations that Bungie has deemed to be interesting, in the order in which both the groups and the vendors within that group should be rendered.
+/// </summary>
+public partial class DestinyVendorGroupComponent
 {
 	/// <summary>
-	/// This component returns references to all of the Vendors in the response, grouped by categorizations that Bungie has deemed to be interesting, in the order in which both the groups and the vendors within that group should be rendered.
+	/// The ordered list of groups being returned.
 	/// </summary>
-	public partial class DestinyVendorGroupComponent
-	{
-		[JsonProperty("groups")]
-		public Destiny.Components.Vendors.DestinyVendorGroup[] Groups { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("groups")]
+	public global::BungieNet.Destiny.Components.Vendors.DestinyVendorGroup[] Groups { get; set; }
 }

@@ -7,31 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinySocketCategoryStyle
 {
-	/// <summary>
-	/// Represents the possible and known UI styles used by the game for rendering Socket Categories.
-	/// </summary>
-	public enum DestinySocketCategoryStyle
-	{
-		Unknown = 0,
+	Unknown = 0,
 
-		Reusable = 1,
+	Reusable = 1,
 
-		Consumable = 2,
+	Consumable = 2,
 
-		Unlockable = 3,
+	Unlockable = 3,
 
-		Intrinsic = 4,
+	Intrinsic = 4,
 
-		EnergyMeter = 5,
+	EnergyMeter = 5,
 
-		LargePerk = 6,
+	LargePerk = 6,
 
-		Abilities = 7,
+	Abilities = 7,
 
-		Supers = 8
-	}
+	Supers = 8
 }

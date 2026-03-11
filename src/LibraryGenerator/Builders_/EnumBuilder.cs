@@ -1,86 +1,80 @@
-﻿using static LibraryGenerator.Util;
+﻿using LibraryGenerator.Writing;
 
 namespace LibraryGenerator;
 
 public class EnumBuilder : TypeBuilder
 {
-	public EnumBuilder(string name, Type underlyingType, bool isFlags, IEnumerable<EnumFieldBuilder >fields)
+	public EnumBuilder(string name, Type underlyingType, bool isFlags, IEnumerable<EnumFieldBuilder> fields)
 		: base(name)
 	{
 		UnderlyingType = underlyingType;
 		IsFlags = isFlags;
-		Fields = fields.ToList();
+		Fields = fields.ToArray();
 	}
 
-	public List<EnumFieldBuilder> Fields { get; } = [];
+	public Type UnderlyingType { get; }
+
+	public bool IsFlags { get; }
+
+	public EnumFieldBuilder[] Fields { get; }
 
 
-	public bool IsFlags { get; set; }
-
-	public Type UnderlyingType { get; set; }
-
-
-	public override void Write(TextWriter writer)
+	public override void Write(TextWriter writer, IndentationProvider indent)
 	{
-		writer.WriteLine("using System;");
+		writer.Write(indent);
+		writer.WriteLine($"namespace {JoinName(Constants.RootNamespace, Namespace)};");
 		writer.WriteLine();
-
-		writer.WriteLine($"namespace {JoinName(Constants.RootNamespace, Namespace)}");
-		writer.WriteLine("{");
 
 		if (!string.IsNullOrEmpty(Description))
 		{
-			writer.WriteLine("\t/// <summary>");
+			writer.WriteLine("/// <summary>");
 			foreach (string line in Description.Split(["\r\n"], StringSplitOptions.None))
-				writer.WriteLine($"\t/// {EscapeHtmlString(line)}");
-			writer.WriteLine("\t/// </summary>");
+				writer.WriteLine($"/// {EscapeHtmlString(line)}");
+			writer.WriteLine("/// </summary>");
 		}
 
 		if (IsFlags)
-			writer.WriteLine("\t[Flags]");
+			writer.WriteLine("[global::System.Flags]");
 
-		writer.Write($"\tpublic enum {Name}");
+		writer.Write($"public enum {Name}");
 		if (UnderlyingType != typeof(int))
 			writer.Write($" : {GetEnumUnderlyingTypeKeyword(UnderlyingType)}");
 		writer.WriteLine();
 
-		writer.WriteLine("\t{");
-
-		int lastFieldIndex = Fields.Count - 1;
-		for (int index = 0; index <= lastFieldIndex; index++)
+		using (new CodeBlock(writer, indent))
 		{
-			EnumFieldBuilder field = Fields[index];
-
-			if (field.Description is not null)
+			int lastFieldIndex = Fields.Length - 1;
+			for (int index = 0; index <= lastFieldIndex; index++)
 			{
-				if (field.Description.StartsWith("Deprecated"))
+				EnumFieldBuilder field = Fields[index];
+
+				if (field.Description is not null)
 				{
-					writer.WriteLine($"\t\t[Obsolete(\"{EscapeCSharpString(field.Description)}\", true)]");
+					if (field.Description.StartsWith("Deprecated"))
+					{
+						writer.WriteLine($"\t[global::System.Obsolete(\"{EscapeCSharpString(field.Description)}\", true)]");
+					}
+					else
+					{
+						writer.WriteLine("\t/// <summary>");
+						foreach (string line in field.Description.Split(["\r\n"], StringSplitOptions.None))
+							writer.WriteLine($"\t/// {EscapeHtmlString(line)}");
+						writer.WriteLine("\t/// </summary>");
+					}
 				}
+
+				writer.Write($"\t{field.Name} = ");
+
+				object value = GetEnumValue(UnderlyingType, field.NumericValue);
+				if (IsFlags)
+					writer.Write(FormatHex(value));
 				else
-				{
-					writer.WriteLine("\t\t/// <summary>");
-					foreach (string line in field.Description.Split(["\r\n"], StringSplitOptions.None))
-						writer.WriteLine($"\t\t/// {EscapeHtmlString(line)}");
-					writer.WriteLine("\t\t/// </summary>");
-				}
+					writer.Write(value.ToString());
+
+				if (index < lastFieldIndex)
+					writer.WriteLine(",");
+				writer.WriteLine();
 			}
-
-			writer.Write($"\t\t{field.Name} = ");
-
-			object value = GetEnumValue(UnderlyingType, field.NumericValue);
-			if (IsFlags)
-				writer.Write(FormatHex(value));
-			else
-				writer.Write(value.ToString());
-
-			if (index < lastFieldIndex)
-				writer.WriteLine(",");
-			writer.WriteLine();
 		}
-
-		writer.WriteLine("\t}");
-
-		writer.WriteLine("}");
 	}
 }

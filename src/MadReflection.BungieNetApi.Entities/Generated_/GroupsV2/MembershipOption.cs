@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum MembershipOption
 {
-	public enum MembershipOption
-	{
-		Reviewed = 0,
+	Reviewed = 0,
 
-		Open = 1,
+	Open = 1,
 
-		Closed = 2
-	}
+	Closed = 2
 }

@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+/// <summary>
+/// The same as GroupV2ClanInfo, but includes any investment data.
+/// </summary>
+public partial class GroupV2ClanInfoAndInvestment
 {
-	/// <summary>
-	/// The same as GroupV2ClanInfo, but includes any investment data.
-	/// </summary>
-	public partial class GroupV2ClanInfoAndInvestment
-	{
-		[JsonProperty("d2ClanProgressions")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.DestinyProgression> D2ClanProgressions { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("d2ClanProgressions")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.DestinyProgression> D2ClanProgressions { get; set; }
 
-		[JsonProperty("clanCallsign")]
-		public string ClanCallsign { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanCallsign")]
+	public string ClanCallsign { get; set; }
 
-		[JsonProperty("clanBannerData")]
-		public GroupsV2.ClanBanner ClanBannerData { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerData")]
+	public global::BungieNet.GroupsV2.ClanBanner ClanBannerData { get; set; }
 }

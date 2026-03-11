@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Artifacts;
 
-namespace BungieNet.Destiny.Artifacts
+public partial class DestinyArtifactTierItem
 {
-	public partial class DestinyArtifactTierItem
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("isActive")]
-		public bool IsActive { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("isActive")]
+	public bool? IsActive { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("isVisible")]
+	public bool? IsVisible { get; set; }
 }

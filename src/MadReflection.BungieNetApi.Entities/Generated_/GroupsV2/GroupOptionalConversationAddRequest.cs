@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupOptionalConversationAddRequest
 {
-	public partial class GroupOptionalConversationAddRequest
-	{
-		[JsonProperty("chatName")]
-		public string ChatName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("chatName")]
+	public string ChatName { get; set; }
 
-		[JsonProperty("chatSecurity")]
-		public GroupsV2.ChatSecuritySetting ChatSecurity { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("chatSecurity")]
+	public global::BungieNet.GroupsV2.ChatSecuritySetting ChatSecurity { get; set; }
 }

@@ -7,21 +7,20 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Vendors;
 
-namespace BungieNet.Destiny.Components.Vendors
+/// <summary>
+/// Represents a specific group of vendors that can be rendered in the recommended order.
+/// How do we figure out this order? It's a long story, and will likely get more complicated over time.
+/// </summary>
+public partial class DestinyVendorGroup
 {
-	/// <summary>
-	/// Represents a specific group of vendors that can be rendered in the recommended order.
-	/// How do we figure out this order? It's a long story, and will likely get more complicated over time.
-	/// </summary>
-	public partial class DestinyVendorGroup
-	{
-		[JsonProperty("vendorGroupHash")]
-		public uint VendorGroupHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorGroupHash")]
+	public uint? VendorGroupHash { get; set; }
 
-		[JsonProperty("vendorHashes")]
-		public uint[] VendorHashes { get; set; }
-	}
+	/// <summary>
+	/// The ordered list of vendors within a particular group.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorHashes")]
+	public uint[] VendorHashes { get; set; }
 }

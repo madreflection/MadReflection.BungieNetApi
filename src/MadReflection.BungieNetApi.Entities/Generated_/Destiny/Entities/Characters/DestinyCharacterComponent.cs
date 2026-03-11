@@ -7,80 +7,146 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Characters;
 
-namespace BungieNet.Destiny.Entities.Characters
+/// <summary>
+/// This component contains base properties of the character. You'll probably want to always request this component, but hey you do you.
+/// </summary>
+public partial class DestinyCharacterComponent
 {
 	/// <summary>
-	/// This component contains base properties of the character. You'll probably want to always request this component, but hey you do you.
+	/// Every Destiny Profile has a membershipId. This is provided on the character as well for convenience.
 	/// </summary>
-	public partial class DestinyCharacterComponent
-	{
-		[JsonProperty("membershipId")]
-		public long MembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipId")]
+	public long? MembershipId { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
+	/// <summary>
+	/// membershipType tells you the platform on which the character plays. Examine the BungieMembershipType enumeration for possible values.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 
-		[JsonProperty("characterId")]
-		public long CharacterId { get; set; }
+	/// <summary>
+	/// The unique identifier for the character.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 
-		[JsonProperty("dateLastPlayed")]
-		public DateTime DateLastPlayed { get; set; }
+	/// <summary>
+	/// The last date that the user played Destiny.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateLastPlayed")]
+	public global::System.DateTime? DateLastPlayed { get; set; }
 
-		[JsonProperty("minutesPlayedThisSession")]
-		public long MinutesPlayedThisSession { get; set; }
+	/// <summary>
+	/// If the user is currently playing, this is how long they've been playing.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("minutesPlayedThisSession")]
+	public long? MinutesPlayedThisSession { get; set; }
 
-		[JsonProperty("minutesPlayedTotal")]
-		public long MinutesPlayedTotal { get; set; }
+	/// <summary>
+	/// If this value is 525,600, then they played Destiny for a year. Or they're a very dedicated Rent fan. Note that this includes idle time, not just time spent actually in activities shooting things.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("minutesPlayedTotal")]
+	public long? MinutesPlayedTotal { get; set; }
 
-		[JsonProperty("light")]
-		public int Light { get; set; }
+	/// <summary>
+	/// The user's calculated "Light Level". Light level is an indicator of your power that mostly matters in the end game, once you've reached the maximum character level: it's a level that's dependent on the average Attack/Defense power of your items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("light")]
+	public int? Light { get; set; }
 
-		[JsonProperty("stats")]
-		public System.Collections.Generic.Dictionary<uint, int> Stats { get; set; }
+	/// <summary>
+	/// Your character's stats, such as Agility, Resilience, etc... *not* historical stats.
+	/// You'll have to call a different endpoint for those.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stats")]
+	public global::System.Collections.Generic.Dictionary<uint, int> Stats { get; set; }
 
-		[JsonProperty("raceHash")]
-		public uint RaceHash { get; set; }
+	/// <summary>
+	/// Use this hash to look up the character's DestinyRaceDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("raceHash")]
+	public uint? RaceHash { get; set; }
 
-		[JsonProperty("genderHash")]
-		public uint GenderHash { get; set; }
+	/// <summary>
+	/// Use this hash to look up the character's DestinyGenderDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderHash")]
+	public uint? GenderHash { get; set; }
 
-		[JsonProperty("classHash")]
-		public uint ClassHash { get; set; }
+	/// <summary>
+	/// Use this hash to look up the character's DestinyClassDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("classHash")]
+	public uint? ClassHash { get; set; }
 
-		[JsonProperty("raceType")]
-		public Destiny.DestinyRace RaceType { get; set; }
+	/// <summary>
+	/// Mostly for historical purposes at this point, this is an enumeration for the character's race.
+	/// It'll be preferable in the general case to look up the related definition: but for some people this was too convenient to remove.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("raceType")]
+	public global::BungieNet.Destiny.DestinyRace RaceType { get; set; }
 
-		[JsonProperty("classType")]
-		public Destiny.DestinyClass ClassType { get; set; }
+	/// <summary>
+	/// Mostly for historical purposes at this point, this is an enumeration for the character's class.
+	/// It'll be preferable in the general case to look up the related definition: but for some people this was too convenient to remove.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("classType")]
+	public global::BungieNet.Destiny.DestinyClass ClassType { get; set; }
 
-		[JsonProperty("genderType")]
-		public Destiny.DestinyGender GenderType { get; set; }
+	/// <summary>
+	/// Mostly for historical purposes at this point, this is an enumeration for the character's Gender.
+	/// It'll be preferable in the general case to look up the related definition: but for some people this was too convenient to remove. And yeah, it's an enumeration and not a boolean. Fight me.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderType")]
+	public global::BungieNet.Destiny.DestinyGender GenderType { get; set; }
 
-		[JsonProperty("emblemPath")]
-		public string EmblemPath { get; set; }
+	/// <summary>
+	/// A shortcut path to the user's currently equipped emblem image. If you're just showing summary info for a user, this is more convenient than examining their equipped emblem and looking up the definition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("emblemPath")]
+	public string EmblemPath { get; set; }
 
-		[JsonProperty("emblemBackgroundPath")]
-		public string EmblemBackgroundPath { get; set; }
+	/// <summary>
+	/// A shortcut path to the user's currently equipped emblem background image. If you're just showing summary info for a user, this is more convenient than examining their equipped emblem and looking up the definition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("emblemBackgroundPath")]
+	public string EmblemBackgroundPath { get; set; }
 
-		[JsonProperty("emblemHash")]
-		public uint EmblemHash { get; set; }
+	/// <summary>
+	/// The hash of the currently equipped emblem for the user. Can be used to look up the DestinyInventoryItemDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("emblemHash")]
+	public uint? EmblemHash { get; set; }
 
-		[JsonProperty("emblemColor")]
-		public Destiny.Misc.DestinyColor EmblemColor { get; set; }
+	/// <summary>
+	/// A shortcut for getting the background color of the user's currently equipped emblem without having to do a DestinyInventoryItemDefinition lookup.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("emblemColor")]
+	public global::BungieNet.Destiny.Misc.DestinyColor EmblemColor { get; set; }
 
-		[JsonProperty("levelProgression")]
-		public Destiny.DestinyProgression LevelProgression { get; set; }
+	/// <summary>
+	/// The progression that indicates your character's level. Not their light level, but their character level: you know, the thing you max out a couple hours in and then ignore for the sake of light level.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("levelProgression")]
+	public global::BungieNet.Destiny.DestinyProgression LevelProgression { get; set; }
 
-		[JsonProperty("baseCharacterLevel")]
-		public int BaseCharacterLevel { get; set; }
+	/// <summary>
+	/// The "base" level of your character, not accounting for any light level.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("baseCharacterLevel")]
+	public int? BaseCharacterLevel { get; set; }
 
-		[JsonProperty("percentToNextLevel")]
-		public decimal PercentToNextLevel { get; set; }
+	/// <summary>
+	/// A number between 0 and 100, indicating the whole and fractional % remaining to get to the next character level.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("percentToNextLevel")]
+	public float? PercentToNextLevel { get; set; }
 
-		[JsonProperty("titleRecordHash")]
-		public uint? TitleRecordHash { get; set; }
-	}
+	/// <summary>
+	/// If this Character has a title assigned to it, this is the identifier of the DestinyRecordDefinition that has that title information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("titleRecordHash")]
+	public uint? TitleRecordHash { get; set; }
 }

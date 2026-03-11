@@ -7,15 +7,12 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+[global::System.Flags]
+public enum EquippingItemBlockAttributes
 {
-	[Flags]
-	public enum EquippingItemBlockAttributes
-	{
-		None = 0x0,
+	None = 0x0,
 
-		EquipOnAcquire = 0x1
-	}
+	EquipOnAcquire = 0x1
 }

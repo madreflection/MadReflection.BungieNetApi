@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyArtDyeReference
 {
-	public partial class DestinyArtDyeReference
-	{
-		[JsonProperty("artDyeChannelHash")]
-		public uint ArtDyeChannelHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("artDyeChannelHash")]
+	public uint? ArtDyeChannelHash { get; set; }
 }

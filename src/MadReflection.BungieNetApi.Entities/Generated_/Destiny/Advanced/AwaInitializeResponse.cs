@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Advanced;
 
-namespace BungieNet.Destiny.Advanced
+public partial class AwaInitializeResponse
 {
-	public partial class AwaInitializeResponse
-	{
-		[JsonProperty("correlationId")]
-		public string CorrelationId { get; set; }
+	/// <summary>
+	/// ID used to get the token. Present this ID to the user as it will identify this specific request on their device.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("correlationId")]
+	public string CorrelationId { get; set; }
 
-		[JsonProperty("sentToSelf")]
-		public bool SentToSelf { get; set; }
-	}
+	/// <summary>
+	/// True if the PUSH message will only be sent to the device that made this request.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sentToSelf")]
+	public bool? SentToSelf { get; set; }
 }

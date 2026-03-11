@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingCategories
 {
-	public partial class TrendingCategories
-	{
-		[JsonProperty("categories")]
-		public Trending.TrendingCategory[] Categories { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("categories")]
+	public global::BungieNet.Trending.TrendingCategory[] Categories { get; set; }
 }

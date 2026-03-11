@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// An overly complicated wrapper for the item level at which the item should spawn.
+/// </summary>
+public partial class DestinyItemCreationEntryLevelDefinition
 {
-	/// <summary>
-	/// An overly complicated wrapper for the item level at which the item should spawn.
-	/// </summary>
-	public partial class DestinyItemCreationEntryLevelDefinition
-	{
-		[JsonProperty("level")]
-		public int Level { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("level")]
+	public int? Level { get; set; }
 }

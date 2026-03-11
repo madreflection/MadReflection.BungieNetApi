@@ -7,41 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class DestinyItemComponentSetOfuint32
 {
-	public partial class DestinyItemComponentSetOfuint32
-	{
-		[JsonProperty("instances")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemInstanceComponent Instances { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("instances")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemInstanceComponent Instances { get; set; }
 
-		[JsonProperty("renderData")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemRenderComponent RenderData { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("renderData")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemRenderComponent RenderData { get; set; }
 
-		[JsonProperty("stats")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemStatsComponent Stats { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("stats")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemStatsComponent Stats { get; set; }
 
-		[JsonProperty("sockets")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemSocketsComponent Sockets { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("sockets")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemSocketsComponent Sockets { get; set; }
 
-		[JsonProperty("reusablePlugs")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemReusablePlugsComponent ReusablePlugs { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("reusablePlugs")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemReusablePlugsComponent ReusablePlugs { get; set; }
 
-		[JsonProperty("plugObjectives")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemPlugObjectivesComponent PlugObjectives { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugObjectives")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemPlugObjectivesComponent PlugObjectives { get; set; }
 
-		[JsonProperty("talentGrids")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemTalentGridComponent TalentGrids { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("talentGrids")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemTalentGridComponent TalentGrids { get; set; }
 
-		[JsonProperty("plugStates")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemPlugComponent PlugStates { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugStates")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemPlugComponent PlugStates { get; set; }
 
-		[JsonProperty("objectives")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemObjectivesComponent Objectives { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectives")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemObjectivesComponent Objectives { get; set; }
 
-		[JsonProperty("perks")]
-		public DictionaryComponentResponseOfuint32AndDestinyItemPerksComponent Perks { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("perks")]
+	public global::BungieNet.DictionaryComponentResponseOfuint32AndDestinyItemPerksComponent Perks { get; set; }
 }

@@ -7,26 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content.Models;
 
-namespace BungieNet.Content.Models
+public partial class TagMetadataItem
 {
-	public partial class TagMetadataItem
-	{
-		[JsonProperty("description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 
-		[JsonProperty("tagText")]
-		public string TagText { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tagText")]
+	public string TagText { get; set; }
 
-		[JsonProperty("groups")]
-		public string[] Groups { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groups")]
+	public string[] Groups { get; set; }
 
-		[JsonProperty("isDefault")]
-		public bool IsDefault { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isDefault")]
+	public bool? IsDefault { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 }

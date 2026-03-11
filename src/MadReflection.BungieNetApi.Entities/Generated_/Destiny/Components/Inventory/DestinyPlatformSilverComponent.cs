@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Inventory;
 
-namespace BungieNet.Destiny.Components.Inventory
+public partial class DestinyPlatformSilverComponent
 {
-	public partial class DestinyPlatformSilverComponent
-	{
-		[JsonProperty("platformSilver")]
-		public System.Collections.Generic.Dictionary<BungieMembershipType, Destiny.Entities.Items.DestinyItemComponent> PlatformSilver { get; set; }
-	}
+	/// <summary>
+	/// If a Profile is played on multiple platforms, this is the silver they have for each platform, keyed by Membership Type.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("platformSilver")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.Entities.Items.DestinyItemComponent> PlatformSilver { get; set; }
 }

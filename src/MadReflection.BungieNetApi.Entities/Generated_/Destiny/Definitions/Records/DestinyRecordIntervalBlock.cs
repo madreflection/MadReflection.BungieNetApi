@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+public partial class DestinyRecordIntervalBlock
 {
-	public partial class DestinyRecordIntervalBlock
-	{
-		[JsonProperty("intervalObjectives")]
-		public Destiny.Definitions.Records.DestinyRecordIntervalObjective[] IntervalObjectives { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalObjectives")]
+	public global::BungieNet.Destiny.Definitions.Records.DestinyRecordIntervalObjective[] IntervalObjectives { get; set; }
 
-		[JsonProperty("intervalRewards")]
-		public Destiny.Definitions.Records.DestinyRecordIntervalRewards[] IntervalRewards { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalRewards")]
+	public global::BungieNet.Destiny.Definitions.Records.DestinyRecordIntervalRewards[] IntervalRewards { get; set; }
 
-		[JsonProperty("originalObjectiveArrayInsertionIndex")]
-		public int OriginalObjectiveArrayInsertionIndex { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("originalObjectiveArrayInsertionIndex")]
+	public int? OriginalObjectiveArrayInsertionIndex { get; set; }
 }

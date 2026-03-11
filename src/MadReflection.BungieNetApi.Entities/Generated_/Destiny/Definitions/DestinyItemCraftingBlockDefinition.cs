@@ -7,29 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// If an item can have an action performed on it (like "Dismantle"), it will be defined here if you care.
+/// </summary>
+public partial class DestinyItemCraftingBlockDefinition
 {
 	/// <summary>
-	/// If an item can have an action performed on it (like "Dismantle"), it will be defined here if you care.
+	/// A reference to the item definition that is created when crafting with this 'recipe' item.
 	/// </summary>
-	public partial class DestinyItemCraftingBlockDefinition
-	{
-		[JsonProperty("outputItemHash")]
-		public uint OutputItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("outputItemHash")]
+	public uint? OutputItemHash { get; set; }
 
-		[JsonProperty("requiredSocketTypeHashes")]
-		public uint[] RequiredSocketTypeHashes { get; set; }
+	/// <summary>
+	/// A list of socket type hashes that describes which sockets are required for crafting with this recipe.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requiredSocketTypeHashes")]
+	public uint[] RequiredSocketTypeHashes { get; set; }
 
-		[JsonProperty("failedRequirementStrings")]
-		public string[] FailedRequirementStrings { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("failedRequirementStrings")]
+	public string[] FailedRequirementStrings { get; set; }
 
-		[JsonProperty("baseMaterialRequirements")]
-		public uint? BaseMaterialRequirements { get; set; }
+	/// <summary>
+	/// A reference to the base material requirements for crafting with this recipe.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("baseMaterialRequirements")]
+	public uint? BaseMaterialRequirements { get; set; }
 
-		[JsonProperty("bonusPlugs")]
-		public Destiny.Definitions.DestinyItemCraftingBlockBonusPlugDefinition[] BonusPlugs { get; set; }
-	}
+	/// <summary>
+	/// A list of 'bonus' socket plugs that may be available if certain requirements are met.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bonusPlugs")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemCraftingBlockBonusPlugDefinition[] BonusPlugs { get; set; }
 }

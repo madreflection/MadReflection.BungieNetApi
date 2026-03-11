@@ -7,20 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Requests.Actions;
 
-namespace BungieNet.Destiny.Requests.Actions
+public partial class DestinyItemActionRequest
 {
-	public partial class DestinyItemActionRequest
-	{
-		[JsonProperty("itemId")]
-		public long ItemId { get; set; }
+	/// <summary>
+	/// The instance ID of the item for this action request.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemId")]
+	public long? ItemId { get; set; }
 
-		[JsonProperty("characterId")]
-		public long CharacterId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 }

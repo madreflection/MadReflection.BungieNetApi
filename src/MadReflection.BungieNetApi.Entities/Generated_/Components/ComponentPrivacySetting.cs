@@ -7,19 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Components;
 
-namespace BungieNet.Components
+public enum ComponentPrivacySetting
 {
-	/// <summary>
-	/// A set of flags for reason(s) why the component populated in the way that it did. Inspect the individual flags for the reasons.
-	/// </summary>
-	public enum ComponentPrivacySetting
-	{
-		None = 0,
+	None = 0,
 
-		Public = 1,
+	Public = 1,
 
-		Private = 2
-	}
+	Private = 2
 }

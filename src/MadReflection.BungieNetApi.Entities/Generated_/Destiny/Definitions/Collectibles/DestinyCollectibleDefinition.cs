@@ -7,50 +7,63 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Collectibles;
 
-namespace BungieNet.Destiny.Definitions.Collectibles
+/// <summary>
+/// Defines a
+/// </summary>
+public partial class DestinyCollectibleDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Defines a
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyCollectibleDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("scope")]
-		public Destiny.DestinyScope Scope { get; set; }
+	/// <summary>
+	/// Indicates whether the state of this Collectible is determined on a per-character or on an account-wide basis.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("scope")]
+	public global::BungieNet.Destiny.DestinyScope Scope { get; set; }
 
-		[JsonProperty("sourceString")]
-		public string SourceString { get; set; }
+	/// <summary>
+	/// A human readable string for a hint about how to acquire the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sourceString")]
+	public string SourceString { get; set; }
 
-		[JsonProperty("sourceHash")]
-		public uint? SourceHash { get; set; }
+	/// <summary>
+	/// This is a hash identifier we are building on the BNet side in an attempt to let people group collectibles by similar sources.
+	/// I can't promise that it's going to be 100% accurate, but if the designers were consistent in assigning the same source strings to items with the same sources, it *ought to* be. No promises though.
+	/// This hash also doesn't relate to an actual definition, just to note: we've got nothing useful other than the source string for this data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sourceHash")]
+	public uint? SourceHash { get; set; }
 
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("acquisitionInfo")]
-		public Destiny.Definitions.Collectibles.DestinyCollectibleAcquisitionBlock AcquisitionInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("acquisitionInfo")]
+	public global::BungieNet.Destiny.Definitions.Collectibles.DestinyCollectibleAcquisitionBlock AcquisitionInfo { get; set; }
 
-		[JsonProperty("stateInfo")]
-		public Destiny.Definitions.Collectibles.DestinyCollectibleStateBlock StateInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("stateInfo")]
+	public global::BungieNet.Destiny.Definitions.Collectibles.DestinyCollectibleStateBlock StateInfo { get; set; }
 
-		[JsonProperty("presentationInfo")]
-		public Destiny.Definitions.Presentation.DestinyPresentationChildBlock PresentationInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationInfo")]
+	public global::BungieNet.Destiny.Definitions.Presentation.DestinyPresentationChildBlock PresentationInfo { get; set; }
 
-		[JsonProperty("presentationNodeType")]
-		public Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodeType")]
+	public global::BungieNet.Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
 
-		[JsonProperty("traitIds")]
-		public string[] TraitIds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitIds")]
+	public string[] TraitIds { get; set; }
 
-		[JsonProperty("traitHashes")]
-		public uint[] TraitHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitHashes")]
+	public uint[] TraitHashes { get; set; }
 
-		[JsonProperty("parentNodeHashes")]
-		public uint[] ParentNodeHashes { get; set; }
-	}
+	/// <summary>
+	/// A quick reference to presentation nodes that have this node as a child. Presentation nodes can be parented under multiple parents.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentNodeHashes")]
+	public uint[] ParentNodeHashes { get; set; }
 }

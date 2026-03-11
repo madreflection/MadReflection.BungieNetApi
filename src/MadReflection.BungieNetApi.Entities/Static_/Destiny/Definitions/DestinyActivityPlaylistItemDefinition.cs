@@ -1,11 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyActivityPlaylistItemDefinition
 {
-	partial class DestinyActivityPlaylistItemDefinition
-	{
-		[Undocumented]
-		[JsonProperty("weight")]
-		public int? Weight { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("weight")]
+	public int? Weight { get; set; }
 }

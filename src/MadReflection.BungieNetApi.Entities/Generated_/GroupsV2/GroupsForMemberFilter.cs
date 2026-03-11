@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupsForMemberFilter
 {
-	public enum GroupsForMemberFilter
-	{
-		All = 0,
+	All = 0,
 
-		Founded = 1,
+	Founded = 1,
 
-		NonFounded = 2
-	}
+	NonFounded = 2
 }

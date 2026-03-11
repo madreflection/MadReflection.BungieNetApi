@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Presentation;
 
-namespace BungieNet.Destiny.Definitions.Presentation
+public partial class DestinyPresentationChildBlock
 {
-	public partial class DestinyPresentationChildBlock
-	{
-		[JsonProperty("presentationNodeType")]
-		public Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodeType")]
+	public global::BungieNet.Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
 
-		[JsonProperty("parentPresentationNodeHashes")]
-		public uint[] ParentPresentationNodeHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentPresentationNodeHashes")]
+	public uint[] ParentPresentationNodeHashes { get; set; }
 
-		[JsonProperty("displayStyle")]
-		public Destiny.DestinyPresentationDisplayStyle DisplayStyle { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayStyle")]
+	public global::BungieNet.Destiny.DestinyPresentationDisplayStyle DisplayStyle { get; set; }
 }

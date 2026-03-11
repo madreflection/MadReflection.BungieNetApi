@@ -7,21 +7,20 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Lore;
 
-namespace BungieNet.Destiny.Definitions.Lore
+/// <summary>
+/// These are definitions for in-game "Lore," meant to be narrative enhancements of the game experience.
+/// DestinyInventoryItemDefinitions for interesting items point to these definitions, but nothing's stopping you from scraping all of these and doing something cool with them. If they end up having cool data.
+/// </summary>
+public partial class DestinyLoreDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// These are definitions for in-game "Lore," meant to be narrative enhancements of the game experience.
-	/// DestinyInventoryItemDefinitions for interesting items point to these definitions, but nothing's stopping you from scraping all of these and doing something cool with them. If they end up having cool data.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyLoreDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("subtitle")]
-		public string Subtitle { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("subtitle")]
+	public string Subtitle { get; set; }
 }

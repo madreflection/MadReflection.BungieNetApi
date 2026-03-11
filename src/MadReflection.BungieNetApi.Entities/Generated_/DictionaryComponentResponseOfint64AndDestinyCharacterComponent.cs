@@ -7,20 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class DictionaryComponentResponseOfint64AndDestinyCharacterComponent
 {
-	public partial class DictionaryComponentResponseOfint64AndDestinyCharacterComponent
-	{
-		[JsonProperty("data")]
-		public System.Collections.Generic.Dictionary<long, Destiny.Entities.Characters.DestinyCharacterComponent> Data { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("data")]
+	public global::System.Collections.Generic.Dictionary<long, global::BungieNet.Destiny.Entities.Characters.DestinyCharacterComponent> Data { get; set; }
 
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

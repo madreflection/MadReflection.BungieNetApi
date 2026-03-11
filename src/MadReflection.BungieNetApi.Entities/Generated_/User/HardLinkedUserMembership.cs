@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class HardLinkedUserMembership
 {
-	public partial class HardLinkedUserMembership
-	{
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 
-		[JsonProperty("membershipId")]
-		public long MembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipId")]
+	public long? MembershipId { get; set; }
 
-		[JsonProperty("CrossSaveOverriddenType")]
-		public BungieMembershipType CrossSaveOverriddenType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("CrossSaveOverriddenType")]
+	public global::BungieNet.BungieMembershipType CrossSaveOverriddenType { get; set; }
 
-		[JsonProperty("CrossSaveOverriddenMembershipId")]
-		public long? CrossSaveOverriddenMembershipId { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("CrossSaveOverriddenMembershipId")]
+	public long? CrossSaveOverriddenMembershipId { get; set; }
 }

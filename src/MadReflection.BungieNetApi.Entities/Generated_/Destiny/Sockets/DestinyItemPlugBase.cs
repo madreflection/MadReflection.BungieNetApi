@@ -7,26 +7,51 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Sockets;
 
-namespace BungieNet.Destiny.Sockets
+public partial class DestinyItemPlugBase
 {
-	public partial class DestinyItemPlugBase
-	{
-		[JsonProperty("plugItemHash")]
-		public uint PlugItemHash { get; set; }
+	/// <summary>
+	/// The hash identifier of the DestinyInventoryItemDefinition that represents this plug.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugItemHash")]
+	public uint? PlugItemHash { get; set; }
 
-		[JsonProperty("canInsert")]
-		public bool CanInsert { get; set; }
+	/// <summary>
+	/// If true, this plug has met all of its insertion requirements. Big if true.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("canInsert")]
+	public bool? CanInsert { get; set; }
 
-		[JsonProperty("enabled")]
-		public bool Enabled { get; set; }
+	/// <summary>
+	/// If true, this plug will provide its benefits while inserted.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("enabled")]
+	public bool? Enabled { get; set; }
 
-		[JsonProperty("insertFailIndexes")]
-		public int[] InsertFailIndexes { get; set; }
+	/// <summary>
+	/// If the plug cannot be inserted for some reason, this will have the indexes into the plug item definition's plug.insertionRules property, so you can show the reasons why it can't be inserted.
+	/// This list will be empty if the plug can be inserted.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("insertFailIndexes")]
+	public int[] InsertFailIndexes { get; set; }
 
-		[JsonProperty("enableFailIndexes")]
-		public int[] EnableFailIndexes { get; set; }
-	}
+	/// <summary>
+	/// If a plug is not enabled, this will be populated with indexes into the plug item definition's plug.enabledRules property, so that you can show the reasons why it is not enabled.
+	/// This list will be empty if the plug is enabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("enableFailIndexes")]
+	public int[] EnableFailIndexes { get; set; }
+
+	/// <summary>
+	/// If available, this is the stack size to display for the socket plug item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stackSize")]
+	public int? StackSize { get; set; }
+
+	/// <summary>
+	/// If available, this is the maximum stack size to display for the socket plug item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("maxStackSize")]
+	public int? MaxStackSize { get; set; }
 }

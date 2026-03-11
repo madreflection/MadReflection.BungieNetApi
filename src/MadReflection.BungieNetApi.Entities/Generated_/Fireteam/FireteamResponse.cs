@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Fireteam;
 
-namespace BungieNet.Fireteam
+public partial class FireteamResponse
 {
-	public partial class FireteamResponse
-	{
-		[JsonProperty("Summary")]
-		public Fireteam.FireteamSummary Summary { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Summary")]
+	public global::BungieNet.Fireteam.FireteamSummary Summary { get; set; }
 
-		[JsonProperty("Members")]
-		public Fireteam.FireteamMember[] Members { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Members")]
+	public global::BungieNet.Fireteam.FireteamMember[] Members { get; set; }
 
-		[JsonProperty("Alternates")]
-		public Fireteam.FireteamMember[] Alternates { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("Alternates")]
+	public global::BungieNet.Fireteam.FireteamMember[] Alternates { get; set; }
 }

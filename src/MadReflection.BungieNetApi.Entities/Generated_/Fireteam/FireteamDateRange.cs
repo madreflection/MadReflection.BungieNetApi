@@ -7,20 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Fireteam;
 
-namespace BungieNet.Fireteam
+public enum FireteamDateRange : byte
 {
-	public enum FireteamDateRange : byte
-	{
-		All = 0,
+	All = 0,
 
-		Now = 1,
+	Now = 1,
 
-		TwentyFourHours = 2,
+	TwentyFourHours = 2,
 
-		FortyEightHours = 3,
+	FortyEightHours = 3,
 
-		ThisWeek = 4
-	}
+	ThisWeek = 4
 }

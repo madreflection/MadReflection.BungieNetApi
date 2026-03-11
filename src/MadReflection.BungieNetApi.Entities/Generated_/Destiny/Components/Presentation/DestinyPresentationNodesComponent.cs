@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Presentation;
 
-namespace BungieNet.Destiny.Components.Presentation
+public partial class DestinyPresentationNodesComponent
 {
-	public partial class DestinyPresentationNodesComponent
-	{
-		[JsonProperty("nodes")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Components.Presentation.DestinyPresentationNodeComponent> Nodes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("nodes")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Components.Presentation.DestinyPresentationNodeComponent> Nodes { get; set; }
 }

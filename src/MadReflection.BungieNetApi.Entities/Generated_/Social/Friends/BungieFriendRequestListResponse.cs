@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public partial class BungieFriendRequestListResponse
 {
-	public partial class BungieFriendRequestListResponse
-	{
-		[JsonProperty("incomingRequests")]
-		public Social.Friends.BungieFriend[] IncomingRequests { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("incomingRequests")]
+	public global::BungieNet.Social.Friends.BungieFriend[] IncomingRequests { get; set; }
 
-		[JsonProperty("outgoingRequests")]
-		public Social.Friends.BungieFriend[] OutgoingRequests { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("outgoingRequests")]
+	public global::BungieNet.Social.Friends.BungieFriend[] OutgoingRequests { get; set; }
 }

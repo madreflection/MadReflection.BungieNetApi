@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Profiles;
 
-namespace BungieNet.Destiny.Components.Profiles
+/// <summary>
+/// Some basic information about whether you can be joined, how many slots are left etc. Note that this can change quickly, so it may not actually be useful. But perhaps it will be in some use cases?
+/// </summary>
+public partial class DestinyProfileTransitoryJoinability
 {
 	/// <summary>
-	/// Some basic information about whether you can be joined, how many slots are left etc. Note that this can change quickly, so it may not actually be useful. But perhaps it will be in some use cases?
+	/// The number of slots still available on this person's fireteam.
 	/// </summary>
-	public partial class DestinyProfileTransitoryJoinability
-	{
-		[JsonProperty("openSlots")]
-		public int OpenSlots { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("openSlots")]
+	public int? OpenSlots { get; set; }
 
-		[JsonProperty("privacySetting")]
-		public Destiny.DestinyGamePrivacySetting PrivacySetting { get; set; }
+	/// <summary>
+	/// Who the person is currently allowing invites from.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacySetting")]
+	public global::BungieNet.Destiny.DestinyGamePrivacySetting PrivacySetting { get; set; }
 
-		[JsonProperty("closedReasons")]
-		public Destiny.DestinyJoinClosedReasons ClosedReasons { get; set; }
-	}
+	/// <summary>
+	/// Reasons why a person can't join this person's fireteam.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("closedReasons")]
+	public global::BungieNet.Destiny.DestinyJoinClosedReasons ClosedReasons { get; set; }
 }

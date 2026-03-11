@@ -7,23 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyLeaderboardEntry
 {
-	public partial class DestinyLeaderboardEntry
-	{
-		[JsonProperty("rank")]
-		public int Rank { get; set; }
+	/// <summary>
+	/// Where this player ranks on the leaderboard. A value of 1 is the top rank.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rank")]
+	public int? Rank { get; set; }
 
-		[JsonProperty("player")]
-		public Destiny.HistoricalStats.DestinyPlayer Player { get; set; }
+	/// <summary>
+	/// Identity details of the player
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("player")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyPlayer Player { get; set; }
 
-		[JsonProperty("characterId")]
-		public long CharacterId { get; set; }
+	/// <summary>
+	/// ID of the player's best character for the reported stat.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 
-		[JsonProperty("value")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValue Value { get; set; }
-	}
+	/// <summary>
+	/// Value of the stat for this player
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue Value { get; set; }
 }

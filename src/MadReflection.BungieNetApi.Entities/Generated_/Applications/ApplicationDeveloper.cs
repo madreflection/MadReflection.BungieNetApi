@@ -7,20 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Applications;
 
-namespace BungieNet.Applications
+public partial class ApplicationDeveloper
 {
-	public partial class ApplicationDeveloper
-	{
-		[JsonProperty("role")]
-		public Applications.DeveloperRole Role { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("role")]
+	public global::BungieNet.Applications.DeveloperRole Role { get; set; }
 
-		[JsonProperty("apiEulaVersion")]
-		public int ApiEulaVersion { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("apiEulaVersion")]
+	public int? ApiEulaVersion { get; set; }
 
-		[JsonProperty("user")]
-		public User.UserInfoCard User { get; set; }
-	}
+	/// <summary>
+	/// This contract supplies basic information commonly used to display a minimal amount of information about a user. Take care to not add more properties here unless the property applies in all (or at least the majority) of the situations where UserInfoCard is used. Avoid adding game specific or platform specific details here. In cases where UserInfoCard is a subset of the data needed in a contract, use UserInfoCard as a property of other contracts.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("user")]
+	public global::BungieNet.User.UserInfoCard User { get; set; }
 }

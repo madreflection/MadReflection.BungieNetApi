@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Collectibles;
 
-namespace BungieNet.Destiny.Definitions.Collectibles
+public partial class DestinyCollectibleAcquisitionBlock
 {
-	public partial class DestinyCollectibleAcquisitionBlock
-	{
-		[JsonProperty("acquireMaterialRequirementHash")]
-		public uint? AcquireMaterialRequirementHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("acquireMaterialRequirementHash")]
+	public uint? AcquireMaterialRequirementHash { get; set; }
 
-		[JsonProperty("acquireTimestampUnlockValueHash")]
-		public uint? AcquireTimestampUnlockValueHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("acquireTimestampUnlockValueHash")]
+	public uint? AcquireTimestampUnlockValueHash { get; set; }
 }

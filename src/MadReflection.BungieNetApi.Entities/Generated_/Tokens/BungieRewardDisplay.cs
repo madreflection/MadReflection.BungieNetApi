@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class BungieRewardDisplay
 {
-	public partial class BungieRewardDisplay
-	{
-		[JsonProperty("UserRewardAvailabilityModel")]
-		public Tokens.UserRewardAvailabilityModel UserRewardAvailabilityModel { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("UserRewardAvailabilityModel")]
+	public global::BungieNet.Tokens.UserRewardAvailabilityModel UserRewardAvailabilityModel { get; set; }
 
-		[JsonProperty("ObjectiveDisplayProperties")]
-		public Tokens.RewardDisplayProperties ObjectiveDisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ObjectiveDisplayProperties")]
+	public global::BungieNet.Tokens.RewardDisplayProperties ObjectiveDisplayProperties { get; set; }
 
-		[JsonProperty("RewardDisplayProperties")]
-		public Tokens.RewardDisplayProperties RewardDisplayProperties { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("RewardDisplayProperties")]
+	public global::BungieNet.Tokens.RewardDisplayProperties RewardDisplayProperties { get; set; }
 }

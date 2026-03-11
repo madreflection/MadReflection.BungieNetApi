@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// In addition to item quantity information for vendor prices, this also has any optional information that may exist about how the item's quantity can be modified. (unfortunately not information that is able to be read outside of the BNet servers, but it's there)
+/// </summary>
+public partial class DestinyVendorItemQuantity
 {
 	/// <summary>
-	/// In addition to item quantity information for vendor prices, this also has any optional information that may exist about how the item's quantity can be modified. (unfortunately not information that is able to be read outside of the BNet servers, but it's there)
+	/// The hash identifier for the item in question. Use it to look up the item's DestinyInventoryItemDefinition.
 	/// </summary>
-	public partial class DestinyVendorItemQuantity
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("itemInstanceId")]
-		public long? ItemInstanceId { get; set; }
+	/// <summary>
+	/// If this quantity is referring to a specific instance of an item, this will have the item's instance ID. Normally, this will be null.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInstanceId")]
+	public long? ItemInstanceId { get; set; }
 
-		[JsonProperty("quantity")]
-		public int Quantity { get; set; }
+	/// <summary>
+	/// The amount of the item needed/available depending on the context of where DestinyItemQuantity is being used.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("quantity")]
+	public int? Quantity { get; set; }
 
-		[JsonProperty("hasConditionalVisibility")]
-		public bool HasConditionalVisibility { get; set; }
-	}
+	/// <summary>
+	/// Indicates that this item quantity may be conditionally shown or hidden, based on various sources of state. For example: server flags, account state, or character progress.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasConditionalVisibility")]
+	public bool? HasConditionalVisibility { get; set; }
 }

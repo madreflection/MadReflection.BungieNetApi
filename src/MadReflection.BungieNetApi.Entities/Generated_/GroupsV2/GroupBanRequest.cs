@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupBanRequest
 {
-	public partial class GroupBanRequest
-	{
-		[JsonProperty("comment")]
-		public string Comment { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("comment")]
+	public string Comment { get; set; }
 
-		[JsonProperty("length")]
-		public Ignores.IgnoreLength Length { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("length")]
+	public global::BungieNet.Ignores.IgnoreLength Length { get; set; }
 }

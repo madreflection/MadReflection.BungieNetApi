@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Collectibles;
 
-namespace BungieNet.Destiny.Definitions.Collectibles
+public partial class DestinyCollectibleStateBlock
 {
-	public partial class DestinyCollectibleStateBlock
-	{
-		[JsonProperty("obscuredOverrideItemHash")]
-		public uint? ObscuredOverrideItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("obscuredOverrideItemHash")]
+	public uint? ObscuredOverrideItemHash { get; set; }
 
-		[JsonProperty("requirements")]
-		public Destiny.Definitions.Presentation.DestinyPresentationNodeRequirementsBlock Requirements { get; set; }
-	}
+	/// <summary>
+	/// Presentation nodes can be restricted by various requirements. This defines the rules of those requirements, and the message(s) to be shown if these requirements aren't met.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requirements")]
+	public global::BungieNet.Destiny.Definitions.Presentation.DestinyPresentationNodeRequirementsBlock Requirements { get; set; }
 }

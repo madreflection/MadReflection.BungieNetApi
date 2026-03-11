@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.Advanced;
 
-namespace BungieNet.Destiny.Advanced
+public enum AwaUserSelection
 {
-	public enum AwaUserSelection
-	{
-		None = 0,
+	None = 0,
 
-		Rejected = 1,
+	Rejected = 1,
 
-		Approved = 2
-	}
+	Approved = 2
 }

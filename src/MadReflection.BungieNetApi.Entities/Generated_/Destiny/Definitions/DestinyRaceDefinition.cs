@@ -7,26 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// In Destiny, "Races" are really more like "Species". Sort of. I mean, are the Awoken a separate species from humans? I'm not sure. But either way, they're defined here. You'll see Exo, Awoken, and Human as examples of these Species. Players will choose one for their character.
+/// </summary>
+public partial class DestinyRaceDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// In Destiny, "Races" are really more like "Species". Sort of. I mean, are the Awoken a separate species from humans? I'm not sure. But either way, they're defined here. You'll see Exo, Awoken, and Human as examples of these Species. Players will choose one for their character.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyRaceDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("raceType")]
-		public Destiny.DestinyRace RaceType { get; set; }
+	/// <summary>
+	/// An enumeration defining the existing, known Races/Species for player characters. This value will be the enum value matching this definition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("raceType")]
+	public global::BungieNet.Destiny.DestinyRace RaceType { get; set; }
 
-		[JsonProperty("genderedRaceNames")]
-		public System.Collections.Generic.Dictionary<Destiny.DestinyGender, string> GenderedRaceNames { get; set; }
+	/// <summary>
+	/// A localized string referring to the singular form of the Race's name when referred to in gendered form. Keyed by the DestinyGender.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderedRaceNames")]
+	public global::System.Collections.Generic.Dictionary<string, string> GenderedRaceNames { get; set; }
 
-		[JsonProperty("genderedRaceNamesByGenderHash")]
-		public System.Collections.Generic.Dictionary<uint, string> GenderedRaceNamesByGenderHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderedRaceNamesByGenderHash")]
+	public global::System.Collections.Generic.Dictionary<uint, string> GenderedRaceNamesByGenderHash { get; set; }
 }

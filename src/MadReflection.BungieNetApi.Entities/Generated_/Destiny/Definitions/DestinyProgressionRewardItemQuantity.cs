@@ -7,35 +7,49 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyProgressionRewardItemQuantity
 {
-	public partial class DestinyProgressionRewardItemQuantity
-	{
-		[JsonProperty("rewardedAtProgressionLevel")]
-		public int RewardedAtProgressionLevel { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardItemIndex")]
+	public int? RewardItemIndex { get; set; }
 
-		[JsonProperty("acquisitionBehavior")]
-		public Destiny.DestinyProgressionRewardItemAcquisitionBehavior AcquisitionBehavior { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardedAtProgressionLevel")]
+	public int? RewardedAtProgressionLevel { get; set; }
 
-		[JsonProperty("uiDisplayStyle")]
-		public string UIDisplayStyle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("acquisitionBehavior")]
+	public global::BungieNet.Destiny.DestinyProgressionRewardItemAcquisitionBehavior AcquisitionBehavior { get; set; }
 
-		[JsonProperty("claimUnlockDisplayStrings")]
-		public string[] ClaimUnlockDisplayStrings { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("uiDisplayStyle")]
+	public string UIDisplayStyle { get; set; }
 
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("claimUnlockDisplayStrings")]
+	public string[] ClaimUnlockDisplayStrings { get; set; }
 
-		[JsonProperty("itemInstanceId")]
-		public long? ItemInstanceId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketOverrides")]
+	public global::BungieNet.Destiny.Definitions.DestinyProgressionSocketPlugOverride[] SocketOverrides { get; set; }
 
-		[JsonProperty("quantity")]
-		public int Quantity { get; set; }
+	/// <summary>
+	/// The hash identifier for the item in question. Use it to look up the item's DestinyInventoryItemDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("hasConditionalVisibility")]
-		public bool HasConditionalVisibility { get; set; }
-	}
+	/// <summary>
+	/// If this quantity is referring to a specific instance of an item, this will have the item's instance ID. Normally, this will be null.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInstanceId")]
+	public long? ItemInstanceId { get; set; }
+
+	/// <summary>
+	/// The amount of the item needed/available depending on the context of where DestinyItemQuantity is being used.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("quantity")]
+	public int? Quantity { get; set; }
+
+	/// <summary>
+	/// Indicates that this item quantity may be conditionally shown or hidden, based on various sources of state. For example: server flags, account state, or character progress.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasConditionalVisibility")]
+	public bool? HasConditionalVisibility { get; set; }
 }

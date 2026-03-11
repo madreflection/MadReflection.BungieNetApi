@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet;
 
-namespace BungieNet
+public enum GlobalAlertLevel
 {
-	public enum GlobalAlertLevel
-	{
-		Unknown = 0,
+	Unknown = 0,
 
-		Blue = 1,
+	Blue = 1,
 
-		Yellow = 2,
+	Yellow = 2,
 
-		Red = 3
-	}
+	Red = 3
 }

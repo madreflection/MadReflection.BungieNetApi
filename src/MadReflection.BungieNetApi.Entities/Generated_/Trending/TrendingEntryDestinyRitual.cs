@@ -7,35 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingEntryDestinyRitual
 {
-	public partial class TrendingEntryDestinyRitual
-	{
-		[JsonProperty("image")]
-		public string Image { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("image")]
+	public string Image { get; set; }
 
-		[JsonProperty("icon")]
-		public string Icon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("icon")]
+	public string Icon { get; set; }
 
-		[JsonProperty("title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("title")]
+	public string Title { get; set; }
 
-		[JsonProperty("subtitle")]
-		public string Subtitle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("subtitle")]
+	public string Subtitle { get; set; }
 
-		[JsonProperty("dateStart")]
-		public DateTime? DateStart { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateStart")]
+	public global::System.DateTime? DateStart { get; set; }
 
-		[JsonProperty("dateEnd")]
-		public DateTime? DateEnd { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateEnd")]
+	public global::System.DateTime? DateEnd { get; set; }
 
-		[JsonProperty("milestoneDetails")]
-		public Destiny.Milestones.DestinyPublicMilestone MilestoneDetails { get; set; }
+	/// <summary>
+	/// A destiny event does not necessarily have a related Milestone, but if it does the details will be returned here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("milestoneDetails")]
+	public global::BungieNet.Destiny.Milestones.DestinyPublicMilestone MilestoneDetails { get; set; }
 
-		[JsonProperty("eventContent")]
-		public Destiny.Milestones.DestinyMilestoneContent EventContent { get; set; }
-	}
+	/// <summary>
+	/// A destiny event will not necessarily have milestone "custom content", but if it does the details will be here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("eventContent")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneContent EventContent { get; set; }
 }

@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Queries;
 
-namespace BungieNet.Queries
+public partial class PagedQuery
 {
-	public partial class PagedQuery
-	{
-		[JsonProperty("itemsPerPage")]
-		public int ItemsPerPage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemsPerPage")]
+	public int? ItemsPerPage { get; set; }
 
-		[JsonProperty("currentPage")]
-		public int CurrentPage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentPage")]
+	public int? CurrentPage { get; set; }
 
-		[JsonProperty("requestContinuationToken")]
-		public string RequestContinuationToken { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("requestContinuationToken")]
+	public string RequestContinuationToken { get; set; }
 }

@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content;
 
-namespace BungieNet.Content
+public partial class CommentSummary
 {
-	public partial class CommentSummary
-	{
-		[JsonProperty("topicId")]
-		public long TopicId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("topicId")]
+	public long? TopicId { get; set; }
 
-		[JsonProperty("commentCount")]
-		public int CommentCount { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("commentCount")]
+	public int? CommentCount { get; set; }
 }

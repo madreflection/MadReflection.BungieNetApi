@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content;
 
-namespace BungieNet.Content
+public partial class ContentRepresentation
 {
-	public partial class ContentRepresentation
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("path")]
-		public string Path { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("path")]
+	public string Path { get; set; }
 
-		[JsonProperty("validationString")]
-		public string ValidationString { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("validationString")]
+	public string ValidationString { get; set; }
 }

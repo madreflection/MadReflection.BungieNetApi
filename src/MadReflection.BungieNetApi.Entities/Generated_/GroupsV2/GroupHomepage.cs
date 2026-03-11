@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupHomepage
 {
-	public enum GroupHomepage
-	{
-		Wall = 0,
+	Wall = 0,
 
-		Forum = 1,
+	Forum = 1,
 
-		AllianceForum = 2
-	}
+	AllianceForum = 2
 }

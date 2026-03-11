@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public partial class BungieFriendListResponse
 {
-	public partial class BungieFriendListResponse
-	{
-		[JsonProperty("friends")]
-		public Social.Friends.BungieFriend[] Friends { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("friends")]
+	public global::BungieNet.Social.Friends.BungieFriend[] Friends { get; set; }
 }

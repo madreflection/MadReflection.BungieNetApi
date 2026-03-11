@@ -7,29 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalStatsByPeriod
 {
-	public partial class DestinyHistoricalStatsByPeriod
-	{
-		[JsonProperty("allTime")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTime { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allTime")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTime { get; set; }
 
-		[JsonProperty("allTimeTier1")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTimeTier1 { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allTimeTier1")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTimeTier1 { get; set; }
 
-		[JsonProperty("allTimeTier2")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTimeTier2 { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allTimeTier2")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTimeTier2 { get; set; }
 
-		[JsonProperty("allTimeTier3")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTimeTier3 { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allTimeTier3")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> AllTimeTier3 { get; set; }
 
-		[JsonProperty("daily")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsPeriodGroup[] Daily { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("daily")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsPeriodGroup[] Daily { get; set; }
 
-		[JsonProperty("monthly")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsPeriodGroup[] Monthly { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("monthly")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsPeriodGroup[] Monthly { get; set; }
 }

@@ -7,35 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content;
 
-namespace BungieNet.Content
+public partial class NewsArticleRssItem
 {
-	public partial class NewsArticleRssItem
-	{
-		[JsonProperty("Title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Title")]
+	public string Title { get; set; }
 
-		[JsonProperty("Link")]
-		public string Link { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Link")]
+	public string Link { get; set; }
 
-		[JsonProperty("PubDate")]
-		public DateTime PubDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("PubDate")]
+	public global::System.DateTime? PubDate { get; set; }
 
-		[JsonProperty("UniqueIdentifier")]
-		public string UniqueIdentifier { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("UniqueIdentifier")]
+	public string UniqueIdentifier { get; set; }
 
-		[JsonProperty("Description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Description")]
+	public string Description { get; set; }
 
-		[JsonProperty("HtmlContent")]
-		public string HtmlContent { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("HtmlContent")]
+	public string HtmlContent { get; set; }
 
-		[JsonProperty("ImagePath")]
-		public string ImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ImagePath")]
+	public string ImagePath { get; set; }
 
-		[JsonProperty("OptionalMobileImagePath")]
-		public string OptionalMobileImagePath { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("OptionalMobileImagePath")]
+	public string OptionalMobileImagePath { get; set; }
 }

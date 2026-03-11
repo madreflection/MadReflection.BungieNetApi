@@ -7,152 +7,174 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface IContentClient
 {
-	public interface IContentClient
+	global::System.Threading.Tasks.Task<global::BungieNet.Content.Models.ContentTypeDescription> GetContentType(string type, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Content.ContentItemPublicContract> GetContentById(bool head, long id, string locale, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Content.ContentItemPublicContract> GetContentByTagAndType(bool head, string locale, string tag, string type, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfContentItemPublicContract> SearchContentWithText(string ctype, int currentpage, bool head, string searchtext, string source, string tag, string locale, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfContentItemPublicContract> SearchContentByTagAndType(int currentpage, bool head, int itemsperpage, string locale, string tag, string type, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Text.Json.Nodes.JsonNode> SearchHelpArticles(string searchtext, string size, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Content.NewsArticleRssResponse> RssNewsArticles(string categoryfilter, bool includebody, string pageToken, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.IContentClient Content { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.IContentClient
+{
+	public global::BungieNet.Api.IContentClient Content => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Content.Models.ContentTypeDescription> global::BungieNet.Api.IContentClient.GetContentType(string type, global::System.Threading.CancellationToken cancellationToken)
 	{
-		Content.Models.ContentTypeDescription GetContentType(string type);
-		Task<Content.Models.ContentTypeDescription> GetContentTypeAsync(string type);
-
-		Content.ContentItemPublicContract GetContentById(long id, string locale, bool head);
-		Task<Content.ContentItemPublicContract> GetContentByIdAsync(long id, string locale, bool head);
-
-		Content.ContentItemPublicContract GetContentByTagAndType(string tag, string type, string locale, bool head);
-		Task<Content.ContentItemPublicContract> GetContentByTagAndTypeAsync(string tag, string type, string locale, bool head);
-
-		SearchResultOfContentItemPublicContract SearchContentWithText(string locale, string ctype, int currentpage, bool head, string searchtext, string source, string tag);
-		Task<SearchResultOfContentItemPublicContract> SearchContentWithTextAsync(string locale, string ctype, int currentpage, bool head, string searchtext, string source, string tag);
-
-		SearchResultOfContentItemPublicContract SearchContentByTagAndType(string tag, string type, string locale, int currentpage, bool head, int itemsperpage);
-		Task<SearchResultOfContentItemPublicContract> SearchContentByTagAndTypeAsync(string tag, string type, string locale, int currentpage, bool head, int itemsperpage);
-
-		Content.ContentItemPublicContract[] SearchHelpArticles(string searchtext, string size);
-		Task<Content.ContentItemPublicContract[]> SearchHelpArticlesAsync(string searchtext, string size);
-
-		Content.NewsArticleRssResponse RssNewsArticles(string pageToken, string categoryfilter, bool includebody);
-		Task<Content.NewsArticleRssResponse> RssNewsArticlesAsync(string pageToken, string categoryfilter, bool includebody);
+		if (type is null)
+			throw new global::System.ArgumentNullException(nameof(type));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Content/GetContentType/"),
+			global::BungieNet.Api.PathPart.Parameter(type),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Content.Models.ContentTypeDescription>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Content.ContentItemPublicContract> global::BungieNet.Api.IContentClient.GetContentById(bool head, long id, string locale, global::System.Threading.CancellationToken cancellationToken)
 	{
-		IContentClient Content { get; }
+		if (locale is null)
+			throw new global::System.ArgumentNullException(nameof(locale));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Content/GetContentById/"),
+			global::BungieNet.Api.PathPart.Parameter(id),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(locale),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
+		{
+			global::BungieNet.Api.QueryStringItem.Create("head", head)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Content.ContentItemPublicContract>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : IContentClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Content.ContentItemPublicContract> global::BungieNet.Api.IContentClient.GetContentByTagAndType(bool head, string locale, string tag, string type, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public IContentClient Content => this;
-
-
-		Content.Models.ContentTypeDescription IContentClient.GetContentType(string type) => Content.GetContentTypeAsync(type).GetAwaiter().GetResult();
-		Task<Content.Models.ContentTypeDescription> IContentClient.GetContentTypeAsync(string type)
+		if (locale is null)
+			throw new global::System.ArgumentNullException(nameof(locale));
+		if (tag is null)
+			throw new global::System.ArgumentNullException(nameof(tag));
+		if (type is null)
+			throw new global::System.ArgumentNullException(nameof(type));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Content/GetContentByTagAndType/"),
+			global::BungieNet.Api.PathPart.Parameter(tag),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(type),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(locale),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			if (type is null)
-				throw new ArgumentNullException(nameof(type));
-			string[] pathSegments = new string[] { "Content", "GetContentType", type };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Content.Models.ContentTypeDescription>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("head", head)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Content.ContentItemPublicContract>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Content.ContentItemPublicContract IContentClient.GetContentById(long id, string locale, bool head) => Content.GetContentByIdAsync(id, locale, head).GetAwaiter().GetResult();
-		Task<Content.ContentItemPublicContract> IContentClient.GetContentByIdAsync(long id, string locale, bool head)
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfContentItemPublicContract> global::BungieNet.Api.IContentClient.SearchContentWithText(string ctype, int currentpage, bool head, string searchtext, string source, string tag, string locale, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (locale is null)
+			throw new global::System.ArgumentNullException(nameof(locale));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Content/Search/"),
+			global::BungieNet.Api.PathPart.Parameter(locale),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			if (locale is null)
-				throw new ArgumentNullException(nameof(locale));
-			string[] pathSegments = new string[] { "Content", "GetContentById", id.ToString(), locale };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("head", head.ToString().ToLower())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Content.ContentItemPublicContract>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("ctype", ctype),
+			global::BungieNet.Api.QueryStringItem.Create("currentpage", currentpage),
+			global::BungieNet.Api.QueryStringItem.Create("head", head),
+			global::BungieNet.Api.QueryStringItem.Create("searchtext", searchtext),
+			global::BungieNet.Api.QueryStringItem.Create("source", source),
+			global::BungieNet.Api.QueryStringItem.Create("tag", tag)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.SearchResultOfContentItemPublicContract>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Content.ContentItemPublicContract IContentClient.GetContentByTagAndType(string tag, string type, string locale, bool head) => Content.GetContentByTagAndTypeAsync(tag, type, locale, head).GetAwaiter().GetResult();
-		Task<Content.ContentItemPublicContract> IContentClient.GetContentByTagAndTypeAsync(string tag, string type, string locale, bool head)
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfContentItemPublicContract> global::BungieNet.Api.IContentClient.SearchContentByTagAndType(int currentpage, bool head, int itemsperpage, string locale, string tag, string type, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (locale is null)
+			throw new global::System.ArgumentNullException(nameof(locale));
+		if (tag is null)
+			throw new global::System.ArgumentNullException(nameof(tag));
+		if (type is null)
+			throw new global::System.ArgumentNullException(nameof(type));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Content/SearchContentByTagAndType/"),
+			global::BungieNet.Api.PathPart.Parameter(tag),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(type),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(locale),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			if (tag is null)
-				throw new ArgumentNullException(nameof(tag));
-			if (type is null)
-				throw new ArgumentNullException(nameof(type));
-			if (locale is null)
-				throw new ArgumentNullException(nameof(locale));
-			string[] pathSegments = new string[] { "Content", "GetContentByTagAndType", tag, type, locale };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("head", head.ToString().ToLower())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Content.ContentItemPublicContract>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("currentpage", currentpage),
+			global::BungieNet.Api.QueryStringItem.Create("head", head),
+			global::BungieNet.Api.QueryStringItem.Create("itemsperpage", itemsperpage)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.SearchResultOfContentItemPublicContract>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		SearchResultOfContentItemPublicContract IContentClient.SearchContentWithText(string locale, string ctype, int currentpage, bool head, string searchtext, string source, string tag) => Content.SearchContentWithTextAsync(locale, ctype, currentpage, head, searchtext, source, tag).GetAwaiter().GetResult();
-		Task<SearchResultOfContentItemPublicContract> IContentClient.SearchContentWithTextAsync(string locale, string ctype, int currentpage, bool head, string searchtext, string source, string tag)
-		{
-			if (locale is null)
-				throw new ArgumentNullException(nameof(locale));
-			string[] pathSegments = new string[] { "Content", "Search", locale };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("ctype", (ctype ?? "")),
-				new QueryStringItem("currentpage", currentpage.ToString()),
-				new QueryStringItem("head", head.ToString().ToLower()),
-				new QueryStringItem("searchtext", (searchtext ?? "")),
-				new QueryStringItem("source", (source ?? "")),
-				new QueryStringItem("tag", (tag ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfContentItemPublicContract>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::System.Text.Json.Nodes.JsonNode> global::BungieNet.Api.IContentClient.SearchHelpArticles(string searchtext, string size, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (searchtext is null)
+			throw new global::System.ArgumentNullException(nameof(searchtext));
+		if (size is null)
+			throw new global::System.ArgumentNullException(nameof(size));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Content/SearchHelpArticles/"),
+			global::BungieNet.Api.PathPart.Parameter(searchtext),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(size),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Text.Json.Nodes.JsonNode>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		SearchResultOfContentItemPublicContract IContentClient.SearchContentByTagAndType(string tag, string type, string locale, int currentpage, bool head, int itemsperpage) => Content.SearchContentByTagAndTypeAsync(tag, type, locale, currentpage, head, itemsperpage).GetAwaiter().GetResult();
-		Task<SearchResultOfContentItemPublicContract> IContentClient.SearchContentByTagAndTypeAsync(string tag, string type, string locale, int currentpage, bool head, int itemsperpage)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Content.NewsArticleRssResponse> global::BungieNet.Api.IContentClient.RssNewsArticles(string categoryfilter, bool includebody, string pageToken, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (pageToken is null)
+			throw new global::System.ArgumentNullException(nameof(pageToken));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Content/Rss/NewsArticles/"),
+			global::BungieNet.Api.PathPart.Parameter(pageToken),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			if (tag is null)
-				throw new ArgumentNullException(nameof(tag));
-			if (type is null)
-				throw new ArgumentNullException(nameof(type));
-			if (locale is null)
-				throw new ArgumentNullException(nameof(locale));
-			string[] pathSegments = new string[] { "Content", "SearchContentByTagAndType", tag, type, locale };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("currentpage", currentpage.ToString()),
-				new QueryStringItem("head", head.ToString().ToLower()),
-				new QueryStringItem("itemsperpage", itemsperpage.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfContentItemPublicContract>(uri);
-		}
-
-		Content.ContentItemPublicContract[] IContentClient.SearchHelpArticles(string searchtext, string size) => Content.SearchHelpArticlesAsync(searchtext, size).GetAwaiter().GetResult();
-		Task<Content.ContentItemPublicContract[]> IContentClient.SearchHelpArticlesAsync(string searchtext, string size)
-		{
-			if (searchtext is null)
-				throw new ArgumentNullException(nameof(searchtext));
-			if (size is null)
-				throw new ArgumentNullException(nameof(size));
-			string[] pathSegments = new string[] { "Content", "SearchHelpArticles", searchtext, size };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityArrayAsync<Content.ContentItemPublicContract>(uri);
-		}
-
-		Content.NewsArticleRssResponse IContentClient.RssNewsArticles(string pageToken, string categoryfilter, bool includebody) => Content.RssNewsArticlesAsync(pageToken, categoryfilter, includebody).GetAwaiter().GetResult();
-		Task<Content.NewsArticleRssResponse> IContentClient.RssNewsArticlesAsync(string pageToken, string categoryfilter, bool includebody)
-		{
-			if (pageToken is null)
-				throw new ArgumentNullException(nameof(pageToken));
-			string[] pathSegments = new string[] { "Content", "Rss", "NewsArticles", pageToken };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("categoryfilter", (categoryfilter ?? "")),
-				new QueryStringItem("includebody", includebody.ToString().ToLower())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Content.NewsArticleRssResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("categoryfilter", categoryfilter),
+			global::BungieNet.Api.QueryStringItem.Create("includebody", includebody)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Content.NewsArticleRssResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

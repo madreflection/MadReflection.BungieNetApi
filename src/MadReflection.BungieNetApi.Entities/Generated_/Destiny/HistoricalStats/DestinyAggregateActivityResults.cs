@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyAggregateActivityResults
 {
-	public partial class DestinyAggregateActivityResults
-	{
-		[JsonProperty("activities")]
-		public Destiny.HistoricalStats.DestinyAggregateActivityStats[] Activities { get; set; }
-	}
+	/// <summary>
+	/// List of all activities the player has participated in.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activities")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyAggregateActivityStats[] Activities { get; set; }
 }

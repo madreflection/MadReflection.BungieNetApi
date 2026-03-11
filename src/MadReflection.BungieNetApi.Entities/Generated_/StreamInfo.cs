@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class StreamInfo
 {
-	public partial class StreamInfo
-	{
-		[JsonProperty("ChannelName")]
-		public string ChannelName { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("ChannelName")]
+	public string ChannelName { get; set; }
 }

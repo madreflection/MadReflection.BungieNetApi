@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class UserRewardAvailabilityModel
 {
-	public partial class UserRewardAvailabilityModel
-	{
-		[JsonProperty("AvailabilityModel")]
-		public Tokens.RewardAvailabilityModel AvailabilityModel { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AvailabilityModel")]
+	public global::BungieNet.Tokens.RewardAvailabilityModel AvailabilityModel { get; set; }
 
-		[JsonProperty("IsAvailableForUser")]
-		public bool IsAvailableForUser { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("IsAvailableForUser")]
+	public bool? IsAvailableForUser { get; set; }
 
-		[JsonProperty("IsUnlockedForUser")]
-		public bool IsUnlockedForUser { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("IsUnlockedForUser")]
+	public bool? IsUnlockedForUser { get; set; }
 }

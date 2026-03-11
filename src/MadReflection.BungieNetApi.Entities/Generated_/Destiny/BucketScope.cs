@@ -7,14 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum BucketScope
 {
-	public enum BucketScope
-	{
-		Character = 0,
+	Character = 0,
 
-		Account = 1
-	}
+	Account = 1
 }

@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+/// <summary>
+/// Represents a stat on an item *or* Character (NOT a Historical Stat, but a physical attribute stat like Attack, Defense etc...)
+/// </summary>
+public partial class DestinyStat
 {
 	/// <summary>
-	/// Represents a stat on an item *or* Character (NOT a Historical Stat, but a physical attribute stat like Attack, Defense etc...)
+	/// The hash identifier for the Stat. Use it to look up the DestinyStatDefinition for static data about the stat.
 	/// </summary>
-	public partial class DestinyStat
-	{
-		[JsonProperty("statHash")]
-		public uint StatHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("statHash")]
+	public uint? StatHash { get; set; }
 
-		[JsonProperty("value")]
-		public int Value { get; set; }
-	}
+	/// <summary>
+	/// The current value of the Stat.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public int? Value { get; set; }
 }

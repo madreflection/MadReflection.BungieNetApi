@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyClass
 {
-	public enum DestinyClass
-	{
-		Titan = 0,
+	Titan = 0,
 
-		Hunter = 1,
+	Hunter = 1,
 
-		Warlock = 2,
+	Warlock = 2,
 
-		Unknown = 3
-	}
+	Unknown = 3
 }

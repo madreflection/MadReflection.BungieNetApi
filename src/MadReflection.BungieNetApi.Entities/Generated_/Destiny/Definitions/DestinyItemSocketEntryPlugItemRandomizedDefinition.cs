@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyItemSocketEntryPlugItemRandomizedDefinition
 {
-	public partial class DestinyItemSocketEntryPlugItemRandomizedDefinition
-	{
-		[JsonProperty("craftingRequirements")]
-		public Destiny.Definitions.DestinyPlugItemCraftingRequirements CraftingRequirements { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("craftingRequirements")]
+	public global::BungieNet.Destiny.Definitions.DestinyPlugItemCraftingRequirements CraftingRequirements { get; set; }
 
-		[JsonProperty("currentlyCanRoll")]
-		public bool CurrentlyCanRoll { get; set; }
+	/// <summary>
+	/// Indicates if the plug can be rolled on the current version of the item. For example, older versions of weapons may have plug rolls that are no longer possible on the current versions.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentlyCanRoll")]
+	public bool? CurrentlyCanRoll { get; set; }
 
-		[JsonProperty("plugItemHash")]
-		public uint PlugItemHash { get; set; }
-	}
+	/// <summary>
+	/// The hash identifier of a DestinyInventoryItemDefinition representing the plug that can be inserted.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugItemHash")]
+	public uint? PlugItemHash { get; set; }
 }

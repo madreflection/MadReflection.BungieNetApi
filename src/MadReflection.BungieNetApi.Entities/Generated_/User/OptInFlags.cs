@@ -7,31 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+[global::System.Flags]
+public enum OptInFlags : long
 {
-	[Flags]
-	public enum OptInFlags : long
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Newsletter = 0x1,
+	Newsletter = 0x1,
 
-		System = 0x2,
+	System = 0x2,
 
-		Marketing = 0x4,
+	Marketing = 0x4,
 
-		UserResearch = 0x8,
+	UserResearch = 0x8,
 
-		CustomerService = 0x10,
+	CustomerService = 0x10,
 
-		Social = 0x20,
+	Social = 0x20,
 
-		PlayTests = 0x40,
+	PlayTests = 0x40,
 
-		PlayTestsLocal = 0x80,
+	PlayTestsLocal = 0x80,
 
-		Careers = 0x100
-	}
+	Careers = 0x100
 }

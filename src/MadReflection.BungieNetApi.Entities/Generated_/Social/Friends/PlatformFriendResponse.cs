@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public partial class PlatformFriendResponse
 {
-	public partial class PlatformFriendResponse
-	{
-		[JsonProperty("itemsPerPage")]
-		public int ItemsPerPage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemsPerPage")]
+	public int? ItemsPerPage { get; set; }
 
-		[JsonProperty("currentPage")]
-		public int CurrentPage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentPage")]
+	public int? CurrentPage { get; set; }
 
-		[JsonProperty("hasMore")]
-		public bool HasMore { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasMore")]
+	public bool? HasMore { get; set; }
 
-		[JsonProperty("platformFriends")]
-		public Social.Friends.PlatformFriend[] PlatformFriends { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("platformFriends")]
+	public global::BungieNet.Social.Friends.PlatformFriend[] PlatformFriends { get; set; }
 }

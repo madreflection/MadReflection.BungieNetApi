@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User.Models;
 
-namespace BungieNet.User.Models
+public partial class GetCredentialTypesForAccountResponse
 {
-	public partial class GetCredentialTypesForAccountResponse
-	{
-		[JsonProperty("credentialType")]
-		public BungieCredentialType CredentialType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("credentialType")]
+	public global::BungieNet.BungieCredentialType CredentialType { get; set; }
 
-		[JsonProperty("credentialDisplayName")]
-		public string CredentialDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("credentialDisplayName")]
+	public string CredentialDisplayName { get; set; }
 
-		[JsonProperty("isPublic")]
-		public bool IsPublic { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublic")]
+	public bool? IsPublic { get; set; }
 
-		[JsonProperty("credentialAsString")]
-		public string CredentialAsString { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("credentialAsString")]
+	public string CredentialAsString { get; set; }
 }

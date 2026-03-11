@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalWeaponStats
 {
-	public partial class DestinyHistoricalWeaponStats
-	{
-		[JsonProperty("referenceId")]
-		public uint ReferenceId { get; set; }
+	/// <summary>
+	/// The hash ID of the item definition that describes the weapon.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("referenceId")]
+	public uint? ReferenceId { get; set; }
 
-		[JsonProperty("values")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
-	}
+	/// <summary>
+	/// Collection of stats for the period.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("values")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
 }

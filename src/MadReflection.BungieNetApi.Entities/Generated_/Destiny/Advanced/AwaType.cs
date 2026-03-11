@@ -7,17 +7,14 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.Advanced;
 
-namespace BungieNet.Destiny.Advanced
+public enum AwaType
 {
-	public enum AwaType
-	{
-		None = 0,
+	None = 0,
 
-		/// <summary>
-		/// Insert plugs into sockets.
-		/// </summary>
-		InsertPlugs = 1
-	}
+	/// <summary>
+	/// Insert plugs into sockets.
+	/// </summary>
+	InsertPlugs = 1
 }

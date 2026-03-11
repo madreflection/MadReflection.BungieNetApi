@@ -7,21 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Aggregations of multiple progressions.
+/// These are used to apply rewards to multiple progressions at once. They can sometimes have human readable data as well, but only extremely sporadically.
+/// </summary>
+public partial class DestinyProgressionMappingDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Aggregations of multiple progressions.
-	/// These are used to apply rewards to multiple progressions at once. They can sometimes have human readable data as well, but only extremely sporadically.
+	/// Infrequently defined in practice. Defer to the individual progressions' display properties.
 	/// </summary>
-	public partial class DestinyProgressionMappingDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("displayUnits")]
-		public string DisplayUnits { get; set; }
-	}
+	/// <summary>
+	/// The localized unit of measurement for progression across the progressions defined in this mapping. Unfortunately, this is very infrequently defined. Defer to the individual progressions' display units.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayUnits")]
+	public string DisplayUnits { get; set; }
 }

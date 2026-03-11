@@ -7,23 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Records;
 
-namespace BungieNet.Destiny.Components.Records
+public partial class DestinyCharacterRecordsComponent
 {
-	public partial class DestinyCharacterRecordsComponent
-	{
-		[JsonProperty("featuredRecordHashes")]
-		public uint[] FeaturedRecordHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("featuredRecordHashes")]
+	public uint[] FeaturedRecordHashes { get; set; }
 
-		[JsonProperty("records")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Components.Records.DestinyRecordComponent> Records { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("records")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Components.Records.DestinyRecordComponent> Records { get; set; }
 
-		[JsonProperty("recordCategoriesRootNodeHash")]
-		public uint RecordCategoriesRootNodeHash { get; set; }
+	/// <summary>
+	/// The hash for the root presentation node definition of Triumph categories.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recordCategoriesRootNodeHash")]
+	public uint? RecordCategoriesRootNodeHash { get; set; }
 
-		[JsonProperty("recordSealsRootNodeHash")]
-		public uint RecordSealsRootNodeHash { get; set; }
-	}
+	/// <summary>
+	/// The hash for the root presentation node definition of Triumph Seals.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recordSealsRootNodeHash")]
+	public uint? RecordSealsRootNodeHash { get; set; }
 }

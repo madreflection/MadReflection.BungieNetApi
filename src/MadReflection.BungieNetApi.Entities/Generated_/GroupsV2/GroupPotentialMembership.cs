@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupPotentialMembership
 {
-	public partial class GroupPotentialMembership
-	{
-		[JsonProperty("member")]
-		public GroupsV2.GroupPotentialMember Member { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("member")]
+	public global::BungieNet.GroupsV2.GroupPotentialMember Member { get; set; }
 
-		[JsonProperty("group")]
-		public GroupsV2.GroupV2 Group { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("group")]
+	public global::BungieNet.GroupsV2.GroupV2 Group { get; set; }
 }

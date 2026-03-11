@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+/// <summary>
+/// Used in a number of Destiny contracts to return data about an item stack and its quantity. Can optionally return an itemInstanceId if the item is instanced - in which case, the quantity returned will be 1. If it's not... uh, let me know okay? Thanks.
+/// </summary>
+public partial class DestinyItemQuantity
 {
 	/// <summary>
-	/// Used in a number of Destiny contracts to return data about an item stack and its quantity. Can optionally return an itemInstanceId if the item is instanced - in which case, the quantity returned will be 1. If it's not... uh, let me know okay? Thanks.
+	/// The hash identifier for the item in question. Use it to look up the item's DestinyInventoryItemDefinition.
 	/// </summary>
-	public partial class DestinyItemQuantity
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("itemInstanceId")]
-		public long? ItemInstanceId { get; set; }
+	/// <summary>
+	/// If this quantity is referring to a specific instance of an item, this will have the item's instance ID. Normally, this will be null.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInstanceId")]
+	public long? ItemInstanceId { get; set; }
 
-		[JsonProperty("quantity")]
-		public int Quantity { get; set; }
+	/// <summary>
+	/// The amount of the item needed/available depending on the context of where DestinyItemQuantity is being used.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("quantity")]
+	public int? Quantity { get; set; }
 
-		[JsonProperty("hasConditionalVisibility")]
-		public bool HasConditionalVisibility { get; set; }
-	}
+	/// <summary>
+	/// Indicates that this item quantity may be conditionally shown or hidden, based on various sources of state. For example: server flags, account state, or character progress.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasConditionalVisibility")]
+	public bool? HasConditionalVisibility { get; set; }
 }

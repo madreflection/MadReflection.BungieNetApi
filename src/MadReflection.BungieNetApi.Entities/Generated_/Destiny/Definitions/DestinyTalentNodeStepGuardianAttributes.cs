@@ -7,31 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+[global::System.Flags]
+public enum DestinyTalentNodeStepGuardianAttributes
 {
-	[Flags]
-	public enum DestinyTalentNodeStepGuardianAttributes
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Stats = 0x1,
+	Stats = 0x1,
 
-		Shields = 0x2,
+	Shields = 0x2,
 
-		Health = 0x4,
+	Health = 0x4,
 
-		Revive = 0x8,
+	Revive = 0x8,
 
-		AimUnderFire = 0x10,
+	AimUnderFire = 0x10,
 
-		Radar = 0x20,
+	Radar = 0x20,
 
-		Invisibility = 0x40,
+	Invisibility = 0x40,
 
-		Reputations = 0x80,
+	Reputations = 0x80,
 
-		All = 0xFF
-	}
+	All = 0xFF
 }

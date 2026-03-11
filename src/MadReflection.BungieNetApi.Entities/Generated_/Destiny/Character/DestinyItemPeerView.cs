@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Character;
 
-namespace BungieNet.Destiny.Character
+/// <summary>
+/// Bare minimum summary information for an item, for the sake of 3D rendering the item.
+/// </summary>
+public partial class DestinyItemPeerView
 {
 	/// <summary>
-	/// Bare minimum summary information for an item, for the sake of 3D rendering the item.
+	/// The hash identifier of the item in question. Use it to look up the DestinyInventoryItemDefinition of the item for static rendering data.
 	/// </summary>
-	public partial class DestinyItemPeerView
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("dyes")]
-		public Destiny.DyeReference[] Dyes { get; set; }
-	}
+	/// <summary>
+	/// The list of dyes that have been applied to this item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("dyes")]
+	public global::BungieNet.Destiny.DyeReference[] Dyes { get; set; }
 }

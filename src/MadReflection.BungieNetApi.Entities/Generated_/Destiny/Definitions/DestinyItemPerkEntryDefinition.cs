@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// An intrinsic perk on an item, and the requirements for it to be activated.
+/// </summary>
+public partial class DestinyItemPerkEntryDefinition
 {
 	/// <summary>
-	/// An intrinsic perk on an item, and the requirements for it to be activated.
+	/// If this perk is not active, this is the string to show for why it's not providing its benefits.
 	/// </summary>
-	public partial class DestinyItemPerkEntryDefinition
-	{
-		[JsonProperty("requirementDisplayString")]
-		public string RequirementDisplayString { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("requirementDisplayString")]
+	public string RequirementDisplayString { get; set; }
 
-		[JsonProperty("perkHash")]
-		public uint PerkHash { get; set; }
+	/// <summary>
+	/// A hash identifier for the DestinySandboxPerkDefinition being provided on the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("perkHash")]
+	public uint? PerkHash { get; set; }
 
-		[JsonProperty("perkVisibility")]
-		public Destiny.ItemPerkVisibility PerkVisibility { get; set; }
-	}
+	/// <summary>
+	/// Indicates whether this perk should be shown, or if it should be shown disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("perkVisibility")]
+	public global::BungieNet.Destiny.ItemPerkVisibility PerkVisibility { get; set; }
 }

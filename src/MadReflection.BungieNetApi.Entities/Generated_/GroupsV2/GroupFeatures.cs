@@ -7,38 +7,65 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupFeatures
 {
-	public partial class GroupFeatures
-	{
-		[JsonProperty("maximumMembers")]
-		public int MaximumMembers { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("maximumMembers")]
+	public int? MaximumMembers { get; set; }
 
-		[JsonProperty("maximumMembershipsOfGroupType")]
-		public int MaximumMembershipsOfGroupType { get; set; }
+	/// <summary>
+	/// Maximum number of groups of this type a typical membership may join. For example, a user may join about 50 General groups with their Bungie.net account. They may join one clan per Destiny membership.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("maximumMembershipsOfGroupType")]
+	public int? MaximumMembershipsOfGroupType { get; set; }
 
-		[JsonProperty("capabilities")]
-		public GroupsV2.Capabilities Capabilities { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("capabilities")]
+	public global::BungieNet.GroupsV2.Capabilities Capabilities { get; set; }
 
-		[JsonProperty("membershipTypes")]
-		public BungieMembershipType[] MembershipTypes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipTypes")]
+	public global::BungieNet.BungieMembershipType[] MembershipTypes { get; set; }
 
-		[JsonProperty("invitePermissionOverride")]
-		public bool InvitePermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to invite new members to group
+	/// Always Allowed: Founder, Acting Founder
+	/// True means admins have this power, false means they don't
+	/// Default is false for clans, true for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("invitePermissionOverride")]
+	public bool? InvitePermissionOverride { get; set; }
 
-		[JsonProperty("updateCulturePermissionOverride")]
-		public bool UpdateCulturePermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to update group culture
+	/// Always Allowed: Founder, Acting Founder
+	/// True means admins have this power, false means they don't
+	/// Default is false for clans, true for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("updateCulturePermissionOverride")]
+	public bool? UpdateCulturePermissionOverride { get; set; }
 
-		[JsonProperty("hostGuidedGamePermissionOverride")]
-		public GroupsV2.HostGuidedGamesPermissionLevel HostGuidedGamePermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to host guided games
+	/// Always Allowed: Founder, Acting Founder, Admin
+	/// Allowed Overrides: None, Member, Beginner
+	/// Default is Member for clans, None for groups, although this means nothing for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("hostGuidedGamePermissionOverride")]
+	public global::BungieNet.GroupsV2.HostGuidedGamesPermissionLevel HostGuidedGamePermissionOverride { get; set; }
 
-		[JsonProperty("updateBannerPermissionOverride")]
-		public bool UpdateBannerPermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to update banner
+	/// Always Allowed: Founder, Acting Founder
+	/// True means admins have this power, false means they don't
+	/// Default is false for clans, true for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("updateBannerPermissionOverride")]
+	public bool? UpdateBannerPermissionOverride { get; set; }
 
-		[JsonProperty("joinLevel")]
-		public GroupsV2.RuntimeGroupMemberType JoinLevel { get; set; }
-	}
+	/// <summary>
+	/// Level to join a member at when accepting an invite, application, or joining an open clan
+	/// Default is Beginner.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("joinLevel")]
+	public global::BungieNet.GroupsV2.RuntimeGroupMemberType JoinLevel { get; set; }
 }

@@ -7,65 +7,114 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Items;
 
-namespace BungieNet.Destiny.Entities.Items
+/// <summary>
+/// The base item component, filled with properties that are generally useful to know in any item request or that don't feel worthwhile to put in their own component.
+/// </summary>
+public partial class DestinyItemComponent
 {
 	/// <summary>
-	/// The base item component, filled with properties that are generally useful to know in any item request or that don't feel worthwhile to put in their own component.
+	/// The identifier for the item's definition, which is where most of the useful static information for the item can be found.
 	/// </summary>
-	public partial class DestinyItemComponent
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("itemInstanceId")]
-		public long? ItemInstanceId { get; set; }
+	/// <summary>
+	/// If the item is instanced, it will have an instance ID. Lack of an instance ID implies that the item has no distinct local qualities aside from stack size.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInstanceId")]
+	public long? ItemInstanceId { get; set; }
 
-		[JsonProperty("quantity")]
-		public int Quantity { get; set; }
+	/// <summary>
+	/// The quantity of the item in this stack. Note that Instanced items cannot stack. If an instanced item, this value will always be 1 (as the stack has exactly one item in it)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("quantity")]
+	public int? Quantity { get; set; }
 
-		[JsonProperty("bindStatus")]
-		public Destiny.ItemBindStatus BindStatus { get; set; }
+	/// <summary>
+	/// If the item is bound to a location, it will be specified in this enum.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bindStatus")]
+	public global::BungieNet.Destiny.ItemBindStatus BindStatus { get; set; }
 
-		[JsonProperty("location")]
-		public Destiny.ItemLocation Location { get; set; }
+	/// <summary>
+	/// An easy reference for where the item is located. Redundant if you got the item from an Inventory, but useful when making detail calls on specific items.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("location")]
+	public global::BungieNet.Destiny.ItemLocation Location { get; set; }
 
-		[JsonProperty("bucketHash")]
-		public uint BucketHash { get; set; }
+	/// <summary>
+	/// The hash identifier for the specific inventory bucket in which the item is located.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bucketHash")]
+	public uint? BucketHash { get; set; }
 
-		[JsonProperty("transferStatus")]
-		public Destiny.TransferStatuses TransferStatus { get; set; }
+	/// <summary>
+	/// If there is a known error state that would cause this item to not be transferable, this Flags enum will indicate all of those error states. Otherwise, it will be 0 (CanTransfer).
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("transferStatus")]
+	public global::BungieNet.Destiny.TransferStatuses TransferStatus { get; set; }
 
-		[JsonProperty("lockable")]
-		public bool Lockable { get; set; }
+	/// <summary>
+	/// If the item can be locked, this will indicate that state.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("lockable")]
+	public bool? Lockable { get; set; }
 
-		[JsonProperty("state")]
-		public Destiny.ItemState State { get; set; }
+	/// <summary>
+	/// A flags enumeration indicating the transient/custom states of the item that affect how it is rendered: whether it's tracked or locked for example, or whether it has a masterwork plug inserted.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("state")]
+	public global::BungieNet.Destiny.ItemState State { get; set; }
 
-		[JsonProperty("overrideStyleItemHash")]
-		public uint? OverrideStyleItemHash { get; set; }
+	/// <summary>
+	/// If populated, this is the hash of the item whose icon (and other secondary styles, but *not* the human readable strings) should override whatever icons/styles are on the item being sold.
+	/// If you don't do this, certain items whose styles are being overridden by socketed items - such as the "Recycle Shader" item - would show whatever their default icon/style is, and it wouldn't be pretty or look accurate.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("overrideStyleItemHash")]
+	public uint? OverrideStyleItemHash { get; set; }
 
-		[JsonProperty("expirationDate")]
-		public DateTime? ExpirationDate { get; set; }
+	/// <summary>
+	/// If the item can expire, this is the date at which it will/did expire.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("expirationDate")]
+	public global::System.DateTime? ExpirationDate { get; set; }
 
-		[JsonProperty("isWrapper")]
-		public bool IsWrapper { get; set; }
+	/// <summary>
+	/// If this is true, the object is actually a "wrapper" of the object it's representing. This means that it's not the actual item itself, but rather an item that must be "opened" in game before you have and can use the item.
+	///  Wrappers are an evolution of "bundles", which give an easy way to let you preview the contents of what you purchased while still letting you get a refund before you "open" it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isWrapper")]
+	public bool? IsWrapper { get; set; }
 
-		[JsonProperty("tooltipNotificationIndexes")]
-		public int[] TooltipNotificationIndexes { get; set; }
+	/// <summary>
+	/// If this is populated, it is a list of indexes into DestinyInventoryItemDefinition.tooltipNotifications for any special tooltip messages that need to be shown for this item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tooltipNotificationIndexes")]
+	public int[] TooltipNotificationIndexes { get; set; }
 
-		[JsonProperty("metricHash")]
-		public uint? MetricHash { get; set; }
+	/// <summary>
+	/// The identifier for the currently-selected metric definition, to be displayed on the emblem nameplate.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("metricHash")]
+	public uint? MetricHash { get; set; }
 
-		[JsonProperty("metricObjective")]
-		public Destiny.Quests.DestinyObjectiveProgress MetricObjective { get; set; }
+	/// <summary>
+	/// The objective progress for the currently-selected metric definition, to be displayed on the emblem nameplate.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("metricObjective")]
+	public global::BungieNet.Destiny.Quests.DestinyObjectiveProgress MetricObjective { get; set; }
 
-		[JsonProperty("versionNumber")]
-		public int? VersionNumber { get; set; }
+	/// <summary>
+	/// The version of this item, used to index into the versions list in the item definition quality block.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("versionNumber")]
+	public int? VersionNumber { get; set; }
 
-		[JsonProperty("itemValueVisibility")]
-		public bool[] ItemValueVisibility { get; set; }
-	}
+	/// <summary>
+	/// If available, a list that describes which item values (rewards) should be shown (true) or hidden (false).
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemValueVisibility")]
+	public bool[] ItemValueVisibility { get; set; }
 }

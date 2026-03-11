@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// Represents whatever information we can return about an explicit phase in an activity. In the future, I hope we'll have more than just "guh, you done gone and did something," but for the forseeable future that's all we've got. I'm making it more than just a list of booleans out of that overly-optimistic hope.
+/// </summary>
+public partial class DestinyMilestoneActivityPhase
 {
 	/// <summary>
-	/// Represents whatever information we can return about an explicit phase in an activity. In the future, I hope we'll have more than just "guh, you done gone and did something," but for the forseeable future that's all we've got. I'm making it more than just a list of booleans out of that overly-optimistic hope.
+	/// Indicates if the phase has been completed.
 	/// </summary>
-	public partial class DestinyMilestoneActivityPhase
-	{
-		[JsonProperty("complete")]
-		public bool Complete { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("complete")]
+	public bool? Complete { get; set; }
 
-		[JsonProperty("phaseHash")]
-		public uint PhaseHash { get; set; }
-	}
+	/// <summary>
+	/// In DestinyActivityDefinition, if the activity has phases, there will be a set of phases defined in the "insertionPoints" property. This is the hash that maps to that phase.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("phaseHash")]
+	public uint? PhaseHash { get; set; }
 }

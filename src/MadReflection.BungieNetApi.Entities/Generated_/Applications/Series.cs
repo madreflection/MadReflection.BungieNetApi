@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Applications;
 
-namespace BungieNet.Applications
+public partial class Series
 {
-	public partial class Series
-	{
-		[JsonProperty("datapoints")]
-		public Applications.Datapoint[] Datapoints { get; set; }
+	/// <summary>
+	/// Collection of samples with time and value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("datapoints")]
+	public global::BungieNet.Applications.Datapoint[] Datapoints { get; set; }
 
-		[JsonProperty("target")]
-		public string Target { get; set; }
-	}
+	/// <summary>
+	/// Target to which to datapoints apply.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("target")]
+	public string Target { get; set; }
 }

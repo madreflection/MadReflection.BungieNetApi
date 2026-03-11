@@ -7,47 +7,58 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Seasons;
 
-namespace BungieNet.Destiny.Definitions.Seasons
+/// <summary>
+/// Defines a canonical "Season" of Destiny: a range of a few months where the game highlights certain challenges, provides new loot, has new Clan-related rewards and celebrates various seasonal events.
+/// </summary>
+public partial class DestinySeasonDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Defines a canonical "Season" of Destiny: a range of a few months where the game highlights certain challenges, provides new loot, has new Clan-related rewards and celebrates various seasonal events.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinySeasonDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("backgroundImagePath")]
-		public string BackgroundImagePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("backgroundImagePath")]
+	public string BackgroundImagePath { get; set; }
 
-		[JsonProperty("seasonNumber")]
-		public int SeasonNumber { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonNumber")]
+	public int? SeasonNumber { get; set; }
 
-		[JsonProperty("startDate")]
-		public DateTime? StartDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("startDate")]
+	public global::System.DateTime? StartDate { get; set; }
 
-		[JsonProperty("endDate")]
-		public DateTime? EndDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("endDate")]
+	public global::System.DateTime? EndDate { get; set; }
 
-		[JsonProperty("seasonPassHash")]
-		public uint? SeasonPassHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonPassHash")]
+	public uint? SeasonPassHash { get; set; }
 
-		[JsonProperty("seasonPassProgressionHash")]
-		public uint? SeasonPassProgressionHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonPassList")]
+	public global::BungieNet.Destiny.Definitions.Seasons.DestinySeasonPassReference[] SeasonPassList { get; set; }
 
-		[JsonProperty("artifactItemHash")]
-		public uint? ArtifactItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonPassProgressionHash")]
+	public uint? SeasonPassProgressionHash { get; set; }
 
-		[JsonProperty("sealPresentationNodeHash")]
-		public uint? SealPresentationNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("artifactItemHash")]
+	public uint? ArtifactItemHash { get; set; }
 
-		[JsonProperty("seasonalChallengesPresentationNodeHash")]
-		public uint? SeasonalChallengesPresentationNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("sealPresentationNodeHash")]
+	public uint? SealPresentationNodeHash { get; set; }
 
-		[JsonProperty("preview")]
-		public Destiny.Definitions.Seasons.DestinySeasonPreviewDefinition Preview { get; set; }
-	}
+	/// <summary>
+	/// A list of Acts for the Episode
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("acts")]
+	public global::BungieNet.Destiny.Definitions.Seasons.DestinySeasonActDefinition[] Acts { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonalChallengesPresentationNodeHash")]
+	public uint? SeasonalChallengesPresentationNodeHash { get; set; }
+
+	/// <summary>
+	/// Optional - Defines the promotional text, images, and links to preview this season.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("preview")]
+	public global::BungieNet.Destiny.Definitions.Seasons.DestinySeasonPreviewDefinition Preview { get; set; }
 }

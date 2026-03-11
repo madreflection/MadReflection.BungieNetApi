@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class DestinyVendorSaleItemSetComponentOfDestinyPublicVendorSaleItemComponent
 {
-	public partial class DestinyVendorSaleItemSetComponentOfDestinyPublicVendorSaleItemComponent
-	{
-		[JsonProperty("saleItems")]
-		public System.Collections.Generic.Dictionary<int, Destiny.Components.Vendors.DestinyPublicVendorSaleItemComponent> SaleItems { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("saleItems")]
+	public global::System.Collections.Generic.Dictionary<int, global::BungieNet.Destiny.Components.Vendors.DestinyPublicVendorSaleItemComponent> SaleItems { get; set; }
 }

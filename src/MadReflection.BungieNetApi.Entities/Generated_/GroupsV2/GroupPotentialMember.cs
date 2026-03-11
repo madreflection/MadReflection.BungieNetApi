@@ -7,26 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupPotentialMember
 {
-	public partial class GroupPotentialMember
-	{
-		[JsonProperty("potentialStatus")]
-		public GroupsV2.GroupPotentialMemberStatus PotentialStatus { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("potentialStatus")]
+	public global::BungieNet.GroupsV2.GroupPotentialMemberStatus PotentialStatus { get; set; }
 
-		[JsonProperty("groupId")]
-		public long GroupId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupId")]
+	public long? GroupId { get; set; }
 
-		[JsonProperty("destinyUserInfo")]
-		public GroupsV2.GroupUserInfoCard DestinyUserInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyUserInfo")]
+	public global::BungieNet.GroupsV2.GroupUserInfoCard DestinyUserInfo { get; set; }
 
-		[JsonProperty("bungieNetUserInfo")]
-		public User.UserInfoCard BungieNetUserInfo { get; set; }
+	/// <summary>
+	/// This contract supplies basic information commonly used to display a minimal amount of information about a user. Take care to not add more properties here unless the property applies in all (or at least the majority) of the situations where UserInfoCard is used. Avoid adding game specific or platform specific details here. In cases where UserInfoCard is a subset of the data needed in a contract, use UserInfoCard as a property of other contracts.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetUserInfo")]
+	public global::BungieNet.User.UserInfoCard BungieNetUserInfo { get; set; }
 
-		[JsonProperty("joinDate")]
-		public DateTime JoinDate { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("joinDate")]
+	public global::System.DateTime? JoinDate { get; set; }
 }

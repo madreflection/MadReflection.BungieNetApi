@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content.Models;
 
-namespace BungieNet.Content.Models
+public partial class ContentTypeDefaultValue
 {
-	public partial class ContentTypeDefaultValue
-	{
-		[JsonProperty("whenClause")]
-		public string WhenClause { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("whenClause")]
+	public string WhenClause { get; set; }
 
-		[JsonProperty("whenValue")]
-		public string WhenValue { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("whenValue")]
+	public string WhenValue { get; set; }
 
-		[JsonProperty("defaultValue")]
-		public string DefaultValue { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultValue")]
+	public string DefaultValue { get; set; }
 }

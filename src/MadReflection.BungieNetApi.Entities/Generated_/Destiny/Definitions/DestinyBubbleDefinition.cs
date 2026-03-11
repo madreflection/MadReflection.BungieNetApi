@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Basic identifying data about the bubble. Combine with DestinyDestinationBubbleSettingDefinition - see DestinyDestinationDefinition.bubbleSettings for more information.
+/// </summary>
+public partial class DestinyBubbleDefinition
 {
 	/// <summary>
-	/// Basic identifying data about the bubble. Combine with DestinyDestinationBubbleSettingDefinition - see DestinyDestinationDefinition.bubbleSettings for more information.
+	/// The identifier for the bubble: only guaranteed to be unique within the Destination.
 	/// </summary>
-	public partial class DestinyBubbleDefinition
-	{
-		[JsonProperty("hash")]
-		public uint Hash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hash")]
+	public uint? Hash { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
-	}
+	/// <summary>
+	/// The display properties of this bubble, so you don't have to look them up in a separate list anymore.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 }

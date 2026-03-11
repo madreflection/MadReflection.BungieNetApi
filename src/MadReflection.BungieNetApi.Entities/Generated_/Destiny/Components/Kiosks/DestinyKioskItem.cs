@@ -7,23 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Kiosks;
 
-namespace BungieNet.Destiny.Components.Kiosks
+public partial class DestinyKioskItem
 {
-	public partial class DestinyKioskItem
-	{
-		[JsonProperty("index")]
-		public int Index { get; set; }
+	/// <summary>
+	/// The index of the item in the related DestinyVendorDefintion's itemList property, representing the sale.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("index")]
+	public int? Index { get; set; }
 
-		[JsonProperty("canAcquire")]
-		public bool CanAcquire { get; set; }
+	/// <summary>
+	/// If true, the user can not only see the item, but they can acquire it. It is possible that a user can see a kiosk item and not be able to acquire it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("canAcquire")]
+	public bool? CanAcquire { get; set; }
 
-		[JsonProperty("failureIndexes")]
-		public int[] FailureIndexes { get; set; }
+	/// <summary>
+	/// Indexes into failureStrings for the Vendor, indicating the reasons why it failed if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("failureIndexes")]
+	public int[] FailureIndexes { get; set; }
 
-		[JsonProperty("flavorObjective")]
-		public Destiny.Quests.DestinyObjectiveProgress FlavorObjective { get; set; }
-	}
+	/// <summary>
+	/// I may regret naming it this way - but this represents when an item has an objective that doesn't serve a beneficial purpose, but rather is used for "flavor" or additional information. For instance, when Emblems track specific stats, those stats are represented as Objectives on the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("flavorObjective")]
+	public global::BungieNet.Destiny.Quests.DestinyObjectiveProgress FlavorObjective { get; set; }
 }

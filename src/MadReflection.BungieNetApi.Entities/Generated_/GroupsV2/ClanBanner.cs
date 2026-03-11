@@ -7,32 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class ClanBanner
 {
-	public partial class ClanBanner
-	{
-		[JsonProperty("decalId")]
-		public uint DecalId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("decalId")]
+	public uint? DecalId { get; set; }
 
-		[JsonProperty("decalColorId")]
-		public uint DecalColorId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("decalColorId")]
+	public uint? DecalColorId { get; set; }
 
-		[JsonProperty("decalBackgroundColorId")]
-		public uint DecalBackgroundColorId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("decalBackgroundColorId")]
+	public uint? DecalBackgroundColorId { get; set; }
 
-		[JsonProperty("gonfalonId")]
-		public uint GonfalonId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("gonfalonId")]
+	public uint? GonfalonId { get; set; }
 
-		[JsonProperty("gonfalonColorId")]
-		public uint GonfalonColorId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("gonfalonColorId")]
+	public uint? GonfalonColorId { get; set; }
 
-		[JsonProperty("gonfalonDetailId")]
-		public uint GonfalonDetailId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("gonfalonDetailId")]
+	public uint? GonfalonDetailId { get; set; }
 
-		[JsonProperty("gonfalonDetailColorId")]
-		public uint GonfalonDetailColorId { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("gonfalonDetailColorId")]
+	public uint? GonfalonDetailColorId { get; set; }
 }

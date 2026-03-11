@@ -7,59 +7,55 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupEditAction
 {
-	public partial class GroupEditAction
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("about")]
-		public string About { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("about")]
+	public string About { get; set; }
 
-		[JsonProperty("motto")]
-		public string Motto { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("motto")]
+	public string Motto { get; set; }
 
-		[JsonProperty("theme")]
-		public string Theme { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("theme")]
+	public string Theme { get; set; }
 
-		[JsonProperty("avatarImageIndex")]
-		public int? AvatarImageIndex { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("avatarImageIndex")]
+	public int? AvatarImageIndex { get; set; }
 
-		[JsonProperty("tags")]
-		public string Tags { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tags")]
+	public string Tags { get; set; }
 
-		[JsonProperty("isPublic")]
-		public bool? IsPublic { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublic")]
+	public bool? IsPublic { get; set; }
 
-		[JsonProperty("membershipOption")]
-		public GroupsV2.MembershipOption? MembershipOption { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipOption")]
+	public global::BungieNet.GroupsV2.MembershipOption MembershipOption { get; set; }
 
-		[JsonProperty("isPublicTopicAdminOnly")]
-		public bool? IsPublicTopicAdminOnly { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublicTopicAdminOnly")]
+	public bool? IsPublicTopicAdminOnly { get; set; }
 
-		[JsonProperty("allowChat")]
-		public bool? AllowChat { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowChat")]
+	public bool? AllowChat { get; set; }
 
-		[JsonProperty("chatSecurity")]
-		public GroupsV2.ChatSecuritySetting? ChatSecurity { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("chatSecurity")]
+	public global::BungieNet.GroupsV2.ChatSecuritySetting ChatSecurity { get; set; }
 
-		[JsonProperty("callsign")]
-		public string Callsign { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("callsign")]
+	public string Callsign { get; set; }
 
-		[JsonProperty("locale")]
-		public string Locale { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("locale")]
+	public string Locale { get; set; }
 
-		[JsonProperty("homepage")]
-		public GroupsV2.GroupHomepage? Homepage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("homepage")]
+	public global::BungieNet.GroupsV2.GroupHomepage Homepage { get; set; }
 
-		[JsonProperty("enableInvitationMessagingForAdmins")]
-		public bool? EnableInvitationMessagingForAdmins { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("enableInvitationMessagingForAdmins")]
+	public bool? EnableInvitationMessagingForAdmins { get; set; }
 
-		[JsonProperty("defaultPublicity")]
-		public GroupsV2.GroupPostPublicity? DefaultPublicity { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultPublicity")]
+	public global::BungieNet.GroupsV2.GroupPostPublicity DefaultPublicity { get; set; }
 }

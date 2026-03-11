@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class DestinyBaseItemComponentSetOfint64
 {
-	public partial class DestinyBaseItemComponentSetOfint64
-	{
-		[JsonProperty("objectives")]
-		public DictionaryComponentResponseOfint64AndDestinyItemObjectivesComponent Objectives { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectives")]
+	public global::BungieNet.DictionaryComponentResponseOfint64AndDestinyItemObjectivesComponent Objectives { get; set; }
 
-		[JsonProperty("perks")]
-		public DictionaryComponentResponseOfint64AndDestinyItemPerksComponent Perks { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("perks")]
+	public global::BungieNet.DictionaryComponentResponseOfint64AndDestinyItemPerksComponent Perks { get; set; }
 }

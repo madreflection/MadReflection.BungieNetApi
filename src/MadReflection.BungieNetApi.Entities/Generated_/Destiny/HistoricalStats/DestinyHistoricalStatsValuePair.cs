@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyHistoricalStatsValuePair
 {
-	public partial class DestinyHistoricalStatsValuePair
-	{
-		[JsonProperty("value")]
-		public decimal Value { get; set; }
+	/// <summary>
+	/// Raw value of the statistic
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public double? Value { get; set; }
 
-		[JsonProperty("displayValue")]
-		public string DisplayValue { get; set; }
-	}
+	/// <summary>
+	/// Localized formated version of the value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayValue")]
+	public string DisplayValue { get; set; }
 }

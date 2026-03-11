@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Items;
 
-namespace BungieNet.Destiny.Definitions.Items
+public partial class DestinyItemTierTypeInfusionBlock
 {
-	public partial class DestinyItemTierTypeInfusionBlock
-	{
-		[JsonProperty("baseQualityTransferRatio")]
-		public decimal BaseQualityTransferRatio { get; set; }
+	/// <summary>
+	/// The default portion of quality that will transfer from the infuser to the infusee item. (InfuserQuality - InfuseeQuality) * baseQualityTransferRatio = base quality transferred.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("baseQualityTransferRatio")]
+	public float? BaseQualityTransferRatio { get; set; }
 
-		[JsonProperty("minimumQualityIncrement")]
-		public int MinimumQualityIncrement { get; set; }
-	}
+	/// <summary>
+	/// As long as InfuserQuality &gt; InfuseeQuality, the amount of quality bestowed is guaranteed to be at least this value, even if the transferRatio would dictate that it should be less. The total amount of quality that ends up in the Infusee cannot exceed the Infuser's quality however (for instance, if you infuse a 300 item with a 301 item and the minimum quality increment is 10, the infused item will not end up with 310 quality)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("minimumQualityIncrement")]
+	public int? MinimumQualityIncrement { get; set; }
 }

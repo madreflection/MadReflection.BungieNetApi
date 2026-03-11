@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Requests.Actions;
 
-namespace BungieNet.Destiny.Requests.Actions
+public partial class DestinyActionRequest
 {
-	public partial class DestinyActionRequest
-	{
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 }

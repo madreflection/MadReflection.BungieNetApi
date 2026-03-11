@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Director;
 
-namespace BungieNet.Destiny.Definitions.Director
+/// <summary>
+/// Nodes can have different visual states. This object represents a single visual state ("highlight type") that a node can be in, and the unlock expression condition to determine whether it should be set.
+/// </summary>
+public partial class DestinyActivityGraphNodeFeaturingStateDefinition
 {
 	/// <summary>
-	/// Nodes can have different visual states. This object represents a single visual state ("highlight type") that a node can be in, and the unlock expression condition to determine whether it should be set.
+	/// The node can be highlighted in a variety of ways - the game iterates through these and finds the first FeaturingState that is valid at the present moment given the Game, Account, and Character state, and renders the node in that state. See the ActivityGraphNodeHighlightType enum for possible values.
 	/// </summary>
-	public partial class DestinyActivityGraphNodeFeaturingStateDefinition
-	{
-		[JsonProperty("highlightType")]
-		public Destiny.ActivityGraphNodeHighlightType HighlightType { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("highlightType")]
+	public global::BungieNet.Destiny.ActivityGraphNodeHighlightType HighlightType { get; set; }
 }

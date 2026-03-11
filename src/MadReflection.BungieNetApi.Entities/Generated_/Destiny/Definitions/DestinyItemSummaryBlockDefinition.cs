@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// This appears to be information used when rendering rewards. We don't currently use it on BNet.
+/// </summary>
+public partial class DestinyItemSummaryBlockDefinition
 {
 	/// <summary>
-	/// This appears to be information used when rendering rewards. We don't currently use it on BNet.
+	/// Apparently when rendering an item in a reward, this should be used as a sort priority. We're not doing it presently.
 	/// </summary>
-	public partial class DestinyItemSummaryBlockDefinition
-	{
-		[JsonProperty("sortPriority")]
-		public int SortPriority { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("sortPriority")]
+	public int? SortPriority { get; set; }
 }

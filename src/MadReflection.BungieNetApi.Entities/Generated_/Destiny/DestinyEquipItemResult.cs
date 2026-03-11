@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+/// <summary>
+/// The results of an Equipping operation performed through the Destiny API.
+/// </summary>
+public partial class DestinyEquipItemResult
 {
 	/// <summary>
-	/// The results of an Equipping operation performed through the Destiny API.
+	/// The instance ID of the item in question (all items that can be equipped must, but definition, be Instanced and thus have an Instance ID that you can use to refer to them)
 	/// </summary>
-	public partial class DestinyEquipItemResult
-	{
-		[JsonProperty("itemInstanceId")]
-		public long ItemInstanceId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInstanceId")]
+	public long? ItemInstanceId { get; set; }
 
-		[JsonProperty("equipStatus")]
-		public Exceptions.PlatformErrorCodes EquipStatus { get; set; }
-	}
+	/// <summary>
+	/// A PlatformErrorCodes enum indicating whether it succeeded, and if it failed why.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("equipStatus")]
+	public global::BungieNet.Exceptions.PlatformErrorCodes EquipStatus { get; set; }
 }

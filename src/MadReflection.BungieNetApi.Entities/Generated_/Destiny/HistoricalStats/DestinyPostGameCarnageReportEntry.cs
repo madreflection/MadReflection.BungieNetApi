@@ -7,29 +7,43 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyPostGameCarnageReportEntry
 {
-	public partial class DestinyPostGameCarnageReportEntry
-	{
-		[JsonProperty("standing")]
-		public int Standing { get; set; }
+	/// <summary>
+	/// Standing of the player
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("standing")]
+	public int? Standing { get; set; }
 
-		[JsonProperty("score")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValue Score { get; set; }
+	/// <summary>
+	/// Score of the player if available
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("score")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue Score { get; set; }
 
-		[JsonProperty("player")]
-		public Destiny.HistoricalStats.DestinyPlayer Player { get; set; }
+	/// <summary>
+	/// Identity details of the player
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("player")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyPlayer Player { get; set; }
 
-		[JsonProperty("characterId")]
-		public long CharacterId { get; set; }
+	/// <summary>
+	/// ID of the player's character used in the activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 
-		[JsonProperty("values")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
+	/// <summary>
+	/// Collection of stats for the player in this activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("values")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
 
-		[JsonProperty("extended")]
-		public Destiny.HistoricalStats.DestinyPostGameCarnageReportExtendedData Extended { get; set; }
-	}
+	/// <summary>
+	/// Extended data extracted from the activity blob.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("extended")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyPostGameCarnageReportExtendedData Extended { get; set; }
 }

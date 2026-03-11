@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Craftables;
 
-namespace BungieNet.Destiny.Components.Craftables
+public partial class DestinyCraftableSocketComponent
 {
-	public partial class DestinyCraftableSocketComponent
-	{
-		[JsonProperty("plugSetHash")]
-		public uint PlugSetHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugSetHash")]
+	public uint? PlugSetHash { get; set; }
 
-		[JsonProperty("plugs")]
-		public Destiny.Components.Craftables.DestinyCraftableSocketPlugComponent[] Plugs { get; set; }
-	}
+	/// <summary>
+	/// Unlock state for plugs in the socket plug set definition
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugs")]
+	public global::BungieNet.Destiny.Components.Craftables.DestinyCraftableSocketPlugComponent[] Plugs { get; set; }
 }

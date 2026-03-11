@@ -7,26 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Presentation;
 
-namespace BungieNet.Destiny.Definitions.Presentation
+public partial class DestinyScoredPresentationNodeBaseDefinition : Destiny.Definitions.DestinyDefinition
 {
-	public partial class DestinyScoredPresentationNodeBaseDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("maxCategoryRecordScore")]
-		public int MaxCategoryRecordScore { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("maxCategoryRecordScore")]
+	public int? MaxCategoryRecordScore { get; set; }
 
-		[JsonProperty("presentationNodeType")]
-		public Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodeType")]
+	public global::BungieNet.Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
 
-		[JsonProperty("traitIds")]
-		public string[] TraitIds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitIds")]
+	public string[] TraitIds { get; set; }
 
-		[JsonProperty("traitHashes")]
-		public uint[] TraitHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitHashes")]
+	public uint[] TraitHashes { get; set; }
 
-		[JsonProperty("parentNodeHashes")]
-		public uint[] ParentNodeHashes { get; set; }
-	}
+	/// <summary>
+	/// A quick reference to presentation nodes that have this node as a child. Presentation nodes can be parented under multiple parents.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentNodeHashes")]
+	public uint[] ParentNodeHashes { get; set; }
 }

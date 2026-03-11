@@ -7,86 +7,115 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Common.Models;
 
-namespace BungieNet.Common.Models
+public partial class Destiny2CoreSettings
 {
-	public partial class Destiny2CoreSettings
-	{
-		[JsonProperty("collectionRootNode")]
-		public uint CollectionRootNode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectionRootNode")]
+	public uint? CollectionRootNode { get; set; }
 
-		[JsonProperty("badgesRootNode")]
-		public uint BadgesRootNode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("badgesRootNode")]
+	public uint? BadgesRootNode { get; set; }
 
-		[JsonProperty("recordsRootNode")]
-		public uint RecordsRootNode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("recordsRootNode")]
+	public uint? RecordsRootNode { get; set; }
 
-		[JsonProperty("medalsRootNode")]
-		public uint MedalsRootNode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("medalsRootNode")]
+	public uint? MedalsRootNode { get; set; }
 
-		[JsonProperty("metricsRootNode")]
-		public uint MetricsRootNode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("metricsRootNode")]
+	public uint? MetricsRootNode { get; set; }
 
-		[JsonProperty("activeTriumphsRootNodeHash")]
-		public uint ActiveTriumphsRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activeTriumphsRootNodeHash")]
+	public uint? ActiveTriumphsRootNodeHash { get; set; }
 
-		[JsonProperty("activeSealsRootNodeHash")]
-		public uint ActiveSealsRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activeSealsRootNodeHash")]
+	public uint? ActiveSealsRootNodeHash { get; set; }
 
-		[JsonProperty("legacyTriumphsRootNodeHash")]
-		public uint LegacyTriumphsRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("legacyTriumphsRootNodeHash")]
+	public uint? LegacyTriumphsRootNodeHash { get; set; }
 
-		[JsonProperty("legacySealsRootNodeHash")]
-		public uint LegacySealsRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("legacySealsRootNodeHash")]
+	public uint? LegacySealsRootNodeHash { get; set; }
 
-		[JsonProperty("medalsRootNodeHash")]
-		public uint MedalsRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("medalsRootNodeHash")]
+	public uint? MedalsRootNodeHash { get; set; }
 
-		[JsonProperty("exoticCatalystsRootNodeHash")]
-		public uint ExoticCatalystsRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("exoticCatalystsRootNodeHash")]
+	public uint? ExoticCatalystsRootNodeHash { get; set; }
 
-		[JsonProperty("loreRootNodeHash")]
-		public uint LoreRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("loreRootNodeHash")]
+	public uint? LoreRootNodeHash { get; set; }
 
-		[JsonProperty("craftingRootNodeHash")]
-		public uint CraftingRootNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("craftingRootNodeHash")]
+	public uint? CraftingRootNodeHash { get; set; }
 
-		[JsonProperty("currentRankProgressionHashes")]
-		public uint[] CurrentRankProgressionHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("globalConstantsHash")]
+	public uint? GlobalConstantsHash { get; set; }
 
-		[JsonProperty("insertPlugFreeProtectedPlugItemHashes")]
-		public uint[] InsertPlugFreeProtectedPlugItemHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("loadoutConstantsHash")]
+	public uint? LoadoutConstantsHash { get; set; }
 
-		[JsonProperty("insertPlugFreeBlockedSocketTypeHashes")]
-		public uint[] InsertPlugFreeBlockedSocketTypeHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("guardianRankConstantsHash")]
+	public uint? GuardianRankConstantsHash { get; set; }
 
-		[JsonProperty("undiscoveredCollectibleImage")]
-		public string UndiscoveredCollectibleImage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("fireteamFinderConstantsHash")]
+	public uint? FireteamFinderConstantsHash { get; set; }
 
-		[JsonProperty("ammoTypeHeavyIcon")]
-		public string AmmoTypeHeavyIcon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("inventoryItemConstantsHash")]
+	public uint? InventoryItemConstantsHash { get; set; }
 
-		[JsonProperty("ammoTypeSpecialIcon")]
-		public string AmmoTypeSpecialIcon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("featuredItemsListHash")]
+	public uint? FeaturedItemsListHash { get; set; }
 
-		[JsonProperty("ammoTypePrimaryIcon")]
-		public string AmmoTypePrimaryIcon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("armorArchetypePlugSetHash")]
+	public uint? ArmorArchetypePlugSetHash { get; set; }
 
-		[JsonProperty("currentSeasonalArtifactHash")]
-		public uint CurrentSeasonalArtifactHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonalHubEventCardHash")]
+	public uint? SeasonalHubEventCardHash { get; set; }
 
-		[JsonProperty("currentSeasonHash")]
-		public uint? CurrentSeasonHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("guardianRanksRootNodeHash")]
+	public uint? GuardianRanksRootNodeHash { get; set; }
 
-		[JsonProperty("seasonalChallengesPresentationNodeHash")]
-		public uint? SeasonalChallengesPresentationNodeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentRankProgressionHashes")]
+	public uint[] CurrentRankProgressionHashes { get; set; }
 
-		[JsonProperty("futureSeasonHashes")]
-		public uint[] FutureSeasonHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("insertPlugFreeProtectedPlugItemHashes")]
+	public uint[] InsertPlugFreeProtectedPlugItemHashes { get; set; }
 
-		[JsonProperty("pastSeasonHashes")]
-		public uint[] PastSeasonHashes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("insertPlugFreeBlockedSocketTypeHashes")]
+	public uint[] InsertPlugFreeBlockedSocketTypeHashes { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("enabledFireteamFinderActivityGraphHashes")]
+	public uint[] EnabledFireteamFinderActivityGraphHashes { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("undiscoveredCollectibleImage")]
+	public string UndiscoveredCollectibleImage { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("ammoTypeHeavyIcon")]
+	public string AmmoTypeHeavyIcon { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("ammoTypeSpecialIcon")]
+	public string AmmoTypeSpecialIcon { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("ammoTypePrimaryIcon")]
+	public string AmmoTypePrimaryIcon { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentSeasonalArtifactHash")]
+	public uint? CurrentSeasonalArtifactHash { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentSeasonHash")]
+	public uint? CurrentSeasonHash { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentSeasonPassHash")]
+	public uint? CurrentSeasonPassHash { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonalChallengesPresentationNodeHash")]
+	public uint? SeasonalChallengesPresentationNodeHash { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("futureSeasonHashes")]
+	public uint[] FutureSeasonHashes { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("pastSeasonHashes")]
+	public uint[] PastSeasonHashes { get; set; }
 }

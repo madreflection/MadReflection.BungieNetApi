@@ -7,26 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Requests.Actions;
 
-namespace BungieNet.Destiny.Requests.Actions
+public partial class DestinyInsertPlugsActionRequest
 {
-	public partial class DestinyInsertPlugsActionRequest
-	{
-		[JsonProperty("actionToken")]
-		public string ActionToken { get; set; }
+	/// <summary>
+	/// Action token provided by the AwaGetActionToken API call.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionToken")]
+	public string ActionToken { get; set; }
 
-		[JsonProperty("itemInstanceId")]
-		public long ItemInstanceId { get; set; }
+	/// <summary>
+	/// The instance ID of the item having a plug inserted. Only instanced items can have sockets.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInstanceId")]
+	public long? ItemInstanceId { get; set; }
 
-		[JsonProperty("plug")]
-		public Destiny.Requests.Actions.DestinyInsertPlugsRequestEntry Plug { get; set; }
+	/// <summary>
+	/// The plugs being inserted.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plug")]
+	public global::BungieNet.Destiny.Requests.Actions.DestinyInsertPlugsRequestEntry Plug { get; set; }
 
-		[JsonProperty("characterId")]
-		public long CharacterId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 }

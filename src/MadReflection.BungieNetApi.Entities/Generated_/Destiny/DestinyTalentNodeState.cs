@@ -7,38 +7,35 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyTalentNodeState
 {
-	public enum DestinyTalentNodeState
-	{
-		Invalid = 0,
+	Invalid = 0,
 
-		CanUpgrade = 1,
+	CanUpgrade = 1,
 
-		NoPoints = 2,
+	NoPoints = 2,
 
-		NoPrerequisites = 3,
+	NoPrerequisites = 3,
 
-		NoSteps = 4,
+	NoSteps = 4,
 
-		NoUnlock = 5,
+	NoUnlock = 5,
 
-		NoMaterial = 6,
+	NoMaterial = 6,
 
-		NoGridLevel = 7,
+	NoGridLevel = 7,
 
-		SwappingLocked = 8,
+	SwappingLocked = 8,
 
-		MustSwap = 9,
+	MustSwap = 9,
 
-		Complete = 10,
+	Complete = 10,
 
-		Unknown = 11,
+	Unknown = 11,
 
-		CreationOnly = 12,
+	CreationOnly = 12,
 
-		Hidden = 13
-	}
+	Hidden = 13
 }

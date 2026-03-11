@@ -7,53 +7,55 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+/// <summary>
+/// A small infocard of group information, usually used for when a list of groups are returned
+/// </summary>
+public partial class GroupV2Card
 {
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupId")]
+	public long? GroupId { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupType")]
+	public global::BungieNet.GroupsV2.GroupType GroupType { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("creationDate")]
+	public global::System.DateTime? CreationDate { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("about")]
+	public string About { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("motto")]
+	public string Motto { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("memberCount")]
+	public int? MemberCount { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("locale")]
+	public string Locale { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipOption")]
+	public global::BungieNet.GroupsV2.MembershipOption MembershipOption { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("capabilities")]
+	public global::BungieNet.GroupsV2.Capabilities Capabilities { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("remoteGroupId")]
+	public long? RemoteGroupId { get; set; }
+
 	/// <summary>
-	/// A small infocard of group information, usually used for when a list of groups are returned
+	/// This contract contains clan-specific group information. It does not include any investment data.
 	/// </summary>
-	public partial class GroupV2Card
-	{
-		[JsonProperty("groupId")]
-		public long GroupId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanInfo")]
+	public global::BungieNet.GroupsV2.GroupV2ClanInfo ClanInfo { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("avatarPath")]
+	public string AvatarPath { get; set; }
 
-		[JsonProperty("groupType")]
-		public GroupsV2.GroupType GroupType { get; set; }
-
-		[JsonProperty("creationDate")]
-		public DateTime CreationDate { get; set; }
-
-		[JsonProperty("about")]
-		public string About { get; set; }
-
-		[JsonProperty("motto")]
-		public string Motto { get; set; }
-
-		[JsonProperty("memberCount")]
-		public int MemberCount { get; set; }
-
-		[JsonProperty("locale")]
-		public string Locale { get; set; }
-
-		[JsonProperty("membershipOption")]
-		public GroupsV2.MembershipOption MembershipOption { get; set; }
-
-		[JsonProperty("capabilities")]
-		public GroupsV2.Capabilities Capabilities { get; set; }
-
-		[JsonProperty("clanInfo")]
-		public GroupsV2.GroupV2ClanInfo ClanInfo { get; set; }
-
-		[JsonProperty("avatarPath")]
-		public string AvatarPath { get; set; }
-
-		[JsonProperty("theme")]
-		public string Theme { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("theme")]
+	public string Theme { get; set; }
 }

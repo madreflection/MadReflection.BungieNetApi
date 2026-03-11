@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Traits;
 
-namespace BungieNet.Destiny.Definitions.Traits
+public partial class DestinyTraitCategoryDefinition : Destiny.Definitions.DestinyDefinition
 {
-	public partial class DestinyTraitCategoryDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("traitCategoryId")]
-		public string TraitCategoryId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitCategoryId")]
+	public string TraitCategoryId { get; set; }
 
-		[JsonProperty("traitHashes")]
-		public uint[] TraitHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitHashes")]
+	public uint[] TraitHashes { get; set; }
 
-		[JsonProperty("traitIds")]
-		public string[] TraitIds { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitIds")]
+	public string[] TraitIds { get; set; }
 }

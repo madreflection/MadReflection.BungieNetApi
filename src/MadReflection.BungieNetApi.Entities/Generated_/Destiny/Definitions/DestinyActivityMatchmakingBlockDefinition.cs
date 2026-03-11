@@ -7,29 +7,40 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Information about matchmaking and party size for the activity.
+/// </summary>
+public partial class DestinyActivityMatchmakingBlockDefinition
 {
 	/// <summary>
-	/// Information about matchmaking and party size for the activity.
+	/// If TRUE, the activity is matchmade. Otherwise, it requires explicit forming of a party.
 	/// </summary>
-	public partial class DestinyActivityMatchmakingBlockDefinition
-	{
-		[JsonProperty("isMatchmade")]
-		public bool IsMatchmade { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isMatchmade")]
+	public bool? IsMatchmade { get; set; }
 
-		[JsonProperty("minParty")]
-		public int MinParty { get; set; }
+	/// <summary>
+	/// The minimum # of people in the fireteam for the activity to launch.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("minParty")]
+	public int? MinParty { get; set; }
 
-		[JsonProperty("maxParty")]
-		public int MaxParty { get; set; }
+	/// <summary>
+	/// The maximum # of people allowed in a Fireteam.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("maxParty")]
+	public int? MaxParty { get; set; }
 
-		[JsonProperty("maxPlayers")]
-		public int MaxPlayers { get; set; }
+	/// <summary>
+	/// The maximum # of people allowed across all teams in the activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("maxPlayers")]
+	public int? MaxPlayers { get; set; }
 
-		[JsonProperty("requiresGuardianOath")]
-		public bool RequiresGuardianOath { get; set; }
-	}
+	/// <summary>
+	/// If true, you have to Solemnly Swear to be up to Nothing But Good(tm) to play.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requiresGuardianOath")]
+	public bool? RequiresGuardianOath { get; set; }
 }

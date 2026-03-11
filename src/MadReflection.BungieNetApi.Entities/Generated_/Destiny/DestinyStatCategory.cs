@@ -7,21 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyStatCategory
 {
-	/// <summary>
-	/// At last, stats have categories. Use this for whatever purpose you might wish.
-	/// </summary>
-	public enum DestinyStatCategory
-	{
-		Gameplay = 0,
+	Gameplay = 0,
 
-		Weapon = 1,
+	Weapon = 1,
 
-		Defense = 2,
+	Defense = 2,
 
-		Primary = 3
-	}
+	Primary = 3
 }

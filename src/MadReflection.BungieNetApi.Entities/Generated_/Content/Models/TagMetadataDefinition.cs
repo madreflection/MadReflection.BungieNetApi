@@ -7,29 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content.Models;
 
-namespace BungieNet.Content.Models
+public partial class TagMetadataDefinition
 {
-	public partial class TagMetadataDefinition
-	{
-		[JsonProperty("description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 
-		[JsonProperty("order")]
-		public int Order { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("order")]
+	public int? Order { get; set; }
 
-		[JsonProperty("items")]
-		public Content.Models.TagMetadataItem[] Items { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("items")]
+	public global::BungieNet.Content.Models.TagMetadataItem[] Items { get; set; }
 
-		[JsonProperty("datatype")]
-		public string Datatype { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("datatype")]
+	public string Datatype { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("isRequired")]
-		public bool IsRequired { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("isRequired")]
+	public bool? IsRequired { get; set; }
 }

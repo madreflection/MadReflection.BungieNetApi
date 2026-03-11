@@ -7,64 +7,113 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// In an attempt to categorize items by type, usage, and other interesting properties, we created DestinyItemCategoryDefinition: information about types that is assembled using a set of heuristics that examine the properties of an item such as what inventory bucket it's in, its item type name, and whether it has or is missing certain blocks of data.
+/// This heuristic is imperfect, however. If you find an item miscategorized, let us know on the Bungie API forums!
+/// We then populate all of the categories that we think an item belongs to in its DestinyInventoryItemDefinition.itemCategoryHashes property. You can use that to provide your own custom item filtering, sorting, aggregating... go nuts on it! And let us know if you see more categories that you wish would be added!
+/// </summary>
+public partial class DestinyItemCategoryDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// In an attempt to categorize items by type, usage, and other interesting properties, we created DestinyItemCategoryDefinition: information about types that is assembled using a set of heuristics that examine the properties of an item such as what inventory bucket it's in, its item type name, and whether it has or is missing certain blocks of data.
-	/// This heuristic is imperfect, however. If you find an item miscategorized, let us know on the Bungie API forums!
-	/// We then populate all of the categories that we think an item belongs to in its DestinyInventoryItemDefinition.itemCategoryHashes property. You can use that to provide your own custom item filtering, sorting, aggregating... go nuts on it! And let us know if you see more categories that you wish would be added!
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyItemCategoryDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("visible")]
-		public bool Visible { get; set; }
+	/// <summary>
+	/// If True, this category should be visible in UI. Sometimes we make categories that we don't think are interesting externally. It's up to you if you want to skip on showing them.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("visible")]
+	public bool? Visible { get; set; }
 
-		[JsonProperty("deprecated")]
-		public bool Deprecated { get; set; }
+	/// <summary>
+	/// If True, this category has been deprecated: it may have no items left, or there may be only legacy items that remain in it which are no longer relevant to the game.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("deprecated")]
+	public bool? Deprecated { get; set; }
 
-		[JsonProperty("shortTitle")]
-		public string ShortTitle { get; set; }
+	/// <summary>
+	/// A shortened version of the title. The reason why we have this is because the Armory in German had titles that were too long to display in our UI, so these were localized abbreviated versions of those categories. The property still exists today, even though the Armory doesn't exist for D2... yet.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("shortTitle")]
+	public string ShortTitle { get; set; }
 
-		[JsonProperty("itemTypeRegex")]
-		public string ItemTypeRegex { get; set; }
+	/// <summary>
+	/// The janky regular expression we used against the item type to try and discern whether the item belongs to this category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemTypeRegex")]
+	public string ItemTypeRegex { get; set; }
 
-		[JsonProperty("grantDestinyBreakerType")]
-		public Destiny.DestinyBreakerType GrantDestinyBreakerType { get; set; }
+	/// <summary>
+	/// If the item in question has this category, it also should have this breaker type.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("grantDestinyBreakerType")]
+	public global::BungieNet.Destiny.DestinyBreakerType GrantDestinyBreakerType { get; set; }
 
-		[JsonProperty("plugCategoryIdentifier")]
-		public string PlugCategoryIdentifier { get; set; }
+	/// <summary>
+	/// If the item is a plug, this is the identifier we expect to find associated with it if it is in this category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugCategoryIdentifier")]
+	public string PlugCategoryIdentifier { get; set; }
 
-		[JsonProperty("itemTypeRegexNot")]
-		public string ItemTypeRegexNot { get; set; }
+	/// <summary>
+	/// If the item type matches this janky regex, it does *not* belong to this category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemTypeRegexNot")]
+	public string ItemTypeRegexNot { get; set; }
 
-		[JsonProperty("originBucketIdentifier")]
-		public string OriginBucketIdentifier { get; set; }
+	/// <summary>
+	/// If the item belongs to this bucket, it does belong to this category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("originBucketIdentifier")]
+	public string OriginBucketIdentifier { get; set; }
 
-		[JsonProperty("grantDestinyItemType")]
-		public Destiny.DestinyItemType GrantDestinyItemType { get; set; }
+	/// <summary>
+	/// If an item belongs to this category, it will also receive this item type. This is now how DestinyItemType is populated for items: it used to be an even jankier process, but that's a story that requires more alcohol.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("grantDestinyItemType")]
+	public global::BungieNet.Destiny.DestinyItemType GrantDestinyItemType { get; set; }
 
-		[JsonProperty("grantDestinySubType")]
-		public Destiny.DestinyItemSubType GrantDestinySubType { get; set; }
+	/// <summary>
+	/// If an item belongs to this category, it will also receive this subtype enum value.
+	/// I know what you're thinking - what if it belongs to multiple categories that provide sub-types?
+	/// The last one processed wins, as is the case with all of these "grant" enums. Now you can see one reason why we moved away from these enums... but they're so convenient when they work, aren't they?
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("grantDestinySubType")]
+	public global::BungieNet.Destiny.DestinyItemSubType GrantDestinySubType { get; set; }
 
-		[JsonProperty("grantDestinyClass")]
-		public Destiny.DestinyClass GrantDestinyClass { get; set; }
+	/// <summary>
+	/// If an item belongs to this category, it will also get this class restriction enum value.
+	/// See the other "grant"-prefixed properties on this definition for my color commentary.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("grantDestinyClass")]
+	public global::BungieNet.Destiny.DestinyClass GrantDestinyClass { get; set; }
 
-		[JsonProperty("traitId")]
-		public string TraitId { get; set; }
+	/// <summary>
+	/// The traitId that can be found on items that belong to this category.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitId")]
+	public string TraitId { get; set; }
 
-		[JsonProperty("groupedCategoryHashes")]
-		public uint[] GroupedCategoryHashes { get; set; }
+	/// <summary>
+	/// If this category is a "parent" category of other categories, those children will have their hashes listed in rendering order here, and can be looked up using these hashes against DestinyItemCategoryDefinition.
+	/// In this way, you can build up a visual hierarchy of item categories. That's what we did, and you can do it too. I believe in you. Yes, you, Carl.
+	/// (I hope someone named Carl reads this someday)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupedCategoryHashes")]
+	public uint[] GroupedCategoryHashes { get; set; }
 
-		[JsonProperty("parentCategoryHashes")]
-		public uint[] ParentCategoryHashes { get; set; }
+	/// <summary>
+	/// All item category hashes of "parent" categories: categories that contain this as a child through the hierarchy of groupedCategoryHashes. It's a bit redundant, but having this child-centric list speeds up some calculations.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentCategoryHashes")]
+	public uint[] ParentCategoryHashes { get; set; }
 
-		[JsonProperty("groupCategoryOnly")]
-		public bool GroupCategoryOnly { get; set; }
-	}
+	/// <summary>
+	/// If true, this category is only used for grouping, and should not be evaluated with its own checks. Rather, the item only has this category if it has one of its child categories.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupCategoryOnly")]
+	public bool? GroupCategoryOnly { get; set; }
 }

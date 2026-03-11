@@ -4,8 +4,8 @@ namespace LibraryGenerator;
 
 public static class Util
 {
-	#region private static readonly Dictionary<Type, EnumFieldTypeMetadata> _enumUnderlyingTypes = new Dictionary<Type, EnumFieldTypeMetadata>();
-	private static readonly Dictionary<Type, EnumFieldTypeMetadata> _enumUnderlyingTypes = new Dictionary<Type, EnumFieldTypeMetadata>()
+	#region private static readonly Dictionary<Type, EnumFieldTypeMetadata> _enumUnderlyingTypes = new();
+	private static readonly Dictionary<Type, EnumFieldTypeMetadata> _enumUnderlyingTypes = new()
 	{
 		{ typeof(long),   new EnumFieldTypeMetadata("long",   "0x{0:X}", "0x{0:x}") },
 		{ typeof(ulong),  new EnumFieldTypeMetadata("ulong",  "0x{0:X}", "0x{0:x}") },
@@ -18,8 +18,8 @@ public static class Util
 	};
 	#endregion
 
-	#region private static readonly Dictionary<Type, string> _keywordedTypes = new Dictionary<Type, string>();
-	private static readonly Dictionary<Type, string> _keywordedTypes = new Dictionary<Type, string>()
+	#region private static readonly Dictionary<Type, string> _keywordedTypes = new();
+	private static readonly Dictionary<Type, string> _keywordedTypes = new()
 	{
 		{ typeof(bool), "bool" },
 		{ typeof(char), "char" },
@@ -78,11 +78,8 @@ public static class Util
 	{
 		ArgumentNullException.ThrowIfNull(type);
 
-		if (type.Namespace == "System")
-			return type.Name;
-
 		// BANG: Runtime types have full names.
-		return type.FullName!;
+		return $"global::{type.FullName!}";
 	}
 
 	public static string GetTypeExpression(Type type)
@@ -94,23 +91,6 @@ public static class Util
 
 		return GetTypeKeyword(type) ?? GetSimpleTypeName(type);
 	}
-
-	//public static string GetTypeExpression(TypeReference typeReference)
-	//{
-	//	if (typeReference.Type is not null)
-	//		return GetTypeExpression(typeReference.Type);
-
-	//	var typeBuilder = typeReference.TypeBuilder;
-	//	if (typeBuilder is not null)
-	//	{
-	//		if (typeBuilder is NullableEnumBuilder nullableEnumBuilder)
-	//			return nullableEnumBuilder.Name + "?";
-
-	//		return typeBuilder.Name;
-	//	}
-
-	//	return "object";
-	//}
 
 	public static string FormatHex(object value, bool lowercase = false)
 	{

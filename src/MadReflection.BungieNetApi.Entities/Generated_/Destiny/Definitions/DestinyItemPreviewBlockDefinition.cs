@@ -7,30 +7,41 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Items like Sacks or Boxes can have items that it shows in-game when you view details that represent the items you can obtain if you use or acquire the item.
+/// This defines those categories, and gives some insights into that data's source.
+/// </summary>
+public partial class DestinyItemPreviewBlockDefinition
 {
 	/// <summary>
-	/// Items like Sacks or Boxes can have items that it shows in-game when you view details that represent the items you can obtain if you use or acquire the item.
-	/// This defines those categories, and gives some insights into that data's source.
+	/// A string that the game UI uses as a hint for which detail screen to show for the item. You, too, can leverage this for your own custom screen detail views. Note, however, that these are arbitrarily defined by designers: there's no guarantees of a fixed, known number of these - so fall back to something reasonable if you don't recognize it.
 	/// </summary>
-	public partial class DestinyItemPreviewBlockDefinition
-	{
-		[JsonProperty("screenStyle")]
-		public string ScreenStyle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("screenStyle")]
+	public string ScreenStyle { get; set; }
 
-		[JsonProperty("previewVendorHash")]
-		public uint PreviewVendorHash { get; set; }
+	/// <summary>
+	/// If the preview data is derived from a fake "Preview" Vendor, this will be the hash identifier for the DestinyVendorDefinition of that fake vendor.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("previewVendorHash")]
+	public uint? PreviewVendorHash { get; set; }
 
-		[JsonProperty("artifactHash")]
-		public uint? ArtifactHash { get; set; }
+	/// <summary>
+	/// If this item should show you Artifact information when you preview it, this is the hash identifier of the DestinyArtifactDefinition for the artifact whose data should be shown.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("artifactHash")]
+	public uint? ArtifactHash { get; set; }
 
-		[JsonProperty("previewActionString")]
-		public string PreviewActionString { get; set; }
+	/// <summary>
+	/// If the preview has an associated action (like "Open"), this will be the localized string for that action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("previewActionString")]
+	public string PreviewActionString { get; set; }
 
-		[JsonProperty("derivedItemCategories")]
-		public Destiny.Definitions.Items.DestinyDerivedItemCategoryDefinition[] DerivedItemCategories { get; set; }
-	}
+	/// <summary>
+	/// This is a list of the items being previewed, categorized in the same way as they are in the preview UI.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("derivedItemCategories")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyDerivedItemCategoryDefinition[] DerivedItemCategories { get; set; }
 }

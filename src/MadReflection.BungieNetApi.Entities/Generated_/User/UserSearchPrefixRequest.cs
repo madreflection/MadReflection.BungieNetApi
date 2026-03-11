@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class UserSearchPrefixRequest
 {
-	public partial class UserSearchPrefixRequest
-	{
-		[JsonProperty("displayNamePrefix")]
-		public string DisplayNamePrefix { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayNamePrefix")]
+	public string DisplayNamePrefix { get; set; }
 }

@@ -7,32 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Fireteam;
 
-namespace BungieNet.Fireteam
+public partial class FireteamMember
 {
-	public partial class FireteamMember
-	{
-		[JsonProperty("destinyUserInfo")]
-		public Fireteam.FireteamUserInfoCard DestinyUserInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyUserInfo")]
+	public global::BungieNet.Fireteam.FireteamUserInfoCard DestinyUserInfo { get; set; }
 
-		[JsonProperty("bungieNetUserInfo")]
-		public User.UserInfoCard BungieNetUserInfo { get; set; }
+	/// <summary>
+	/// This contract supplies basic information commonly used to display a minimal amount of information about a user. Take care to not add more properties here unless the property applies in all (or at least the majority) of the situations where UserInfoCard is used. Avoid adding game specific or platform specific details here. In cases where UserInfoCard is a subset of the data needed in a contract, use UserInfoCard as a property of other contracts.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetUserInfo")]
+	public global::BungieNet.User.UserInfoCard BungieNetUserInfo { get; set; }
 
-		[JsonProperty("characterId")]
-		public long CharacterId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 
-		[JsonProperty("dateJoined")]
-		public DateTime DateJoined { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("dateJoined")]
+	public global::System.DateTime? DateJoined { get; set; }
 
-		[JsonProperty("hasMicrophone")]
-		public bool HasMicrophone { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasMicrophone")]
+	public bool? HasMicrophone { get; set; }
 
-		[JsonProperty("lastPlatformInviteAttemptDate")]
-		public DateTime LastPlatformInviteAttemptDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastPlatformInviteAttemptDate")]
+	public global::System.DateTime? LastPlatformInviteAttemptDate { get; set; }
 
-		[JsonProperty("lastPlatformInviteAttemptResult")]
-		public Fireteam.FireteamPlatformInviteResult LastPlatformInviteAttemptResult { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastPlatformInviteAttemptResult")]
+	public global::BungieNet.Fireteam.FireteamPlatformInviteResult LastPlatformInviteAttemptResult { get; set; }
 }

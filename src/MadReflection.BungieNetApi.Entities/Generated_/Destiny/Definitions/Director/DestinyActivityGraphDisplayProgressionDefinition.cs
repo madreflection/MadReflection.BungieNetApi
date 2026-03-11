@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Director;
 
-namespace BungieNet.Destiny.Definitions.Director
+/// <summary>
+/// When a Graph needs to show active Progressions, this defines those objectives as well as an identifier.
+/// </summary>
+public partial class DestinyActivityGraphDisplayProgressionDefinition
 {
-	/// <summary>
-	/// When a Graph needs to show active Progressions, this defines those objectives as well as an identifier.
-	/// </summary>
-	public partial class DestinyActivityGraphDisplayProgressionDefinition
-	{
-		[JsonProperty("id")]
-		public uint Id { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("id")]
+	public uint? Id { get; set; }
 
-		[JsonProperty("progressionHash")]
-		public uint ProgressionHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressionHash")]
+	public uint? ProgressionHash { get; set; }
 }

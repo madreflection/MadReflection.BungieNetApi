@@ -7,30 +7,32 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Artifacts;
 
-namespace BungieNet.Destiny.Artifacts
+/// <summary>
+/// Represents a Seasonal Artifact and all data related to it for the requested Account.
+/// It can be combined with Character-scoped data for a full picture of what a character has available/has chosen, or just these settings can be used for overview information.
+/// </summary>
+public partial class DestinyArtifactProfileScoped
 {
+	[global::System.Text.Json.Serialization.JsonPropertyName("artifactHash")]
+	public uint? ArtifactHash { get; set; }
+
 	/// <summary>
-	/// Represents a Seasonal Artifact and all data related to it for the requested Account.
-	/// It can be combined with Character-scoped data for a full picture of what a character has available/has chosen, or just these settings can be used for overview information.
+	/// Information about a current character's status with a Progression. A progression is a value that can increase with activity and has levels. Think Character Level and Reputation Levels. Combine this "live" data with the related DestinyProgressionDefinition for a full picture of the Progression.
 	/// </summary>
-	public partial class DestinyArtifactProfileScoped
-	{
-		[JsonProperty("artifactHash")]
-		public uint ArtifactHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("pointProgression")]
+	public global::BungieNet.Destiny.DestinyProgression PointProgression { get; set; }
 
-		[JsonProperty("pointProgression")]
-		public Destiny.DestinyProgression PointProgression { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("pointsAcquired")]
+	public int? PointsAcquired { get; set; }
 
-		[JsonProperty("pointsAcquired")]
-		public int PointsAcquired { get; set; }
+	/// <summary>
+	/// Information about a current character's status with a Progression. A progression is a value that can increase with activity and has levels. Think Character Level and Reputation Levels. Combine this "live" data with the related DestinyProgressionDefinition for a full picture of the Progression.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("powerBonusProgression")]
+	public global::BungieNet.Destiny.DestinyProgression PowerBonusProgression { get; set; }
 
-		[JsonProperty("powerBonusProgression")]
-		public Destiny.DestinyProgression PowerBonusProgression { get; set; }
-
-		[JsonProperty("powerBonus")]
-		public int PowerBonus { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("powerBonus")]
+	public int? PowerBonus { get; set; }
 }

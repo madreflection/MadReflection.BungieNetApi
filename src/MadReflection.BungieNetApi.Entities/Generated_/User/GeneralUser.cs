@@ -7,119 +7,115 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class GeneralUser
 {
-	public partial class GeneralUser
-	{
-		[JsonProperty("membershipId")]
-		public long MembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipId")]
+	public long? MembershipId { get; set; }
 
-		[JsonProperty("uniqueName")]
-		public string UniqueName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("uniqueName")]
+	public string UniqueName { get; set; }
 
-		[JsonProperty("normalizedName")]
-		public string NormalizedName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("normalizedName")]
+	public string NormalizedName { get; set; }
 
-		[JsonProperty("displayName")]
-		public string DisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
+	public string DisplayName { get; set; }
 
-		[JsonProperty("profilePicture")]
-		public int ProfilePicture { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("profilePicture")]
+	public int? ProfilePicture { get; set; }
 
-		[JsonProperty("profileTheme")]
-		public int ProfileTheme { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("profileTheme")]
+	public int? ProfileTheme { get; set; }
 
-		[JsonProperty("userTitle")]
-		public int UserTitle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userTitle")]
+	public int? UserTitle { get; set; }
 
-		[JsonProperty("successMessageFlags")]
-		public long SuccessMessageFlags { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("successMessageFlags")]
+	public long? SuccessMessageFlags { get; set; }
 
-		[JsonProperty("isDeleted")]
-		public bool IsDeleted { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isDeleted")]
+	public bool? IsDeleted { get; set; }
 
-		[JsonProperty("about")]
-		public string About { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("about")]
+	public string About { get; set; }
 
-		[JsonProperty("firstAccess")]
-		public DateTime? FirstAccess { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("firstAccess")]
+	public global::System.DateTime? FirstAccess { get; set; }
 
-		[JsonProperty("lastUpdate")]
-		public DateTime? LastUpdate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastUpdate")]
+	public global::System.DateTime? LastUpdate { get; set; }
 
-		[JsonProperty("legacyPortalUID")]
-		public long? LegacyPortalUID { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("legacyPortalUID")]
+	public long? LegacyPortalUID { get; set; }
 
-		[JsonProperty("context")]
-		public User.UserToUserContext Context { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("context")]
+	public global::BungieNet.User.UserToUserContext Context { get; set; }
 
-		[JsonProperty("psnDisplayName")]
-		public string PsnDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("psnDisplayName")]
+	public string PsnDisplayName { get; set; }
 
-		[JsonProperty("xboxDisplayName")]
-		public string XboxDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("xboxDisplayName")]
+	public string XboxDisplayName { get; set; }
 
-		[JsonProperty("fbDisplayName")]
-		public string FbDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("fbDisplayName")]
+	public string FbDisplayName { get; set; }
 
-		[JsonProperty("showActivity")]
-		public bool? ShowActivity { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("showActivity")]
+	public bool? ShowActivity { get; set; }
 
-		[JsonProperty("locale")]
-		public string Locale { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("locale")]
+	public string Locale { get; set; }
 
-		[JsonProperty("localeInheritDefault")]
-		public bool LocaleInheritDefault { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("localeInheritDefault")]
+	public bool? LocaleInheritDefault { get; set; }
 
-		[JsonProperty("lastBanReportId")]
-		public long? LastBanReportId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastBanReportId")]
+	public long? LastBanReportId { get; set; }
 
-		[JsonProperty("showGroupMessaging")]
-		public bool ShowGroupMessaging { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("showGroupMessaging")]
+	public bool? ShowGroupMessaging { get; set; }
 
-		[JsonProperty("profilePicturePath")]
-		public string ProfilePicturePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("profilePicturePath")]
+	public string ProfilePicturePath { get; set; }
 
-		[JsonProperty("profilePictureWidePath")]
-		public string ProfilePictureWidePath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("profilePictureWidePath")]
+	public string ProfilePictureWidePath { get; set; }
 
-		[JsonProperty("profileThemeName")]
-		public string ProfileThemeName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("profileThemeName")]
+	public string ProfileThemeName { get; set; }
 
-		[JsonProperty("userTitleDisplay")]
-		public string UserTitleDisplay { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userTitleDisplay")]
+	public string UserTitleDisplay { get; set; }
 
-		[JsonProperty("statusText")]
-		public string StatusText { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("statusText")]
+	public string StatusText { get; set; }
 
-		[JsonProperty("statusDate")]
-		public DateTime StatusDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("statusDate")]
+	public global::System.DateTime? StatusDate { get; set; }
 
-		[JsonProperty("profileBanExpire")]
-		public DateTime? ProfileBanExpire { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("profileBanExpire")]
+	public global::System.DateTime? ProfileBanExpire { get; set; }
 
-		[JsonProperty("blizzardDisplayName")]
-		public string BlizzardDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("blizzardDisplayName")]
+	public string BlizzardDisplayName { get; set; }
 
-		[JsonProperty("steamDisplayName")]
-		public string SteamDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("steamDisplayName")]
+	public string SteamDisplayName { get; set; }
 
-		[JsonProperty("stadiaDisplayName")]
-		public string StadiaDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("stadiaDisplayName")]
+	public string StadiaDisplayName { get; set; }
 
-		[JsonProperty("twitchDisplayName")]
-		public string TwitchDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("twitchDisplayName")]
+	public string TwitchDisplayName { get; set; }
 
-		[JsonProperty("cachedBungieGlobalDisplayName")]
-		public string CachedBungieGlobalDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("cachedBungieGlobalDisplayName")]
+	public string CachedBungieGlobalDisplayName { get; set; }
 
-		[JsonProperty("cachedBungieGlobalDisplayNameCode")]
-		public short? CachedBungieGlobalDisplayNameCode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("cachedBungieGlobalDisplayNameCode")]
+	public short? CachedBungieGlobalDisplayNameCode { get; set; }
 
-		[JsonProperty("egsDisplayName")]
-		public string EgsDisplayName { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("egsDisplayName")]
+	public string EgsDisplayName { get; set; }
 }

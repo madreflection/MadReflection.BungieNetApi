@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Craftables;
 
-namespace BungieNet.Destiny.Components.Craftables
+public partial class DestinyCraftableSocketPlugComponent
 {
-	public partial class DestinyCraftableSocketPlugComponent
-	{
-		[JsonProperty("plugItemHash")]
-		public uint PlugItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugItemHash")]
+	public uint? PlugItemHash { get; set; }
 
-		[JsonProperty("failedRequirementIndexes")]
-		public int[] FailedRequirementIndexes { get; set; }
-	}
+	/// <summary>
+	/// Index into the unlock requirements to display failure descriptions
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("failedRequirementIndexes")]
+	public int[] FailedRequirementIndexes { get; set; }
 }

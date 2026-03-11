@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Gender is a social construct, and as such we have definitions for Genders. Right now there happens to only be two, but we'll see what the future holds.
+/// </summary>
+public partial class DestinyGenderDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Gender is a social construct, and as such we have definitions for Genders. Right now there happens to only be two, but we'll see what the future holds.
+	/// This is a quick reference enumeration for all of the currently defined Genders. We use the enumeration for quicker lookups in related data, like DestinyClassDefinition.genderedClassNames.
 	/// </summary>
-	public partial class DestinyGenderDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("genderType")]
-		public Destiny.DestinyGender GenderType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderType")]
+	public global::BungieNet.Destiny.DestinyGender GenderType { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
-	}
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 }

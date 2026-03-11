@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Seasons;
 
-namespace BungieNet.Destiny.Definitions.Seasons
+/// <summary>
+/// Defines the promotional text, images, and links to preview this season.
+/// </summary>
+public partial class DestinySeasonPreviewDefinition
 {
 	/// <summary>
-	/// Defines the promotional text, images, and links to preview this season.
+	/// A localized description of the season.
 	/// </summary>
-	public partial class DestinySeasonPreviewDefinition
-	{
-		[JsonProperty("description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 
-		[JsonProperty("linkPath")]
-		public string LinkPath { get; set; }
+	/// <summary>
+	/// A relative path to learn more about the season. Web browsers should be automatically redirected to the user's Bungie.net locale. For example: "/SeasonOfTheChosen" will redirect to "/7/en/Seasons/SeasonOfTheChosen" for English users.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("linkPath")]
+	public string LinkPath { get; set; }
 
-		[JsonProperty("videoLink")]
-		public string VideoLink { get; set; }
+	/// <summary>
+	/// An optional link to a localized video, probably YouTube.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("videoLink")]
+	public string VideoLink { get; set; }
 
-		[JsonProperty("images")]
-		public Destiny.Definitions.Seasons.DestinySeasonPreviewImageDefinition[] Images { get; set; }
-	}
+	/// <summary>
+	/// A list of images to preview the seasonal content. Should have at least three to show.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("images")]
+	public global::BungieNet.Destiny.Definitions.Seasons.DestinySeasonPreviewImageDefinition[] Images { get; set; }
 }

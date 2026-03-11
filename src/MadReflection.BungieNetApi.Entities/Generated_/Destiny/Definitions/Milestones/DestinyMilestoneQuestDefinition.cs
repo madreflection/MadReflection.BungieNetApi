@@ -7,32 +7,46 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+/// <summary>
+/// Any data we need to figure out whether this Quest Item is the currently active one for the conceptual Milestone. Even just typing this description, I already regret it.
+/// </summary>
+public partial class DestinyMilestoneQuestDefinition
 {
 	/// <summary>
-	/// Any data we need to figure out whether this Quest Item is the currently active one for the conceptual Milestone. Even just typing this description, I already regret it.
+	/// The item representing this Milestone quest. Use this hash to look up the DestinyInventoryItemDefinition for the quest to find its steps and human readable data.
 	/// </summary>
-	public partial class DestinyMilestoneQuestDefinition
-	{
-		[JsonProperty("questItemHash")]
-		public uint QuestItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("questItemHash")]
+	public uint? QuestItemHash { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// The individual quests may have different definitions from the overall milestone: if there's a specific active quest, use these displayProperties instead of that of the overall DestinyMilestoneDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("overrideImage")]
-		public string OverrideImage { get; set; }
+	/// <summary>
+	/// If populated, this image can be shown instead of the generic milestone's image when this quest is live, or it can be used to show a background image for the quest itself that differs from that of the Activity or the Milestone.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("overrideImage")]
+	public string OverrideImage { get; set; }
 
-		[JsonProperty("questRewards")]
-		public Destiny.Definitions.Milestones.DestinyMilestoneQuestRewardsDefinition QuestRewards { get; set; }
+	/// <summary>
+	/// The rewards you will get for completing this quest, as best as we could extract them from our data. Sometimes, it'll be a decent amount of data. Sometimes, it's going to be sucky. Sorry.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("questRewards")]
+	public global::BungieNet.Destiny.Definitions.Milestones.DestinyMilestoneQuestRewardsDefinition QuestRewards { get; set; }
 
-		[JsonProperty("activities")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Definitions.Milestones.DestinyMilestoneActivityDefinition> Activities { get; set; }
+	/// <summary>
+	/// The full set of all possible "conceptual activities" that are related to this Milestone. Tiers or alternative modes of play within these conceptual activities will be defined as sub-entities. Keyed by the Conceptual Activity Hash. Use the key to look up DestinyActivityDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activities")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Definitions.Milestones.DestinyMilestoneActivityDefinition> Activities { get; set; }
 
-		[JsonProperty("destinationHash")]
-		public uint? DestinationHash { get; set; }
-	}
+	/// <summary>
+	/// Sometimes, a Milestone's quest is related to an entire Destination rather than a specific activity. In that situation, this will be the hash of that Destination. Hotspots are currently the only Milestones that expose this data, but that does not preclude this data from being returned for other Milestones in the future.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinationHash")]
+	public uint? DestinationHash { get; set; }
 }

@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Items;
 
-namespace BungieNet.Destiny.Definitions.Items
+public partial class DestinyParentItemOverride
 {
-	public partial class DestinyParentItemOverride
-	{
-		[JsonProperty("additionalEquipRequirementsDisplayStrings")]
-		public string[] AdditionalEquipRequirementsDisplayStrings { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("additionalEquipRequirementsDisplayStrings")]
+	public string[] AdditionalEquipRequirementsDisplayStrings { get; set; }
 
-		[JsonProperty("pipIcon")]
-		public string PipIcon { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("pipIcon")]
+	public string PipIcon { get; set; }
 }

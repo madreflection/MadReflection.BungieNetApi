@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Sockets;
 
-namespace BungieNet.Destiny.Definitions.Sockets
+/// <summary>
+/// Data related to what happens while a plug is being inserted, mostly for UI purposes.
+/// </summary>
+public partial class DestinyInsertPlugActionDefinition
 {
 	/// <summary>
-	/// Data related to what happens while a plug is being inserted, mostly for UI purposes.
+	/// How long it takes for the Plugging of the item to be completed once it is initiated, if you care.
 	/// </summary>
-	public partial class DestinyInsertPlugActionDefinition
-	{
-		[JsonProperty("actionExecuteSeconds")]
-		public int ActionExecuteSeconds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionExecuteSeconds")]
+	public int? ActionExecuteSeconds { get; set; }
 
-		[JsonProperty("actionType")]
-		public Destiny.SocketTypeActionType ActionType { get; set; }
-	}
+	/// <summary>
+	/// The type of action being performed when you act on this Socket Type. The most common value is "insert plug", but there are others as well (for instance, a "Masterwork" socket may allow for Re-initialization, and an Infusion socket allows for items to be consumed to upgrade the item)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionType")]
+	public global::BungieNet.Destiny.SocketTypeActionType ActionType { get; set; }
 }

@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class UserToUserContext
 {
-	public partial class UserToUserContext
-	{
-		[JsonProperty("isFollowing")]
-		public bool IsFollowing { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isFollowing")]
+	public bool? IsFollowing { get; set; }
 
-		[JsonProperty("ignoreStatus")]
-		public Ignores.IgnoreResponse IgnoreStatus { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ignoreStatus")]
+	public global::BungieNet.Ignores.IgnoreResponse IgnoreStatus { get; set; }
 
-		[JsonProperty("globalIgnoreEndDate")]
-		public DateTime? GlobalIgnoreEndDate { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("globalIgnoreEndDate")]
+	public global::System.DateTime? GlobalIgnoreEndDate { get; set; }
 }

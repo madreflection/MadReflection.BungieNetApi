@@ -1,35 +1,28 @@
 ﻿using BungieNet.Api;
-using NUnit.Framework;
+using MadReflection.BungieNetApi.Tests.Fixtures;
 
-namespace MadReflection.BungieNetApi.Tests
+namespace MadReflection.BungieNetApi.Tests;
+
+public class Destiny1_Tests
 {
-	[TestFixture]
-	public class Destiny1_Tests
+	private readonly IBungieClient _client;
+
+
+	public Destiny1_Tests(BungieClientFixture bungieClientFixture)
 	{
-		private IBungieClient _client;
+		_client = bungieClientFixture.Client;
+	}
 
 
-		[SetUp]
-		public void SetUp()
-		{
-			_client = new BungieClient(new BungieApiKey(Constants.TestApiKey));
-		}
+	[Fact]
+	public async Task Test01_GetDestinyManifest()
+	{
+		// Arrange
+		CancellationToken cancellationToken = TestContext.Current.CancellationToken;
 
-		[TearDown]
-		public void TearDown()
-		{
-		}
+		// Act
+		await _client.Destiny1.GetDestinyManifest(cancellationToken);
 
-
-		[Test]
-		public void GetDestinyManifest()
-		{
-			// Arrange
-
-			// Act
-			_client.Destiny1.GetDestinyManifest();
-
-			// Assert
-		}
+		// Assert
 	}
 }

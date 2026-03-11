@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Common;
 
-namespace BungieNet.Destiny.Definitions.Common
+public partial class DestinyPositionDefinition
 {
-	public partial class DestinyPositionDefinition
-	{
-		[JsonProperty("x")]
-		public int X { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("x")]
+	public int? X { get; set; }
 
-		[JsonProperty("y")]
-		public int Y { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("y")]
+	public int? Y { get; set; }
 
-		[JsonProperty("z")]
-		public int Z { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("z")]
+	public int? Z { get; set; }
 }

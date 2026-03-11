@@ -7,20 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Components;
 
-namespace BungieNet.Components
+/// <summary>
+/// The base class for any component-returning object that may need to indicate information about the state of the component being returned.
+/// </summary>
+public partial class ComponentResponse
 {
-	/// <summary>
-	/// The base class for any component-returning object that may need to indicate information about the state of the component being returned.
-	/// </summary>
-	public partial class ComponentResponse
-	{
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

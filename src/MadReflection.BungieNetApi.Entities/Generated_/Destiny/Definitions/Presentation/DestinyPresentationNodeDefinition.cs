@@ -7,69 +7,107 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Presentation;
 
-namespace BungieNet.Destiny.Definitions.Presentation
+/// <summary>
+/// A PresentationNode is an entity that represents a logical grouping of other entities visually/organizationally.
+/// For now, Presentation Nodes may contain the following... but it may be used for more in the future:
+/// - Collectibles - Records (Or, as the public will call them, "Triumphs." Don't ask me why we're overloading the term "Triumph", it still hurts me to think about it) - Metrics (aka Stat Trackers) - Other Presentation Nodes, allowing a tree of Presentation Nodes to be created
+/// Part of me wants to break these into conceptual definitions per entity being collected, but the possibility of these different types being mixed in the same UI and the possibility that it could actually be more useful to return the "bare metal" presentation node concept has resulted in me deciding against that for the time being.
+/// We'll see if I come to regret this as well.
+/// </summary>
+public partial class DestinyPresentationNodeDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// A PresentationNode is an entity that represents a logical grouping of other entities visually/organizationally.
-	/// For now, Presentation Nodes may contain the following... but it may be used for more in the future:
-	/// - Collectibles - Records (Or, as the public will call them, "Triumphs." Don't ask me why we're overloading the term "Triumph", it still hurts me to think about it) - Metrics (aka Stat Trackers) - Other Presentation Nodes, allowing a tree of Presentation Nodes to be created
-	/// Part of me wants to break these into conceptual definitions per entity being collected, but the possibility of these different types being mixed in the same UI and the possibility that it could actually be more useful to return the "bare metal" presentation node concept has resulted in me deciding against that for the time being.
-	/// We'll see if I come to regret this as well.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyPresentationNodeDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("originalIcon")]
-		public string OriginalIcon { get; set; }
+	/// <summary>
+	/// The original icon for this presentation node, before we futzed with it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("originalIcon")]
+	public string OriginalIcon { get; set; }
 
-		[JsonProperty("rootViewIcon")]
-		public string RootViewIcon { get; set; }
+	/// <summary>
+	/// Some presentation nodes are meant to be explicitly shown on the "root" or "entry" screens for the feature to which they are related. You should use this icon when showing them on such a view, if you have a similar "entry point" view in your UI. If you don't have a UI, then I guess it doesn't matter either way does it?
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rootViewIcon")]
+	public string RootViewIcon { get; set; }
 
-		[JsonProperty("nodeType")]
-		public Destiny.DestinyPresentationNodeType NodeType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("nodeType")]
+	public global::BungieNet.Destiny.DestinyPresentationNodeType NodeType { get; set; }
 
-		[JsonProperty("scope")]
-		public Destiny.DestinyScope Scope { get; set; }
+	/// <summary>
+	/// Primarily for Guardian Ranks, this property if the contents of this node are tied to the current season. These nodes are shown with a different color for the in-game Guardian Ranks display.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isSeasonal")]
+	public bool? IsSeasonal { get; set; }
 
-		[JsonProperty("objectiveHash")]
-		public uint? ObjectiveHash { get; set; }
+	/// <summary>
+	/// Indicates whether this presentation node's state is determined on a per-character or on an account-wide basis.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("scope")]
+	public global::BungieNet.Destiny.DestinyScope Scope { get; set; }
 
-		[JsonProperty("completionRecordHash")]
-		public uint? CompletionRecordHash { get; set; }
+	/// <summary>
+	/// If this presentation node shows a related objective (for instance, if it tracks the progress of its children), the objective being tracked is indicated here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveHash")]
+	public uint? ObjectiveHash { get; set; }
 
-		[JsonProperty("children")]
-		public Destiny.Definitions.Presentation.DestinyPresentationNodeChildrenBlock Children { get; set; }
+	/// <summary>
+	/// If this presentation node has an associated "Record" that you can accomplish for completing its children, this is the identifier of that Record.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("completionRecordHash")]
+	public uint? CompletionRecordHash { get; set; }
 
-		[JsonProperty("displayStyle")]
-		public Destiny.DestinyPresentationDisplayStyle DisplayStyle { get; set; }
+	/// <summary>
+	/// The child entities contained by this presentation node.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("children")]
+	public global::BungieNet.Destiny.Definitions.Presentation.DestinyPresentationNodeChildrenBlock Children { get; set; }
 
-		[JsonProperty("screenStyle")]
-		public Destiny.DestinyPresentationScreenStyle ScreenStyle { get; set; }
+	/// <summary>
+	/// A hint for how to display this presentation node when it's shown in a list.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayStyle")]
+	public global::BungieNet.Destiny.DestinyPresentationDisplayStyle DisplayStyle { get; set; }
 
-		[JsonProperty("requirements")]
-		public Destiny.Definitions.Presentation.DestinyPresentationNodeRequirementsBlock Requirements { get; set; }
+	/// <summary>
+	/// A hint for how to display this presentation node when it's shown in its own detail screen.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("screenStyle")]
+	public global::BungieNet.Destiny.DestinyPresentationScreenStyle ScreenStyle { get; set; }
 
-		[JsonProperty("disableChildSubscreenNavigation")]
-		public bool DisableChildSubscreenNavigation { get; set; }
+	/// <summary>
+	/// The requirements for being able to interact with this presentation node and its children.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requirements")]
+	public global::BungieNet.Destiny.Definitions.Presentation.DestinyPresentationNodeRequirementsBlock Requirements { get; set; }
 
-		[JsonProperty("maxCategoryRecordScore")]
-		public int MaxCategoryRecordScore { get; set; }
+	/// <summary>
+	/// If this presentation node has children, but the game doesn't let you inspect the details of those children, that is indicated here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disableChildSubscreenNavigation")]
+	public bool? DisableChildSubscreenNavigation { get; set; }
 
-		[JsonProperty("presentationNodeType")]
-		public Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("maxCategoryRecordScore")]
+	public int? MaxCategoryRecordScore { get; set; }
 
-		[JsonProperty("traitIds")]
-		public string[] TraitIds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodeType")]
+	public global::BungieNet.Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
 
-		[JsonProperty("traitHashes")]
-		public uint[] TraitHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitIds")]
+	public string[] TraitIds { get; set; }
 
-		[JsonProperty("parentNodeHashes")]
-		public uint[] ParentNodeHashes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitHashes")]
+	public uint[] TraitHashes { get; set; }
+
+	/// <summary>
+	/// A quick reference to presentation nodes that have this node as a child. Presentation nodes can be parented under multiple parents.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentNodeHashes")]
+	public uint[] ParentNodeHashes { get; set; }
 }

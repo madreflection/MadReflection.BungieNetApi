@@ -7,34 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Ignores;
 
-namespace BungieNet.Ignores
+public enum IgnoreLength
 {
-	public enum IgnoreLength
-	{
-		None = 0,
+	None = 0,
 
-		Week = 1,
+	Week = 1,
 
-		TwoWeeks = 2,
+	TwoWeeks = 2,
 
-		ThreeWeeks = 3,
+	ThreeWeeks = 3,
 
-		Month = 4,
+	Month = 4,
 
-		ThreeMonths = 5,
+	ThreeMonths = 5,
 
-		SixMonths = 6,
+	SixMonths = 6,
 
-		Year = 7,
+	Year = 7,
 
-		Forever = 8,
+	Forever = 8,
 
-		ThreeMinutes = 9,
+	ThreeMinutes = 9,
 
-		Hour = 10,
+	Hour = 10,
 
-		ThirtyDays = 11
-	}
+	ThirtyDays = 11
 }

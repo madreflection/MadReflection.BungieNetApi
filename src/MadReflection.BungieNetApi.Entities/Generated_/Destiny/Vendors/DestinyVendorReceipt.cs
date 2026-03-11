@@ -7,38 +7,58 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Vendors;
 
-namespace BungieNet.Destiny.Vendors
+/// <summary>
+/// If a character purchased an item that is refundable, a Vendor Receipt will be created on the user's Destiny Profile. These expire after a configurable period of time, but until then can be used to get refunds on items. BNet does not provide the ability to refund a purchase *yet*, but you know.
+/// </summary>
+public partial class DestinyVendorReceipt
 {
 	/// <summary>
-	/// If a character purchased an item that is refundable, a Vendor Receipt will be created on the user's Destiny Profile. These expire after a configurable period of time, but until then can be used to get refunds on items. BNet does not provide the ability to refund a purchase *yet*, but you know.
+	/// The amount paid for the item, in terms of items that were consumed in the purchase and their quantity.
 	/// </summary>
-	public partial class DestinyVendorReceipt
-	{
-		[JsonProperty("currencyPaid")]
-		public Destiny.DestinyItemQuantity[] CurrencyPaid { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("currencyPaid")]
+	public global::BungieNet.Destiny.DestinyItemQuantity[] CurrencyPaid { get; set; }
 
-		[JsonProperty("itemReceived")]
-		public Destiny.DestinyItemQuantity ItemReceived { get; set; }
+	/// <summary>
+	/// The item that was received, and its quantity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemReceived")]
+	public global::BungieNet.Destiny.DestinyItemQuantity ItemReceived { get; set; }
 
-		[JsonProperty("licenseUnlockHash")]
-		public uint LicenseUnlockHash { get; set; }
+	/// <summary>
+	/// The unlock flag used to determine whether you still have the purchased item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("licenseUnlockHash")]
+	public uint? LicenseUnlockHash { get; set; }
 
-		[JsonProperty("purchasedByCharacterId")]
-		public long PurchasedByCharacterId { get; set; }
+	/// <summary>
+	/// The ID of the character who made the purchase.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("purchasedByCharacterId")]
+	public long? PurchasedByCharacterId { get; set; }
 
-		[JsonProperty("refundPolicy")]
-		public Destiny.DestinyVendorItemRefundPolicy RefundPolicy { get; set; }
+	/// <summary>
+	/// Whether you can get a refund, and what happens in order for the refund to be received. See the DestinyVendorItemRefundPolicy enum for details.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("refundPolicy")]
+	public global::BungieNet.Destiny.DestinyVendorItemRefundPolicy RefundPolicy { get; set; }
 
-		[JsonProperty("sequenceNumber")]
-		public int SequenceNumber { get; set; }
+	/// <summary>
+	/// The identifier of this receipt.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sequenceNumber")]
+	public int? SequenceNumber { get; set; }
 
-		[JsonProperty("timeToExpiration")]
-		public long TimeToExpiration { get; set; }
+	/// <summary>
+	/// The seconds since epoch at which this receipt is rendered invalid.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("timeToExpiration")]
+	public long? TimeToExpiration { get; set; }
 
-		[JsonProperty("expiresOn")]
-		public DateTime ExpiresOn { get; set; }
-	}
+	/// <summary>
+	/// The date at which this receipt is rendered invalid.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("expiresOn")]
+	public global::System.DateTime? ExpiresOn { get; set; }
 }

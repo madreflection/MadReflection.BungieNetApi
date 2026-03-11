@@ -7,23 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+public partial class DestinyRecordTitleBlock
 {
-	public partial class DestinyRecordTitleBlock
-	{
-		[JsonProperty("hasTitle")]
-		public bool HasTitle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasTitle")]
+	public bool? HasTitle { get; set; }
 
-		[JsonProperty("titlesByGender")]
-		public System.Collections.Generic.Dictionary<Destiny.DestinyGender, string> TitlesByGender { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("titlesByGender")]
+	public global::System.Collections.Generic.Dictionary<string, string> TitlesByGender { get; set; }
 
-		[JsonProperty("titlesByGenderHash")]
-		public System.Collections.Generic.Dictionary<uint, string> TitlesByGenderHash { get; set; }
+	/// <summary>
+	/// For those who prefer to use the definitions.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("titlesByGenderHash")]
+	public global::System.Collections.Generic.Dictionary<uint, string> TitlesByGenderHash { get; set; }
 
-		[JsonProperty("gildingTrackingRecordHash")]
-		public uint? GildingTrackingRecordHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("gildingTrackingRecordHash")]
+	public uint? GildingTrackingRecordHash { get; set; }
 }

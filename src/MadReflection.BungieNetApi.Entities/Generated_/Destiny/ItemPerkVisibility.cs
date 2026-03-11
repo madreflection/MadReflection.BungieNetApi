@@ -7,19 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum ItemPerkVisibility
 {
-	/// <summary>
-	/// Indicates how a perk should be shown, or if it should be, in the game UI. Maybe useful for those of you trying to filter out internal-use-only perks (or for those of you trying to figure out what they do!)
-	/// </summary>
-	public enum ItemPerkVisibility
-	{
-		Visible = 0,
+	Visible = 0,
 
-		Disabled = 1,
+	Disabled = 1,
 
-		Hidden = 2
-	}
+	Hidden = 2
 }

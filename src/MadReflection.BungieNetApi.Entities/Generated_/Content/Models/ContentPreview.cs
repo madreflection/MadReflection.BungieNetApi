@@ -7,29 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content.Models;
 
-namespace BungieNet.Content.Models
+public partial class ContentPreview
 {
-	public partial class ContentPreview
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("path")]
-		public string Path { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("path")]
+	public string Path { get; set; }
 
-		[JsonProperty("itemInSet")]
-		public bool ItemInSet { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInSet")]
+	public bool? ItemInSet { get; set; }
 
-		[JsonProperty("setTag")]
-		public string SetTag { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("setTag")]
+	public string SetTag { get; set; }
 
-		[JsonProperty("setNesting")]
-		public int SetNesting { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("setNesting")]
+	public int? SetNesting { get; set; }
 
-		[JsonProperty("useSetId")]
-		public int UseSetId { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("useSetId")]
+	public int? UseSetId { get; set; }
 }

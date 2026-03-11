@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Config;
 
-namespace BungieNet.Config
+public partial class UserTheme
 {
-	public partial class UserTheme
-	{
-		[JsonProperty("userThemeId")]
-		public int UserThemeId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userThemeId")]
+	public int? UserThemeId { get; set; }
 
-		[JsonProperty("userThemeName")]
-		public string UserThemeName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userThemeName")]
+	public string UserThemeName { get; set; }
 
-		[JsonProperty("userThemeDescription")]
-		public string UserThemeDescription { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("userThemeDescription")]
+	public string UserThemeDescription { get; set; }
 }

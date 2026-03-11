@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class PartnerOfferClaimRequest
 {
-	public partial class PartnerOfferClaimRequest
-	{
-		[JsonProperty("PartnerOfferId")]
-		public string PartnerOfferId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("PartnerOfferId")]
+	public string PartnerOfferId { get; set; }
 
-		[JsonProperty("BungieNetMembershipId")]
-		public long BungieNetMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("BungieNetMembershipId")]
+	public long? BungieNetMembershipId { get; set; }
 
-		[JsonProperty("TransactionId")]
-		public string TransactionId { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("TransactionId")]
+	public string TransactionId { get; set; }
 }

@@ -7,60 +7,64 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface ITrendingClient
 {
-	public interface ITrendingClient
+	global::System.Threading.Tasks.Task<global::BungieNet.Trending.TrendingCategories> GetTrendingCategories(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfTrendingEntry> GetTrendingCategory(string categoryId, int pageNumber, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Trending.TrendingDetail> GetTrendingEntryDetail(string identifier, global::BungieNet.Trending.TrendingEntryType trendingEntryType, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.ITrendingClient Trending { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.ITrendingClient
+{
+	public global::BungieNet.Api.ITrendingClient Trending => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Trending.TrendingCategories> global::BungieNet.Api.ITrendingClient.GetTrendingCategories(global::System.Threading.CancellationToken cancellationToken)
 	{
-		Trending.TrendingCategories GetTrendingCategories();
-		Task<Trending.TrendingCategories> GetTrendingCategoriesAsync();
-
-		SearchResultOfTrendingEntry GetTrendingCategory(string categoryId, int pageNumber);
-		Task<SearchResultOfTrendingEntry> GetTrendingCategoryAsync(string categoryId, int pageNumber);
-
-		Trending.TrendingDetail GetTrendingEntryDetail(Trending.TrendingEntryType trendingEntryType, string identifier);
-		Task<Trending.TrendingDetail> GetTrendingEntryDetailAsync(Trending.TrendingEntryType trendingEntryType, string identifier);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Trending/Categories/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Trending.TrendingCategories>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfTrendingEntry> global::BungieNet.Api.ITrendingClient.GetTrendingCategory(string categoryId, int pageNumber, global::System.Threading.CancellationToken cancellationToken)
 	{
-		ITrendingClient Trending { get; }
+		if (categoryId is null)
+			throw new global::System.ArgumentNullException(nameof(categoryId));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Trending/Categories/"),
+			global::BungieNet.Api.PathPart.Parameter(categoryId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(pageNumber),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.SearchResultOfTrendingEntry>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : ITrendingClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Trending.TrendingDetail> global::BungieNet.Api.ITrendingClient.GetTrendingEntryDetail(string identifier, global::BungieNet.Trending.TrendingEntryType trendingEntryType, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public ITrendingClient Trending => this;
-
-
-		Trending.TrendingCategories ITrendingClient.GetTrendingCategories() => Trending.GetTrendingCategoriesAsync().GetAwaiter().GetResult();
-		Task<Trending.TrendingCategories> ITrendingClient.GetTrendingCategoriesAsync()
-		{
-			string[] pathSegments = new string[] { "Trending", "Categories" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Trending.TrendingCategories>(uri);
-		}
-
-		SearchResultOfTrendingEntry ITrendingClient.GetTrendingCategory(string categoryId, int pageNumber) => Trending.GetTrendingCategoryAsync(categoryId, pageNumber).GetAwaiter().GetResult();
-		Task<SearchResultOfTrendingEntry> ITrendingClient.GetTrendingCategoryAsync(string categoryId, int pageNumber)
-		{
-			if (categoryId is null)
-				throw new ArgumentNullException(nameof(categoryId));
-			string[] pathSegments = new string[] { "Trending", "Categories", categoryId, pageNumber.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<SearchResultOfTrendingEntry>(uri);
-		}
-
-		Trending.TrendingDetail ITrendingClient.GetTrendingEntryDetail(Trending.TrendingEntryType trendingEntryType, string identifier) => Trending.GetTrendingEntryDetailAsync(trendingEntryType, identifier).GetAwaiter().GetResult();
-		Task<Trending.TrendingDetail> ITrendingClient.GetTrendingEntryDetailAsync(Trending.TrendingEntryType trendingEntryType, string identifier)
-		{
-			if (identifier is null)
-				throw new ArgumentNullException(nameof(identifier));
-			string[] pathSegments = new string[] { "Trending", "Details", ((int)trendingEntryType).ToString(), identifier };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Trending.TrendingDetail>(uri);
-		}
+		if (identifier is null)
+			throw new global::System.ArgumentNullException(nameof(identifier));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Trending/Details/"),
+			global::BungieNet.Api.PathPart.Parameter(trendingEntryType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(identifier),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Trending.TrendingDetail>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

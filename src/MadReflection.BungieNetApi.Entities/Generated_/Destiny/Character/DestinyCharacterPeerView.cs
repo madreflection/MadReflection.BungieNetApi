@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Character;
 
-namespace BungieNet.Destiny.Character
+/// <summary>
+/// A minimal view of a character's equipped items, for the purpose of rendering a summary screen or showing the character in 3D.
+/// </summary>
+public partial class DestinyCharacterPeerView
 {
-	/// <summary>
-	/// A minimal view of a character's equipped items, for the purpose of rendering a summary screen or showing the character in 3D.
-	/// </summary>
-	public partial class DestinyCharacterPeerView
-	{
-		[JsonProperty("equipment")]
-		public Destiny.Character.DestinyItemPeerView[] Equipment { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("equipment")]
+	public global::BungieNet.Destiny.Character.DestinyItemPeerView[] Equipment { get; set; }
 }

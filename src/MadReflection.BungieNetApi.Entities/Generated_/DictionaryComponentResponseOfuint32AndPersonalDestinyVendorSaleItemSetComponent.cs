@@ -7,20 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class DictionaryComponentResponseOfuint32AndPersonalDestinyVendorSaleItemSetComponent
 {
-	public partial class DictionaryComponentResponseOfuint32AndPersonalDestinyVendorSaleItemSetComponent
-	{
-		[JsonProperty("data")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Responses.PersonalDestinyVendorSaleItemSetComponent> Data { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("data")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Responses.PersonalDestinyVendorSaleItemSetComponent> Data { get; set; }
 
-		[JsonProperty("privacy")]
-		public Components.ComponentPrivacySetting Privacy { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("privacy")]
+	public global::BungieNet.Components.ComponentPrivacySetting Privacy { get; set; }
 
-		[JsonProperty("disabled")]
-		public bool? Disabled { get; set; }
-	}
+	/// <summary>
+	/// If true, this component is disabled.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+	public bool? Disabled { get; set; }
 }

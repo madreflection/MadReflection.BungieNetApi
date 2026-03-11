@@ -7,184 +7,182 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.HistoricalStats.Definitions;
 
-namespace BungieNet.Destiny.HistoricalStats.Definitions
+public enum DestinyActivityModeType
 {
+	None = 0,
+
+	Story = 2,
+
+	Strike = 3,
+
+	Raid = 4,
+
+	AllPvP = 5,
+
+	Patrol = 6,
+
+	AllPvE = 7,
+
+	Reserved9 = 9,
+
+	Control = 10,
+
+	Reserved11 = 11,
+
 	/// <summary>
-	/// For historical reasons, this list will have both D1 and D2-relevant Activity Modes in it. Please don't take this to mean that some D1-only feature is coming back!
+	/// Clash -&gt; Destiny's name for Team Deathmatch. 4v4 combat, the team with the highest kills at the end of time wins.
 	/// </summary>
-	public enum DestinyActivityModeType
-	{
-		None = 0,
+	Clash = 12,
 
-		Story = 2,
+	Reserved13 = 13,
 
-		Strike = 3,
+	CrimsonDoubles = 15,
 
-		Raid = 4,
+	Nightfall = 16,
 
-		AllPvP = 5,
+	HeroicNightfall = 17,
 
-		Patrol = 6,
+	AllStrikes = 18,
 
-		AllPvE = 7,
+	IronBanner = 19,
 
-		Reserved9 = 9,
+	Reserved20 = 20,
 
-		Control = 10,
+	Reserved21 = 21,
 
-		Reserved11 = 11,
+	Reserved22 = 22,
 
-		/// <summary>
-		/// Clash -&gt; Destiny's name for Team Deathmatch. 4v4 combat, the team with the highest kills at the end of time wins.
-		/// </summary>
-		Clash = 12,
+	Reserved24 = 24,
 
-		Reserved13 = 13,
+	AllMayhem = 25,
 
-		CrimsonDoubles = 15,
+	Reserved26 = 26,
 
-		Nightfall = 16,
+	Reserved27 = 27,
 
-		HeroicNightfall = 17,
+	Reserved28 = 28,
 
-		AllStrikes = 18,
+	Reserved29 = 29,
 
-		IronBanner = 19,
+	Reserved30 = 30,
 
-		Reserved20 = 20,
+	Supremacy = 31,
 
-		Reserved21 = 21,
+	PrivateMatchesAll = 32,
 
-		Reserved22 = 22,
+	Survival = 37,
 
-		Reserved24 = 24,
+	Countdown = 38,
 
-		AllMayhem = 25,
+	TrialsOfTheNine = 39,
 
-		Reserved26 = 26,
+	Social = 40,
 
-		Reserved27 = 27,
+	TrialsCountdown = 41,
 
-		Reserved28 = 28,
+	TrialsSurvival = 42,
 
-		Reserved29 = 29,
+	IronBannerControl = 43,
 
-		Reserved30 = 30,
+	IronBannerClash = 44,
 
-		Supremacy = 31,
+	IronBannerSupremacy = 45,
 
-		PrivateMatchesAll = 32,
+	ScoredNightfall = 46,
 
-		Survival = 37,
+	ScoredHeroicNightfall = 47,
 
-		Countdown = 38,
+	Rumble = 48,
 
-		TrialsOfTheNine = 39,
+	AllDoubles = 49,
 
-		Social = 40,
+	Doubles = 50,
 
-		TrialsCountdown = 41,
+	PrivateMatchesClash = 51,
 
-		TrialsSurvival = 42,
+	PrivateMatchesControl = 52,
 
-		IronBannerControl = 43,
+	PrivateMatchesSupremacy = 53,
 
-		IronBannerClash = 44,
+	PrivateMatchesCountdown = 54,
 
-		IronBannerSupremacy = 45,
+	PrivateMatchesSurvival = 55,
 
-		ScoredNightfall = 46,
+	PrivateMatchesMayhem = 56,
 
-		ScoredHeroicNightfall = 47,
+	PrivateMatchesRumble = 57,
 
-		Rumble = 48,
+	HeroicAdventure = 58,
 
-		AllDoubles = 49,
+	Showdown = 59,
 
-		Doubles = 50,
+	Lockdown = 60,
 
-		PrivateMatchesClash = 51,
+	Scorched = 61,
 
-		PrivateMatchesControl = 52,
+	ScorchedTeam = 62,
 
-		PrivateMatchesSupremacy = 53,
+	Gambit = 63,
 
-		PrivateMatchesCountdown = 54,
+	AllPvECompetitive = 64,
 
-		PrivateMatchesSurvival = 55,
+	Breakthrough = 65,
 
-		PrivateMatchesMayhem = 56,
+	BlackArmoryRun = 66,
 
-		PrivateMatchesRumble = 57,
+	Salvage = 67,
 
-		HeroicAdventure = 58,
+	IronBannerSalvage = 68,
 
-		Showdown = 59,
+	PvPCompetitive = 69,
 
-		Lockdown = 60,
+	PvPQuickplay = 70,
 
-		Scorched = 61,
+	ClashQuickplay = 71,
 
-		ScorchedTeam = 62,
+	ClashCompetitive = 72,
 
-		Gambit = 63,
+	ControlQuickplay = 73,
 
-		AllPvECompetitive = 64,
+	ControlCompetitive = 74,
 
-		Breakthrough = 65,
+	GambitPrime = 75,
 
-		BlackArmoryRun = 66,
+	Reckoning = 76,
 
-		Salvage = 67,
+	Menagerie = 77,
 
-		IronBannerSalvage = 68,
+	VexOffensive = 78,
 
-		PvPCompetitive = 69,
+	NightmareHunt = 79,
 
-		PvPQuickplay = 70,
+	Elimination = 80,
 
-		ClashQuickplay = 71,
+	Momentum = 81,
 
-		ClashCompetitive = 72,
+	Dungeon = 82,
 
-		ControlQuickplay = 73,
+	Sundial = 83,
 
-		ControlCompetitive = 74,
+	TrialsOfOsiris = 84,
 
-		GambitPrime = 75,
+	Dares = 85,
 
-		Reckoning = 76,
+	Offensive = 86,
 
-		Menagerie = 77,
+	LostSector = 87,
 
-		VexOffensive = 78,
+	Rift = 88,
 
-		NightmareHunt = 79,
+	ZoneControl = 89,
 
-		Elimination = 80,
+	IronBannerRift = 90,
 
-		Momentum = 81,
+	IronBannerZoneControl = 91,
 
-		Dungeon = 82,
+	Relic = 92,
 
-		Sundial = 83,
-
-		TrialsOfOsiris = 84,
-
-		Dares = 85,
-
-		Offensive = 86,
-
-		LostSector = 87,
-
-		Rift = 88,
-
-		ZoneControl = 89,
-
-		IronBannerRift = 90,
-
-		IronBannerZoneControl = 91
-	}
+	LawlessFrontier = 93
 }

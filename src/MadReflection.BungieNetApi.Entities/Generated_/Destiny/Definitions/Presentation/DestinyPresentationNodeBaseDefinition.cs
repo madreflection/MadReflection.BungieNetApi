@@ -7,26 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Presentation;
 
-namespace BungieNet.Destiny.Definitions.Presentation
+/// <summary>
+/// This is the base class for all presentation system children. Presentation Nodes, Records, Collectibles, and Metrics.
+/// </summary>
+public partial class DestinyPresentationNodeBaseDefinition : Destiny.Definitions.DestinyDefinition
 {
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodeType")]
+	public global::BungieNet.Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitIds")]
+	public string[] TraitIds { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitHashes")]
+	public uint[] TraitHashes { get; set; }
+
 	/// <summary>
-	/// This is the base class for all presentation system children. Presentation Nodes, Records, Collectibles, and Metrics.
+	/// A quick reference to presentation nodes that have this node as a child. Presentation nodes can be parented under multiple parents.
 	/// </summary>
-	public partial class DestinyPresentationNodeBaseDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("presentationNodeType")]
-		public Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
-
-		[JsonProperty("traitIds")]
-		public string[] TraitIds { get; set; }
-
-		[JsonProperty("traitHashes")]
-		public uint[] TraitHashes { get; set; }
-
-		[JsonProperty("parentNodeHashes")]
-		public uint[] ParentNodeHashes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentNodeHashes")]
+	public uint[] ParentNodeHashes { get; set; }
 }

@@ -7,91 +7,127 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface IFireteamClient
 {
-	public interface IFireteamClient
+	global::System.Threading.Tasks.Task<int> GetActivePrivateClanFireteamCount(long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfFireteamSummary> GetAvailableClanFireteams(bool excludeImmediate, string langFilter, int activityType, global::BungieNet.Fireteam.FireteamDateRange dateRange, long groupId, int page, global::BungieNet.Fireteam.FireteamPlatform platform, global::BungieNet.Fireteam.FireteamPublicSearchOption publicOnly, global::BungieNet.Fireteam.FireteamSlotSearch slotFilter, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfFireteamSummary> SearchPublicAvailableClanFireteams(bool excludeImmediate, string langFilter, int activityType, global::BungieNet.Fireteam.FireteamDateRange dateRange, int page, global::BungieNet.Fireteam.FireteamPlatform platform, global::BungieNet.Fireteam.FireteamSlotSearch slotFilter, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfFireteamResponse> GetMyClanFireteams(bool groupFilter, string langFilter, long groupId, bool includeClosed, int page, global::BungieNet.Fireteam.FireteamPlatform platform, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Fireteam.FireteamResponse> GetClanFireteam(long fireteamId, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.IFireteamClient Fireteam { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.IFireteamClient
+{
+	public global::BungieNet.Api.IFireteamClient Fireteam => this;
+
+
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IFireteamClient.GetActivePrivateClanFireteamCount(long groupId, global::System.Threading.CancellationToken cancellationToken)
 	{
-		int GetActivePrivateClanFireteamCount(long groupId);
-		Task<int> GetActivePrivateClanFireteamCountAsync(long groupId);
-
-		SearchResultOfFireteamSummary GetAvailableClanFireteams(long groupId, Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, Fireteam.FireteamPublicSearchOption publicOnly, int page, string langFilter);
-		Task<SearchResultOfFireteamSummary> GetAvailableClanFireteamsAsync(long groupId, Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, Fireteam.FireteamPublicSearchOption publicOnly, int page, string langFilter);
-
-		SearchResultOfFireteamSummary SearchPublicAvailableClanFireteams(Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, int page, string langFilter);
-		Task<SearchResultOfFireteamSummary> SearchPublicAvailableClanFireteamsAsync(Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, int page, string langFilter);
-
-		SearchResultOfFireteamResponse GetMyClanFireteams(long groupId, Fireteam.FireteamPlatform platform, bool includeClosed, int page, bool groupFilter, string langFilter);
-		Task<SearchResultOfFireteamResponse> GetMyClanFireteamsAsync(long groupId, Fireteam.FireteamPlatform platform, bool includeClosed, int page, bool groupFilter, string langFilter);
-
-		Fireteam.FireteamResponse GetClanFireteam(long groupId, long fireteamId);
-		Task<Fireteam.FireteamResponse> GetClanFireteamAsync(long groupId, long fireteamId);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Fireteam/Clan/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/ActiveCount/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfFireteamSummary> global::BungieNet.Api.IFireteamClient.GetAvailableClanFireteams(bool excludeImmediate, string langFilter, int activityType, global::BungieNet.Fireteam.FireteamDateRange dateRange, long groupId, int page, global::BungieNet.Fireteam.FireteamPlatform platform, global::BungieNet.Fireteam.FireteamPublicSearchOption publicOnly, global::BungieNet.Fireteam.FireteamSlotSearch slotFilter, global::System.Threading.CancellationToken cancellationToken)
 	{
-		IFireteamClient Fireteam { get; }
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Fireteam/Clan/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Available/"),
+			global::BungieNet.Api.PathPart.Parameter(platform),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(activityType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(dateRange),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(slotFilter),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(publicOnly),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
+		{
+			global::BungieNet.Api.QueryStringItem.Create("excludeImmediate", excludeImmediate),
+			global::BungieNet.Api.QueryStringItem.Create("langFilter", langFilter)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.SearchResultOfFireteamSummary>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : IFireteamClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfFireteamSummary> global::BungieNet.Api.IFireteamClient.SearchPublicAvailableClanFireteams(bool excludeImmediate, string langFilter, int activityType, global::BungieNet.Fireteam.FireteamDateRange dateRange, int page, global::BungieNet.Fireteam.FireteamPlatform platform, global::BungieNet.Fireteam.FireteamSlotSearch slotFilter, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public IFireteamClient Fireteam => this;
-
-
-		int IFireteamClient.GetActivePrivateClanFireteamCount(long groupId) => Fireteam.GetActivePrivateClanFireteamCountAsync(groupId).GetAwaiter().GetResult();
-		Task<int> IFireteamClient.GetActivePrivateClanFireteamCountAsync(long groupId)
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Fireteam/Search/Available/"),
+			global::BungieNet.Api.PathPart.Parameter(platform),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(activityType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(dateRange),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(slotFilter),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Fireteam", "Clan", groupId.ToString(), "ActiveCount" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<int>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("excludeImmediate", excludeImmediate),
+			global::BungieNet.Api.QueryStringItem.Create("langFilter", langFilter)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.SearchResultOfFireteamSummary>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		SearchResultOfFireteamSummary IFireteamClient.GetAvailableClanFireteams(long groupId, Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, Fireteam.FireteamPublicSearchOption publicOnly, int page, string langFilter) => Fireteam.GetAvailableClanFireteamsAsync(groupId, platform, activityType, dateRange, slotFilter, publicOnly, page, langFilter).GetAwaiter().GetResult();
-		Task<SearchResultOfFireteamSummary> IFireteamClient.GetAvailableClanFireteamsAsync(long groupId, Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, Fireteam.FireteamPublicSearchOption publicOnly, int page, string langFilter)
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfFireteamResponse> global::BungieNet.Api.IFireteamClient.GetMyClanFireteams(bool groupFilter, string langFilter, long groupId, bool includeClosed, int page, global::BungieNet.Fireteam.FireteamPlatform platform, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Fireteam/Clan/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/My/"),
+			global::BungieNet.Api.PathPart.Parameter(platform),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(includeClosed),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Fireteam", "Clan", groupId.ToString(), "Available", ((byte)platform).ToString(), activityType.ToString(), ((byte)dateRange).ToString(), ((byte)slotFilter).ToString(), ((byte)publicOnly).ToString(), page.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("langFilter", (langFilter ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfFireteamSummary>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("groupFilter", groupFilter),
+			global::BungieNet.Api.QueryStringItem.Create("langFilter", langFilter)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.SearchResultOfFireteamResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		SearchResultOfFireteamSummary IFireteamClient.SearchPublicAvailableClanFireteams(Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, int page, string langFilter) => Fireteam.SearchPublicAvailableClanFireteamsAsync(platform, activityType, dateRange, slotFilter, page, langFilter).GetAwaiter().GetResult();
-		Task<SearchResultOfFireteamSummary> IFireteamClient.SearchPublicAvailableClanFireteamsAsync(Fireteam.FireteamPlatform platform, int activityType, Fireteam.FireteamDateRange dateRange, Fireteam.FireteamSlotSearch slotFilter, int page, string langFilter)
-		{
-			string[] pathSegments = new string[] { "Fireteam", "Search", "Available", ((byte)platform).ToString(), activityType.ToString(), ((byte)dateRange).ToString(), ((byte)slotFilter).ToString(), page.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("langFilter", (langFilter ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfFireteamSummary>(uri);
-		}
-
-		SearchResultOfFireteamResponse IFireteamClient.GetMyClanFireteams(long groupId, Fireteam.FireteamPlatform platform, bool includeClosed, int page, bool groupFilter, string langFilter) => Fireteam.GetMyClanFireteamsAsync(groupId, platform, includeClosed, page, groupFilter, langFilter).GetAwaiter().GetResult();
-		Task<SearchResultOfFireteamResponse> IFireteamClient.GetMyClanFireteamsAsync(long groupId, Fireteam.FireteamPlatform platform, bool includeClosed, int page, bool groupFilter, string langFilter)
-		{
-			string[] pathSegments = new string[] { "Fireteam", "Clan", groupId.ToString(), "My", ((byte)platform).ToString(), includeClosed.ToString(), page.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("groupFilter", groupFilter.ToString().ToLower()),
-				new QueryStringItem("langFilter", (langFilter ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfFireteamResponse>(uri);
-		}
-
-		Fireteam.FireteamResponse IFireteamClient.GetClanFireteam(long groupId, long fireteamId) => Fireteam.GetClanFireteamAsync(groupId, fireteamId).GetAwaiter().GetResult();
-		Task<Fireteam.FireteamResponse> IFireteamClient.GetClanFireteamAsync(long groupId, long fireteamId)
-		{
-			string[] pathSegments = new string[] { "Fireteam", "Clan", groupId.ToString(), "Summary", fireteamId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Fireteam.FireteamResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Fireteam.FireteamResponse> global::BungieNet.Api.IFireteamClient.GetClanFireteam(long fireteamId, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Fireteam/Clan/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Summary/"),
+			global::BungieNet.Api.PathPart.Parameter(fireteamId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Fireteam.FireteamResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

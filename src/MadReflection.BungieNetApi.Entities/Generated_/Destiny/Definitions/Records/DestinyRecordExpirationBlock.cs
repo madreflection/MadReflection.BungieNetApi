@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+/// <summary>
+/// If this record has an expiration after which it cannot be earned, this is some information about that expiration.
+/// </summary>
+public partial class DestinyRecordExpirationBlock
 {
-	/// <summary>
-	/// If this record has an expiration after which it cannot be earned, this is some information about that expiration.
-	/// </summary>
-	public partial class DestinyRecordExpirationBlock
-	{
-		[JsonProperty("hasExpiration")]
-		public bool HasExpiration { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasExpiration")]
+	public bool? HasExpiration { get; set; }
 
-		[JsonProperty("description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 
-		[JsonProperty("icon")]
-		public string Icon { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("icon")]
+	public string Icon { get; set; }
 }

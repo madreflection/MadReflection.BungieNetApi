@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinySocketVisibility
 {
-	public enum DestinySocketVisibility
-	{
-		Visible = 0,
+	Visible = 0,
 
-		Hidden = 1,
+	Hidden = 1,
 
-		HiddenWhenEmpty = 2,
+	HiddenWhenEmpty = 2,
 
-		HiddenIfNoPlugsAvailable = 3
-	}
+	HiddenIfNoPlugsAvailable = 3
 }

@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Collectibles;
 
-namespace BungieNet.Destiny.Components.Collectibles
+public partial class DestinyCollectibleComponent
 {
-	public partial class DestinyCollectibleComponent
-	{
-		[JsonProperty("state")]
-		public Destiny.DestinyCollectibleState State { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("state")]
+	public global::BungieNet.Destiny.DestinyCollectibleState State { get; set; }
 }

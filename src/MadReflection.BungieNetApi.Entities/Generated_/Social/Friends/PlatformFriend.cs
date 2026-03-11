@@ -7,32 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public partial class PlatformFriend
 {
-	public partial class PlatformFriend
-	{
-		[JsonProperty("platformDisplayName")]
-		public string PlatformDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("platformDisplayName")]
+	public string PlatformDisplayName { get; set; }
 
-		[JsonProperty("friendPlatform")]
-		public Social.Friends.PlatformFriendType FriendPlatform { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("friendPlatform")]
+	public global::BungieNet.Social.Friends.PlatformFriendType FriendPlatform { get; set; }
 
-		[JsonProperty("destinyMembershipId")]
-		public long? DestinyMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyMembershipId")]
+	public long? DestinyMembershipId { get; set; }
 
-		[JsonProperty("destinyMembershipType")]
-		public BungieMembershipType? DestinyMembershipType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyMembershipType")]
+	public global::BungieNet.BungieMembershipType DestinyMembershipType { get; set; }
 
-		[JsonProperty("bungieNetMembershipId")]
-		public long? BungieNetMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetMembershipId")]
+	public long? BungieNetMembershipId { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayName")]
-		public string BungieGlobalDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayName")]
+	public string BungieGlobalDisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayNameCode")]
-		public short? BungieGlobalDisplayNameCode { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayNameCode")]
+	public short? BungieGlobalDisplayNameCode { get; set; }
 }

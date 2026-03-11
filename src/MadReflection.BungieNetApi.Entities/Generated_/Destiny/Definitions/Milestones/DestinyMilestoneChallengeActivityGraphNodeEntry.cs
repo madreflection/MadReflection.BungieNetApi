@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+public partial class DestinyMilestoneChallengeActivityGraphNodeEntry
 {
-	public partial class DestinyMilestoneChallengeActivityGraphNodeEntry
-	{
-		[JsonProperty("activityGraphHash")]
-		public uint ActivityGraphHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphHash")]
+	public uint? ActivityGraphHash { get; set; }
 
-		[JsonProperty("activityGraphNodeHash")]
-		public uint ActivityGraphNodeHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphNodeHash")]
+	public uint? ActivityGraphNodeHash { get; set; }
 }

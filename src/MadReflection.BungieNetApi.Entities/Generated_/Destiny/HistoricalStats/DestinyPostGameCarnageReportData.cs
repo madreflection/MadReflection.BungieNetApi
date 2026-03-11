@@ -7,29 +7,55 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyPostGameCarnageReportData
 {
-	public partial class DestinyPostGameCarnageReportData
-	{
-		[JsonProperty("period")]
-		public DateTime Period { get; set; }
+	/// <summary>
+	/// Date and time for the activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("period")]
+	public global::System.DateTime? Period { get; set; }
 
-		[JsonProperty("startingPhaseIndex")]
-		public int? StartingPhaseIndex { get; set; }
+	/// <summary>
+	/// If this activity has "phases", this is the phase at which the activity was started. This value is only valid for activities before the Beyond Light expansion shipped. Subsequent activities will not have a valid value here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("startingPhaseIndex")]
+	public int? StartingPhaseIndex { get; set; }
 
-		[JsonProperty("activityWasStartedFromBeginning")]
-		public bool? ActivityWasStartedFromBeginning { get; set; }
+	/// <summary>
+	/// True if the activity was started from the beginning, if that information is available and the activity was played post Witch Queen release.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityWasStartedFromBeginning")]
+	public bool? ActivityWasStartedFromBeginning { get; set; }
 
-		[JsonProperty("activityDetails")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsActivity ActivityDetails { get; set; }
+	/// <summary>
+	/// Difficulty tier index value for the activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityDifficultyTier")]
+	public int? ActivityDifficultyTier { get; set; }
 
-		[JsonProperty("entries")]
-		public Destiny.HistoricalStats.DestinyPostGameCarnageReportEntry[] Entries { get; set; }
+	/// <summary>
+	/// Collection of player-selected skull hashes active for the activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("selectedSkullHashes")]
+	public uint[] SelectedSkullHashes { get; set; }
 
-		[JsonProperty("teams")]
-		public Destiny.HistoricalStats.DestinyPostGameCarnageReportTeamEntry[] Teams { get; set; }
-	}
+	/// <summary>
+	/// Details about the activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityDetails")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsActivity ActivityDetails { get; set; }
+
+	/// <summary>
+	/// Collection of players and their data for this activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("entries")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyPostGameCarnageReportEntry[] Entries { get; set; }
+
+	/// <summary>
+	/// Collection of stats for the player in this activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("teams")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyPostGameCarnageReportTeamEntry[] Teams { get; set; }
 }

@@ -7,62 +7,112 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Progression;
 
-namespace BungieNet.Destiny.Progression
+/// <summary>
+/// Mostly for historical purposes, we segregate Faction progressions from other progressions. This is just a DestinyProgression with a shortcut for finding the DestinyFactionDefinition of the faction related to the progression.
+/// </summary>
+public partial class DestinyFactionProgression
 {
 	/// <summary>
-	/// Mostly for historical purposes, we segregate Faction progressions from other progressions. This is just a DestinyProgression with a shortcut for finding the DestinyFactionDefinition of the faction related to the progression.
+	/// The hash identifier of the Faction related to this progression. Use it to look up the DestinyFactionDefinition for more rendering info.
 	/// </summary>
-	public partial class DestinyFactionProgression
-	{
-		[JsonProperty("factionHash")]
-		public uint FactionHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("factionHash")]
+	public uint? FactionHash { get; set; }
 
-		[JsonProperty("factionVendorIndex")]
-		public int FactionVendorIndex { get; set; }
+	/// <summary>
+	/// The index of the Faction vendor that is currently available. Will be set to -1 if no vendors are available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("factionVendorIndex")]
+	public int? FactionVendorIndex { get; set; }
 
-		[JsonProperty("progressionHash")]
-		public uint ProgressionHash { get; set; }
+	/// <summary>
+	/// The hash identifier of the Progression in question. Use it to look up the DestinyProgressionDefinition in static data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressionHash")]
+	public uint? ProgressionHash { get; set; }
 
-		[JsonProperty("dailyProgress")]
-		public int DailyProgress { get; set; }
+	/// <summary>
+	/// The amount of progress earned today for this progression.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("dailyProgress")]
+	public int? DailyProgress { get; set; }
 
-		[JsonProperty("dailyLimit")]
-		public int DailyLimit { get; set; }
+	/// <summary>
+	/// If this progression has a daily limit, this is that limit.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("dailyLimit")]
+	public int? DailyLimit { get; set; }
 
-		[JsonProperty("weeklyProgress")]
-		public int WeeklyProgress { get; set; }
+	/// <summary>
+	/// The amount of progress earned toward this progression in the current week.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("weeklyProgress")]
+	public int? WeeklyProgress { get; set; }
 
-		[JsonProperty("weeklyLimit")]
-		public int WeeklyLimit { get; set; }
+	/// <summary>
+	/// If this progression has a weekly limit, this is that limit.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("weeklyLimit")]
+	public int? WeeklyLimit { get; set; }
 
-		[JsonProperty("currentProgress")]
-		public int CurrentProgress { get; set; }
+	/// <summary>
+	/// This is the total amount of progress obtained overall for this progression (for instance, the total amount of Character Level experience earned)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentProgress")]
+	public int? CurrentProgress { get; set; }
 
-		[JsonProperty("level")]
-		public int Level { get; set; }
+	/// <summary>
+	/// This is the level of the progression (for instance, the Character Level).
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("level")]
+	public int? Level { get; set; }
 
-		[JsonProperty("levelCap")]
-		public int LevelCap { get; set; }
+	/// <summary>
+	/// This is the maximum possible level you can achieve for this progression (for example, the maximum character level obtainable)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("levelCap")]
+	public int? LevelCap { get; set; }
 
-		[JsonProperty("stepIndex")]
-		public int StepIndex { get; set; }
+	/// <summary>
+	/// Progressions define their levels in "steps". Since the last step may be repeatable, the user may be at a higher level than the actual Step achieved in the progression. Not necessarily useful, but potentially interesting for those cruising the API. Relate this to the "steps" property of the DestinyProgression to see which step the user is on, if you care about that. (Note that this is Content Version dependent since it refers to indexes.)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stepIndex")]
+	public int? StepIndex { get; set; }
 
-		[JsonProperty("progressToNextLevel")]
-		public int ProgressToNextLevel { get; set; }
+	/// <summary>
+	/// The amount of progression (i.e. "Experience") needed to reach the next level of this Progression. Jeez, progression is such an overloaded word.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressToNextLevel")]
+	public int? ProgressToNextLevel { get; set; }
 
-		[JsonProperty("nextLevelAt")]
-		public int NextLevelAt { get; set; }
+	/// <summary>
+	/// The total amount of progression (i.e. "Experience") needed in order to reach the next level.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("nextLevelAt")]
+	public int? NextLevelAt { get; set; }
 
-		[JsonProperty("currentResetCount")]
-		public int? CurrentResetCount { get; set; }
+	/// <summary>
+	/// The number of resets of this progression you've executed this season, if applicable to this progression.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentResetCount")]
+	public int? CurrentResetCount { get; set; }
 
-		[JsonProperty("seasonResets")]
-		public Destiny.DestinyProgressionResetEntry[] SeasonResets { get; set; }
+	/// <summary>
+	/// Information about historical resets of this progression, if there is any data for it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("seasonResets")]
+	public global::BungieNet.Destiny.DestinyProgressionResetEntry[] SeasonResets { get; set; }
 
-		[JsonProperty("rewardItemStates")]
-		public Destiny.DestinyProgressionRewardItemState[] RewardItemStates { get; set; }
-	}
+	/// <summary>
+	/// Information about historical rewards for this progression, if there is any data for it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardItemStates")]
+	public global::BungieNet.Destiny.DestinyProgressionRewardItemState[] RewardItemStates { get; set; }
+
+	/// <summary>
+	/// Information about items stats and states that have socket overrides, if there is any data for it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardItemSocketOverrideStates")]
+	public global::System.Collections.Generic.Dictionary<int, global::BungieNet.Destiny.DestinyProgressionRewardItemSocketOverrideState> RewardItemSocketOverrideStates { get; set; }
 }

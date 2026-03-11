@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class TwitchDropHistoryResponse
 {
-	public partial class TwitchDropHistoryResponse
-	{
-		[JsonProperty("Title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Title")]
+	public string Title { get; set; }
 
-		[JsonProperty("Description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Description")]
+	public string Description { get; set; }
 
-		[JsonProperty("CreatedAt")]
-		public DateTime? CreatedAt { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("CreatedAt")]
+	public global::System.DateTime? CreatedAt { get; set; }
 
-		[JsonProperty("ClaimState")]
-		public Streaming.DropStateEnum? ClaimState { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("ClaimState")]
+	public global::BungieNet.Streaming.DropStateEnum ClaimState { get; set; }
 }

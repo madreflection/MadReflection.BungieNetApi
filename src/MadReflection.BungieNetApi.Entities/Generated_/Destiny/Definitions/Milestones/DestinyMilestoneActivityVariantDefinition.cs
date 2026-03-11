@@ -7,21 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+/// <summary>
+/// Represents a variant on an activity for a Milestone: a specific difficulty tier, or a specific activity variant for example.
+/// These will often have more specific details, such as an associated Guided Game, progression steps, tier-specific rewards, and custom values.
+/// </summary>
+public partial class DestinyMilestoneActivityVariantDefinition
 {
 	/// <summary>
-	/// Represents a variant on an activity for a Milestone: a specific difficulty tier, or a specific activity variant for example.
-	/// These will often have more specific details, such as an associated Guided Game, progression steps, tier-specific rewards, and custom values.
+	/// The hash to use for looking up the variant Activity's definition (DestinyActivityDefinition), where you can find its distinguishing characteristics such as difficulty level and recommended light level. 
+	/// Frequently, that will be the only distinguishing characteristics in practice, which is somewhat of a bummer.
 	/// </summary>
-	public partial class DestinyMilestoneActivityVariantDefinition
-	{
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("order")]
-		public int Order { get; set; }
-	}
+	/// <summary>
+	/// If you care to do so, render the variants in the order prescribed by this value.
+	/// When you combine live Milestone data with the definition, the order becomes more useful because you'll be cross-referencing between the definition and live data.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("order")]
+	public int? Order { get; set; }
 }

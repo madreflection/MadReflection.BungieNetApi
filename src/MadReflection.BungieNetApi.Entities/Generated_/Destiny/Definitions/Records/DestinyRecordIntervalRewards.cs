@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+public partial class DestinyRecordIntervalRewards
 {
-	public partial class DestinyRecordIntervalRewards
-	{
-		[JsonProperty("intervalRewardItems")]
-		public Destiny.DestinyItemQuantity[] IntervalRewardItems { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalRewardItems")]
+	public global::BungieNet.Destiny.DestinyItemQuantity[] IntervalRewardItems { get; set; }
 }

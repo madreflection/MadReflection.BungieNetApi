@@ -7,35 +7,52 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Records;
 
-namespace BungieNet.Destiny.Components.Records
+public partial class DestinyProfileRecordsComponent
 {
-	public partial class DestinyProfileRecordsComponent
-	{
-		[JsonProperty("score")]
-		public int Score { get; set; }
+	/// <summary>
+	/// Your 'active' Triumphs score, maintained for backwards compatibility.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("score")]
+	public int? Score { get; set; }
 
-		[JsonProperty("activeScore")]
-		public int ActiveScore { get; set; }
+	/// <summary>
+	/// Your 'active' Triumphs score.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activeScore")]
+	public int? ActiveScore { get; set; }
 
-		[JsonProperty("legacyScore")]
-		public int LegacyScore { get; set; }
+	/// <summary>
+	/// Your 'legacy' Triumphs score.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("legacyScore")]
+	public int? LegacyScore { get; set; }
 
-		[JsonProperty("lifetimeScore")]
-		public int LifetimeScore { get; set; }
+	/// <summary>
+	/// Your 'lifetime' Triumphs score.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("lifetimeScore")]
+	public int? LifetimeScore { get; set; }
 
-		[JsonProperty("trackedRecordHash")]
-		public uint? TrackedRecordHash { get; set; }
+	/// <summary>
+	/// If this profile is tracking a record, this is the hash identifier of the record it is tracking.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("trackedRecordHash")]
+	public uint? TrackedRecordHash { get; set; }
 
-		[JsonProperty("records")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Components.Records.DestinyRecordComponent> Records { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("records")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Components.Records.DestinyRecordComponent> Records { get; set; }
 
-		[JsonProperty("recordCategoriesRootNodeHash")]
-		public uint RecordCategoriesRootNodeHash { get; set; }
+	/// <summary>
+	/// The hash for the root presentation node definition of Triumph categories.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recordCategoriesRootNodeHash")]
+	public uint? RecordCategoriesRootNodeHash { get; set; }
 
-		[JsonProperty("recordSealsRootNodeHash")]
-		public uint RecordSealsRootNodeHash { get; set; }
-	}
+	/// <summary>
+	/// The hash for the root presentation node definition of Triumph Seals.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recordSealsRootNodeHash")]
+	public uint? RecordSealsRootNodeHash { get; set; }
 }

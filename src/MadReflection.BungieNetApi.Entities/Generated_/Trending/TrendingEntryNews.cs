@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingEntryNews
 {
-	public partial class TrendingEntryNews
-	{
-		[JsonProperty("article")]
-		public Content.ContentItemPublicContract Article { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("article")]
+	public global::BungieNet.Content.ContentItemPublicContract Article { get; set; }
 }

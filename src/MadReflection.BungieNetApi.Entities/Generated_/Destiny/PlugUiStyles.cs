@@ -7,18 +7,12 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+[global::System.Flags]
+public enum PlugUiStyles
 {
-	/// <summary>
-	/// If the plug has a specific custom style, this enumeration will represent that style/those styles.
-	/// </summary>
-	[Flags]
-	public enum PlugUiStyles
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Masterwork = 0x1
-	}
+	Masterwork = 0x1
 }

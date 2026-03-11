@@ -7,26 +7,35 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Collectibles;
 
-namespace BungieNet.Destiny.Components.Collectibles
+public partial class DestinyProfileCollectiblesComponent
 {
-	public partial class DestinyProfileCollectiblesComponent
-	{
-		[JsonProperty("recentCollectibleHashes")]
-		public uint[] RecentCollectibleHashes { get; set; }
+	/// <summary>
+	/// The list of collectibles determined by the game as having been "recently" acquired.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recentCollectibleHashes")]
+	public uint[] RecentCollectibleHashes { get; set; }
 
-		[JsonProperty("newnessFlaggedCollectibleHashes")]
-		public uint[] NewnessFlaggedCollectibleHashes { get; set; }
+	/// <summary>
+	/// The list of collectibles determined by the game as having been "recently" acquired.
+	/// The game client itself actually controls this data, so I personally question whether anyone will get much use out of this: because we can't edit this value through the API. But in case anyone finds it useful, here it is.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("newnessFlaggedCollectibleHashes")]
+	public uint[] NewnessFlaggedCollectibleHashes { get; set; }
 
-		[JsonProperty("collectibles")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Components.Collectibles.DestinyCollectibleComponent> Collectibles { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectibles")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Components.Collectibles.DestinyCollectibleComponent> Collectibles { get; set; }
 
-		[JsonProperty("collectionCategoriesRootNodeHash")]
-		public uint CollectionCategoriesRootNodeHash { get; set; }
+	/// <summary>
+	/// The hash for the root presentation node definition of Collection categories.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectionCategoriesRootNodeHash")]
+	public uint? CollectionCategoriesRootNodeHash { get; set; }
 
-		[JsonProperty("collectionBadgesRootNodeHash")]
-		public uint CollectionBadgesRootNodeHash { get; set; }
-	}
+	/// <summary>
+	/// The hash for the root presentation node definition of Collection Badges.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectionBadgesRootNodeHash")]
+	public uint? CollectionBadgesRootNodeHash { get; set; }
 }

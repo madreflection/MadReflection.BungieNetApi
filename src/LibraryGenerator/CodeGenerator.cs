@@ -1,74 +1,681 @@
-﻿using System.Text;
+﻿using System.Net.Mime;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.OpenApi;
-using Microsoft.OpenApi.Any;
-using Microsoft.OpenApi.Interfaces;
-using Microsoft.OpenApi.Models;
-using Microsoft.OpenApi.Readers;
-using Microsoft.OpenApi.Writers;
-using static LibraryGenerator.Util;
+using Microsoft.OpenApi.Reader;
 
 namespace LibraryGenerator;
 
 public class CodeGenerator
 {
 	private readonly Dictionary<string, TypeBuilder> _generatedTypes = [];
-	private readonly OpenApiDocument _openapi;
-	private static readonly HashSet<string> _statsOperations =
-	[
-		// There's no metadata in the JSON that indicates this so it's hard-coded here.
-		"Destiny2.GetPostGameCarnageReport"
-	];
+	private readonly List<MethodBuilder> _generatedMethods = [];
+	private readonly OpenApiDocument _document;
 
 
 	public CodeGenerator(OpenApiDocument openapi)
 	{
-		_openapi = openapi;
+		_document = openapi;
 	}
 
 
-	public void GenerateEntities(bool writeFiles)
+	public void ProcessDocument()
 	{
-		foreach (var jsonTypeProperty in _openapi.Components.Schemas)
+		if (_document is not
+			{
+				Paths: { } paths,
+				Components:
+				{
+					Schemas: { } schemas,
+					Responses: { } responses
+				} components
+			})
 		{
-			string @namespace = SplitNamespace(jsonTypeProperty.Key);
-			string jsonTypeName = SplitTypeName(jsonTypeProperty.Key);
-			string typeName = jsonTypeName;
-			string typeDescription = jsonTypeProperty.Value.Description;
-
-			TypeReference typeReference = default;
-
-			string jsonType = jsonTypeProperty.Value.Type;
-
-			if (jsonType == "integer")
-			{
-				var jsonValueObject = jsonTypeProperty.Value;
-
-				if (jsonValueObject.Enum is not null && jsonValueObject.Extensions.ContainsKey("x-enum-values"))
-					typeReference = ProcessEnumType(jsonValueObject, @namespace, jsonTypeName, typeName, typeDescription);
-			}
-			else if (jsonType == "object")
-			{
-				var jsonValueObject = jsonTypeProperty.Value;
-
-				if (jsonTypeProperty.Value.Extensions.TryGetValue("x-dictionary-key", out var dictionaryKeyTemp))
-				{
-					var dictionaryKey = TranslateDictionaryKeyExtensionToSchema(dictionaryKeyTemp);
-					var dictionaryValue = jsonTypeProperty.Value.AdditionalProperties;
-					typeReference = ProcessDictionaryType(jsonValueObject, dictionaryKey, dictionaryValue, @namespace, jsonTypeName, typeName, typeDescription);
-				}
-				else
-				{
-					typeReference = ProcessClassType(jsonValueObject, @namespace, jsonTypeName, typeName, typeDescription);
-				}
-			}
-
-			if (typeReference.TypeBuilder is { } typeBuilder)
-				_generatedTypes.Add(TypeReference.ComponentsSchemasRootPath + jsonTypeProperty.Key, typeBuilder);
+			return;
 		}
 
-		ResolveJsonPathTypeReferences();
-		ResolveDefinitionBaseClass();
+		foreach (var (schemaName, iSchema) in schemas)
+		{
+			string @namespace = SplitNamespace(schemaName);
+			string typeName = SplitTypeName(schemaName);
 
+			TypeReference typeReference = ProcessSchema(new NamingContext(schemaName, typeName, @namespace), iSchema);
+		}
+
+		foreach (var (path, pathItem) in paths)
+		{
+			if (pathItem.Operations is not { } operations)
+				continue;
+
+			PathPart[] pathParts = PathPart.Parse(path);
+			string[] placeholderNames = pathParts.OfType<PlaceholderPathPart>().Select(x => x.Name).ToArray();
+
+			foreach (var (method, operation) in operations)
+			{
+				if (method is null || operation is null)
+					continue;
+
+				if (operation.OperationId is not { } operationId)
+					throw new InvalidOperationException("Operation is missing an ID.");
+
+				var (area, methodName) = ParseOperationIdToMethodName(operationId);
+
+				TypeReference requestBodyTypeReference = default;
+				if (method == HttpMethod.Post && operation.RequestBody is { Content: { } requestContent } &&
+					requestContent.TryGetValue(MediaTypeNames.Application.Json, out var requestBodyMediaType) &&
+					requestBodyMediaType.Schema is { } requestBodySchema)
+				{
+					requestBodyTypeReference = ProcessSchema(new(), requestBodySchema);
+					if (requestBodyTypeReference.IsTypeBuilder && requestBodyTypeReference.TypeBuilder is ClassBuilder)
+						throw new Exception("Request body specified inline.  Enhancement required.");
+				}
+
+				TypeReference responseBodyTypeReference = default;
+				if (operation.Responses?.TryGetValue("200", out var response200) is true &&
+					response200 is { Content: { } responseBodyContent } &&
+					responseBodyContent.TryGetValue(MediaTypeNames.Application.Json, out var responseBodyMediaType))
+				{
+					if (responseBodyMediaType.Schema is OpenApiSchema schema)
+					{
+						var tempTR = ProcessObject(new(), schema);
+						if (tempTR.TypeBuilder is ClassBuilder { Properties.Length: > 0 } tempTB)
+						{
+							//if (tempTB.Properties[0].Type.TypeBuilder is TypeBuilder tempResponseTB)
+							//	responseBodyTypeReference = tempResponseTB;
+							responseBodyTypeReference = tempTB.Properties[0].Type;
+						}
+					}
+				}
+
+				List<ParameterBuilder> parameterBuilders = [];
+
+				if (operation.Parameters is { Count: > 0 } parameters)
+				{
+					var namingContext = new NamingContext(path + "##", operationId, "Parameters");
+
+					int lastParameterIndex = parameters.Count - 1;
+					foreach (var parameter in parameters)
+					{
+						if (parameter.Name is not { } parameterName)
+							throw new InvalidOperationException("Parameter doesn't have a name.");
+						if (parameter.Schema is not { } parameterSchema)
+							throw new InvalidOperationException("Parameter doesn't have a schema.");
+
+						if (parameter.In is (ParameterLocation.Header or ParameterLocation.Cookie))
+							throw new InvalidOperationException("Header and Cookie parameters are not supported yet.");
+
+						var parameterTypeReference = ProcessSchema(namingContext.Push(parameterName), parameterSchema);
+						if (parameterTypeReference.IsTypeBuilder && parameterTypeReference.TypeBuilder is ClassBuilder)
+							throw new InvalidOperationException("Inline type definitions are not supported yet.");
+
+						var parameterBuilder = new ParameterBuilder(parameterName)
+						{
+							Type = parameterTypeReference,
+							Location = parameter.In ?? ParameterLocation.Query,
+							Description = parameter.Description
+						};
+
+						parameterBuilders.Add(parameterBuilder);
+					}
+				}
+
+				// Sort by location (Body, Path, Query) but do not change the order within each group.
+				parameterBuilders.Sort((a, b) => (int)a.Location - (int)b.Location);
+
+				// Detect array parameters eligible for 'params' and move to the end.
+				var queryItems = parameterBuilders.Where(x => x.Location == ParameterLocation.Query).ToList();
+				if (queryItems.Count > 0)
+				{
+					ParameterBuilder? param = null;
+
+					for (int index = 0; index < queryItems.Count; ++index)
+					{
+						if (queryItems[index].Type.TypeBuilder is ArrayBuilder ab)
+						{
+							if (param is not null)
+							{
+								param = null;
+								break;
+							}
+
+							param = queryItems[index];
+						}
+					}
+
+					if (param is not null)
+					{
+						parameterBuilders.Remove(param);
+						parameterBuilders.Add(param);
+						queryItems.Remove(param);
+						queryItems.Add(param);
+						param.IsParams = true;
+					}
+				}
+
+				if (requestBodyTypeReference.IsValid)
+				{
+					parameterBuilders.Insert(0, new ParameterBuilder("request")
+					{
+						Type = requestBodyTypeReference,
+						Location = ParameterLocation.Body
+					});
+				}
+
+				var methodBuilder = new MethodBuilder(methodName)
+				{
+					Area = area,
+					HttpMethod = method,
+					ReturnType = responseBodyTypeReference,
+					Parameters = parameterBuilders.ToArray(),
+					PathParts = pathParts,
+					QueryItems = queryItems.ToArray(),
+					JsonName = operationId,
+					Description = operation.Description,
+				};
+
+				_generatedMethods.Add(methodBuilder);
+			}
+		}
+
+		ResolveTypeReferences();
+		ResolveDefinitionBaseClass();
+	}
+
+	private (string, string) ParseOperationIdToMethodName(string summary)
+	{
+		int dotIndex = summary.IndexOf('.');
+		if (dotIndex < 0)
+			throw new ArgumentException("", nameof(summary));
+
+		string area = summary[..dotIndex];
+		string name = summary[(dotIndex + 1)..];
+
+		if (area == "")
+			area = "App";
+
+		return (area, name);
+	}
+
+	private void ResolveTypeReferences()
+	{
+		foreach (var typeBuilder in _generatedTypes.Values)
+			_ = ResolveTypeReference(typeBuilder);
+
+		foreach (var methodBuilder in _generatedMethods)
+		{
+			if (ResolveTypeReference(methodBuilder.ReturnType) is { } returnTypeBuilder)
+				methodBuilder.ReturnType = returnTypeBuilder;
+
+			foreach (var parameterBuilder in methodBuilder.Parameters)
+			{
+				if (ResolveTypeReference(parameterBuilder.Type) is { } parameterTypeBuilder)
+					parameterBuilder.Type = parameterTypeBuilder;
+			}
+		}
+
+		//foreach (var typeBuilder in _generatedTypes.Values)
+		//{
+		//	if (typeBuilder is ClassBuilder classBuilder)
+		//	{
+		//		foreach (var propertyBuilder in classBuilder.Properties)
+		//		{
+		//			if (propertyBuilder.Type.IsJsonPath)
+		//			{
+		//				if (!_generatedTypes.TryGetValue(propertyBuilder.Type.JsonPath, out var propertyTypeBuilder))
+		//					throw new Exception($"Type '{typeBuilder.Name}' has property '{propertyBuilder.Name}' with reference to unknown type '{propertyBuilder.Type.JsonPath}'.");
+
+		//				propertyBuilder.Type = propertyTypeBuilder;
+		//			}
+
+		//			if (propertyBuilder.Type.TypeBuilder is ArrayBuilder propertyArrayBuilder && propertyArrayBuilder.ElementType.IsJsonPath)
+		//			{
+		//				if (!_generatedTypes.TryGetValue(propertyArrayBuilder.ElementType.JsonPath, out var elementTypeBuilder))
+		//					throw new Exception($"Type '{typeBuilder.Name}' has elements with unreferenced type '{propertyArrayBuilder.ElementType.Name}'.");
+
+		//				propertyArrayBuilder.ElementType = elementTypeBuilder;
+		//			}
+
+		//			if (propertyBuilder.Type.TypeBuilder is IDictionaryBuilder propertyDictionaryBuilder)
+		//			{
+		//				if (propertyDictionaryBuilder.KeyType.IsJsonPath)
+		//				{
+		//					if (!_generatedTypes.TryGetValue(propertyDictionaryBuilder.KeyType.JsonPath, out var keyTypeBuilder))
+		//						throw new Exception($"Type '{typeBuilder.Name}' has property '{propertyDictionaryBuilder.KeyType.Name}' with reference to unknown type '{propertyDictionaryBuilder.KeyType.JsonPath}'.");
+
+		//					propertyDictionaryBuilder.KeyType = keyTypeBuilder;
+		//				}
+
+		//				if (propertyDictionaryBuilder.ItemType.TypeBuilder is ArrayBuilder propertyDictionaryItemTypeArrayBuilder && propertyDictionaryItemTypeArrayBuilder.ElementType.IsJsonPath)
+		//				{
+		//					if (!_generatedTypes.TryGetValue(propertyDictionaryItemTypeArrayBuilder.ElementType.JsonPath, out var elementTypeBuilder))
+		//						throw new Exception("{!!}");
+
+		//					propertyDictionaryItemTypeArrayBuilder.ElementType = elementTypeBuilder;
+		//				}
+
+		//				if (propertyDictionaryBuilder.ItemType.IsJsonPath)
+		//				{
+		//					if (!_generatedTypes.TryGetValue(propertyDictionaryBuilder.ItemType.JsonPath, out TypeBuilder? itemTypeBuilder))
+		//						throw new Exception($"Type '{typeBuilder.Name}' has property '{propertyDictionaryBuilder.ItemType.Name}' with reference to unknown type '{propertyDictionaryBuilder.ItemType.JsonPath}'.");
+
+		//					propertyDictionaryBuilder.ItemType = itemTypeBuilder;
+		//				}
+		//			}
+
+		//		}
+		//	}
+
+		//	if (typeBuilder is IDictionaryBuilder dictionaryBuilder)
+		//	{
+		//		if (dictionaryBuilder.KeyType.IsJsonPath)
+		//		{
+		//			if (!_generatedTypes.TryGetValue(dictionaryBuilder.KeyType.JsonPath, out TypeBuilder? keyTypeBuilder))
+		//				throw new Exception($"Type '{typeBuilder.Name}' has property '{dictionaryBuilder.KeyType.Name}' with reference to unknown type '{dictionaryBuilder.KeyType.JsonPath}'.");
+
+		//			dictionaryBuilder.KeyType = keyTypeBuilder;
+		//		}
+
+		//		if (dictionaryBuilder.ItemType.IsJsonPath)
+		//		{
+		//			if (!_generatedTypes.TryGetValue(dictionaryBuilder.ItemType.JsonPath, out TypeBuilder? itemTypeBuilder))
+		//				throw new Exception($"Type '{typeBuilder.Name}' has property '{dictionaryBuilder.ItemType.Name}' with reference to unknown type '{dictionaryBuilder.ItemType.JsonPath}'.");
+
+		//			dictionaryBuilder.ItemType = itemTypeBuilder;
+		//		}
+		//	}
+		//}
+
+		//foreach (var methodBuilder in _generatedMethods)
+		//{
+		//	foreach (var parameterBuilder in methodBuilder.Parameters)
+		//	{
+		//		if (parameterBuilder.Type.IsJsonPath)
+		//		{
+		//			if (!_generatedTypes.TryGetValue(parameterBuilder.Type.JsonPath, out var parameterTypeBuilder))
+		//				throw new Exception("{!!}");
+
+		//			parameterBuilder.Type = parameterTypeBuilder;
+		//		}
+
+		//		if (parameterBuilder.Type.TypeBuilder is ArrayBuilder parameterArrayBuilder && parameterArrayBuilder.ElementType.IsJsonPath)
+		//		{
+		//			if (!_generatedTypes.TryGetValue(parameterArrayBuilder.ElementType.JsonPath, out var parameterTypeBuilder))
+		//				throw new Exception("{!!}");
+
+		//			parameterArrayBuilder.ElementType = parameterTypeBuilder;
+		//		}
+
+		//		// no dictionary parameters
+		//	}
+
+		//	if (methodBuilder.ReturnType.IsJsonPath)
+		//	{
+		//		if (!_generatedTypes.TryGetValue(methodBuilder.ReturnType.JsonPath, out var returnTypeBuilder))
+		//			throw new Exception("{!!}");
+
+		//		methodBuilder.ReturnType = returnTypeBuilder;
+		//	}
+		//	if (methodBuilder.ReturnType.TypeBuilder is ArrayBuilder returnTypeArrayBuilder &&
+		//		returnTypeArrayBuilder.ElementType.IsJsonPath)
+		//	{
+		//		if (!_generatedTypes.TryGetValue(returnTypeArrayBuilder.ElementType.JsonPath, out var returnTypeElementTypeBuilder))
+		//			throw new Exception("{!!}");
+
+		//		returnTypeArrayBuilder.ElementType = returnTypeElementTypeBuilder;
+		//	}
+		//	if (methodBuilder.ReturnType.TypeBuilder is IDictionaryBuilder returnTypeDictionaryBuilder)
+		//	{
+		//		if (returnTypeDictionaryBuilder.KeyType.IsJsonPath)
+		//		{
+		//			if (!_generatedTypes.TryGetValue(returnTypeDictionaryBuilder.KeyType.JsonPath, out TypeBuilder? keyTypeBuilder))
+		//				throw new Exception($"Type '{methodBuilder.ReturnType.Name}' has property '{returnTypeDictionaryBuilder.KeyType.Name}' with reference to unknown type '{returnTypeDictionaryBuilder.KeyType.JsonPath}'.");
+
+		//			returnTypeDictionaryBuilder.KeyType = keyTypeBuilder;
+		//		}
+
+		//		if (returnTypeDictionaryBuilder.ItemType.IsJsonPath)
+		//		{
+		//			if (!_generatedTypes.TryGetValue(returnTypeDictionaryBuilder.ItemType.JsonPath, out TypeBuilder? itemTypeBuilder))
+		//				throw new Exception($"Type '{methodBuilder.ReturnType.Name}' has property '{returnTypeDictionaryBuilder.ItemType.Name}' with reference to unknown type '{returnTypeDictionaryBuilder.ItemType.JsonPath}'.");
+
+		//			returnTypeDictionaryBuilder.ItemType = itemTypeBuilder;
+		//		}
+		//	}
+		//}
+	}
+
+	private TypeBuilder? ResolveTypeReference(TypeReference typeReference)
+	{
+		if (typeReference.IsJsonPath)
+		{
+			if (!_generatedTypes.TryGetValue(typeReference.JsonPath, out var typeBuilder))
+				throw new Exception("{!!}");
+
+			return typeBuilder;
+		}
+
+		if (typeReference.TypeBuilder is ClassBuilder classBuilder)
+		{
+			foreach (var propertyBuilder in classBuilder.Properties)
+			{
+				if (ResolveTypeReference(propertyBuilder.Type) is { } propertyTypeBuilder)
+					propertyBuilder.Type = propertyTypeBuilder;
+			}
+		}
+
+		if (typeReference.TypeBuilder is ArrayBuilder arrayBuilder)
+		{
+			if (ResolveTypeReference(arrayBuilder.ElementType) is { } elementTypeBuilder)
+				arrayBuilder.ElementType = elementTypeBuilder;
+		}
+
+		if (typeReference.TypeBuilder is IDictionaryBuilder dictionaryBuilder)
+		{
+			if (ResolveTypeReference(dictionaryBuilder.KeyType) is { } keyTypeBuilder)
+				dictionaryBuilder.KeyType = keyTypeBuilder;
+
+			if (ResolveTypeReference(dictionaryBuilder.ItemType) is { } itemTypeBuilder)
+				dictionaryBuilder.ItemType = itemTypeBuilder;
+		}
+
+		return null;
+	}
+
+	private void ResolveDefinitionBaseClass()
+	{
+		string destinyDefinitionSchemaPath = TypeReference.ComponentsSchemasRootPath + "Destiny.Definitions.DestinyDefinition";
+
+		foreach (var (schemaPath, typeBuilder) in _generatedTypes)
+		{
+			if (schemaPath == destinyDefinitionSchemaPath)
+				continue;
+
+			if (typeBuilder is ClassBuilder classBuilder)
+			{
+				var properties = classBuilder.Properties;
+
+				var hashProperty = properties.FirstOrDefault(p => p.Type.Type == typeof(uint) && p.Name == "Hash");
+				var indexProperty = properties.FirstOrDefault(p => p.Type.Type == typeof(int) && p.Name == "Index");
+				var redactedProperty = properties.FirstOrDefault(p => p.Type.Type == typeof(bool) && p.Name == "Redacted");
+
+				if (hashProperty is not null && indexProperty is not null && redactedProperty is not null)
+				{
+					classBuilder.Properties = properties.Except([hashProperty, indexProperty, redactedProperty]).ToArray();
+					classBuilder.BaseType = TypeReference.ComponentsSchemasRootPath + "Destiny.Definitions.DestinyDefinition";
+				}
+			}
+		}
+	}
+
+	private TypeReference ProcessSchema(NamingContext namingContext, IOpenApiSchema iSchema)
+	{
+		TypeReference typeReference = default;
+
+		if (iSchema is OpenApiSchema schema)
+		{
+			var type = schema.Type & ~JsonSchemaType.Null;
+
+			typeReference = type switch
+			{
+				JsonSchemaType.Boolean => ProcessBoolean(namingContext, schema),
+				JsonSchemaType.Integer => ProcessInteger(namingContext, schema),
+				JsonSchemaType.Number => ProcessNumber(namingContext, schema),
+				JsonSchemaType.String => ProcessString(namingContext, schema),
+				JsonSchemaType.Object => ProcessObject(namingContext, schema),
+				JsonSchemaType.Array => ProcessArray(namingContext, schema),
+				_ => default(TypeReference)
+			};
+		}
+		else if (iSchema is OpenApiSchemaReference schemaReference)
+		{
+			if (schemaReference.Reference.ReferenceV3 is { } schemaRef)
+				typeReference = schemaRef;
+		}
+
+		if (typeReference.TypeBuilder is { } typeBuilder && typeBuilder is not (ArrayBuilder or DictionaryBuilder))
+			_generatedTypes.Add(TypeReference.ComponentsSchemasRootPath + namingContext.SchemaName, typeBuilder);
+
+		return typeReference;
+	}
+
+	private TypeReference ProcessBoolean(NamingContext namingContext, OpenApiSchema schema)
+	{
+		return typeof(bool);
+	}
+
+	private TypeReference ProcessInteger(NamingContext namingContext, OpenApiSchema schema)
+	{
+		TypeReference typeReference = default;
+		if (schema.Enum is not null)
+			typeReference = ProcessEnumInteger(namingContext, schema);
+
+		if (typeReference.IsValid)
+			return typeReference;
+
+		if (schema.Extensions?.TryGetValue("x-enum-reference", out var extEnumReference) is true &&
+			extEnumReference is JsonNodeExtension extJsonNodeEnumReference)
+		{
+			var refNode = extJsonNodeEnumReference.Node["$ref"];
+			if (refNode?.GetValueKind() == JsonValueKind.String)
+				return refNode.ToString();
+		}
+
+		return ProcessPlainInteger(namingContext, schema);
+	}
+
+	private TypeReference ProcessEnumInteger(NamingContext namingContext, OpenApiSchema schema)
+	{
+		if (schema.Extensions?.TryGetValue("x-enum-values", out var extEnumValues) is not true ||
+			extEnumValues is not JsonNodeExtension { Node: JsonArray extEnumValuesNode })
+		{
+			return default;
+		}
+
+		var underlyingTypeReference = ProcessPlainInteger(new(), schema);
+		if (!underlyingTypeReference.IsType)
+			throw new InvalidOperationException("Enum's base type is not specified as a supported integer type.");
+		Type underlyingType = underlyingTypeReference.Type;
+
+		bool isFlags = schema.Extensions?.TryGetValue("x-enum-is-bitmask", out var extEnumIsBitmask) is true &&
+			extEnumIsBitmask is JsonNodeExtension { Node: { } extEnumIsBitmaskNode } &&
+			extEnumIsBitmaskNode.GetValueKind() == JsonValueKind.True;
+
+		List<EnumFieldBuilder> fieldBuilders = [];
+		foreach (JsonNode memberNode in extEnumValuesNode.WhereNotNull())
+		{
+			var numericValue = memberNode["numericValue"];
+
+			// Changed from String to Number at some point.  Accounting for both.
+			string value = numericValue?.GetValueKind() switch
+			{
+				JsonValueKind.Number => numericValue.GetValue<int>().ToString(),
+				JsonValueKind.String => numericValue.GetValue<string>(),
+				_ => throw new InvalidOperationException("Cannot use enum numericValue that is not a Number or String.")
+			};
+			string identifier = (string?)memberNode["identifier"] ?? $"_{value}";
+			string? description = (string?)memberNode["description"];
+
+			EnumFieldBuilder fieldBuilder = new EnumFieldBuilder(identifier)
+			{
+				NumericValue = value,
+				Description = description
+			};
+
+			fieldBuilders.Add(fieldBuilder);
+		}
+
+		return new EnumBuilder(namingContext.TypeName, underlyingType, isFlags, fieldBuilders)
+		{
+			Namespace = namingContext.Namespace
+		};
+	}
+
+	private TypeReference ProcessPlainInteger(NamingContext namingContext, OpenApiSchema schema)
+	{
+		// These are all the formats used by this API, not an exhaustive list.
+		return schema.Format switch
+		{
+			"int64" => typeof(long),
+			"int32" => typeof(int),
+			"int16" => typeof(short),
+			"uint32" => typeof(uint),
+			"byte" => typeof(byte),
+			_ => typeof(int)
+		};
+	}
+
+	private TypeReference ProcessNumber(NamingContext namingContext, OpenApiSchema schema)
+	{
+		return schema.Format switch
+		{
+			"double" => typeof(double),
+			"float" => typeof(float),
+			_ => typeof(decimal)
+		};
+	}
+
+	private TypeReference ProcessString(NamingContext namingContext, OpenApiSchema schema)
+	{
+		return schema.Format switch
+		{
+			// The DestinyColor type incorrectly uses the "string" type with the "byte" format.  That
+			// combination indicates a string containing Base64-encoded bytes.  DestinyColor's
+			// properties are numbers which are expected to be only 8-bit in size.  They should have
+			// been defined as "integer" with the non-standard "byte" (or "uint8") format in keeping
+			// with the pattern (non-standard "int16" and "uint32" are also used with the "integer"
+			// type in this spec).
+			// JSON.NET supports deserializig number valeus to string properties so the discrepancy
+			// didn't need to be handled specially.
+			"byte" when namingContext.NameParts[0] == "DestinyColor" => typeof(byte),
+
+			"date-time" => typeof(DateTime),
+			_ => typeof(string)
+		};
+	}
+
+	private TypeReference ProcessObject(NamingContext namingContext, OpenApiSchema schema)
+	{
+		if (schema.AllOf is { Count: > 0 })
+		{
+			if (schema.AllOf.Count > 1)
+				throw new Exception("'AllOf' with more than one schema is not supported.");
+
+			return ProcessSchema(namingContext, schema.AllOf[0]);
+		}
+
+		List<PropertyBuilder> propertyBuilders = [];
+		if (schema.Properties is { Count: > 0 } properties)
+		{
+			foreach (var (originalPropertyName, propertyISchema) in properties)
+			{
+				string propertyName = ConvertIdentifierToPascalCase(originalPropertyName);
+				var propertyTypeReference = ProcessSchema(namingContext.Push(propertyName), propertyISchema);
+
+				var propertyBuilder = new PropertyBuilder(propertyName)
+				{
+					Type = propertyTypeReference,
+					IsNullable = (propertyISchema.Type & JsonSchemaType.Null) != 0,
+					Description = propertyISchema.Description,
+					JsonName = originalPropertyName
+				};
+
+				propertyBuilders.Add(propertyBuilder);
+			}
+		}
+
+		TypeReference keyTypeReference = default;
+		if (schema.Extensions?.TryGetValue("x-dictionary-key", out var extDictionaryKey) is true &&
+			extDictionaryKey is JsonNodeExtension extJsonNodeDictionaryKey)
+		{
+			IOpenApiSchema? keyISchema = ReadExtensionAsSchema(extJsonNodeDictionaryKey);
+			if (keyISchema is not null)
+				keyTypeReference = ProcessSchema(namingContext.Push("$key"), keyISchema);
+		}
+
+		TypeReference itemTypeReference = default;
+		if (schema.AdditionalProperties is { } additionalProperties)
+		{
+			var additionalPropertiesNamingContext = namingContext.Push("$value");
+			itemTypeReference = ProcessSchema(additionalPropertiesNamingContext, additionalProperties);
+		}
+
+		if (itemTypeReference.IsValid)
+		{
+			if (!keyTypeReference.IsValid)
+				keyTypeReference = typeof(string);
+
+			if (propertyBuilders.Count > 0)
+			{
+				return new HybridDictionaryBuilder(namingContext.TypeName, propertyBuilders)
+				{
+					Namespace = namingContext.Namespace,
+					JsonName = namingContext.SchemaName,
+					Description = schema.Description,
+					KeyType = keyTypeReference,
+					ItemType = itemTypeReference
+				};
+			}
+
+			return new DictionaryBuilder()
+			{
+				KeyType = keyTypeReference,
+				ItemType = itemTypeReference
+			};
+		}
+
+		if (propertyBuilders.Count == 0)
+		{
+			if (namingContext.Depth == 1)
+			{
+				return new HybridDictionaryBuilder(namingContext.TypeName, [])
+				{
+					KeyType = typeof(string),
+					ItemType = typeof(JsonNode)
+				};
+			}
+
+			return typeof(JsonNode);
+		}
+
+		return new ClassBuilder(namingContext.TypeName, propertyBuilders)
+		{
+			Namespace = namingContext.Namespace,
+			JsonName = namingContext.SchemaName,
+			Description = schema.Description
+		};
+	}
+
+	private TypeReference ProcessArray(NamingContext namingContext, OpenApiSchema schema)
+	{
+		TypeReference elementTypeReference = default;
+
+		if (schema.Items is { } items)
+			elementTypeReference = ProcessSchema(namingContext.Push("[...]"), items);
+
+		if (!elementTypeReference.IsValid)
+			elementTypeReference = typeof(JsonNode);
+
+		return new ArrayBuilder($"{elementTypeReference}[]")
+		{
+			Namespace = namingContext.Namespace,
+			Description = schema.Description,
+			ElementType = elementTypeReference
+		};
+	}
+
+	private IOpenApiSchema? ReadExtensionAsSchema(JsonNodeExtension extension)
+	{
+		OpenApiJsonReader jsonReader = new OpenApiJsonReader();
+
+		if (extension.Node["$ref"] is not null)
+			return jsonReader.ReadFragment<OpenApiSchemaReference>(extension.Node, OpenApiSpecVersion.OpenApi3_1, _document, out _);
+
+		return jsonReader.ReadFragment<OpenApiSchema>(extension.Node, OpenApiSpecVersion.OpenApi3_1, _document, out _);
+	}
+
+	public void GenerateEntities(bool writeFiles)
+	{
 		var fileBuilders = (
 			from typeBuilder in _generatedTypes.Select(x => x.Value)
 			select new FileBuilder()
@@ -82,441 +689,12 @@ public class CodeGenerator
 			WriteEntityFiles(fileBuilders);
 	}
 
-	private void ResolveJsonPathTypeReferences()
-	{
-		List<(string, TypeBuilder)> fallbackTypes = [];
-
-		foreach (var typeBuilder in _generatedTypes.Values)
-		{
-			if (typeBuilder is ClassBuilder classBuilder)
-			{
-				foreach (var propertyBuilder in classBuilder.Properties)
-				{
-					if (propertyBuilder.Type.IsJsonPath)
-					{
-						if (!_generatedTypes.TryGetValue(propertyBuilder.Type.JsonPath, out TypeBuilder? newTypeBuilder))
-							throw new Exception($"Type '{typeBuilder.Name}' has property '{propertyBuilder.Name}' with reference to unknown type '{propertyBuilder.Type.JsonPath}'.");
-
-						propertyBuilder.Type = newTypeBuilder;
-					}
-					else if (propertyBuilder.Type.IsTypeBuilder)
-					{
-						if (propertyBuilder.Type.TypeBuilder is NullableEnumBuilder nullableEnumBuilder)
-						{
-							if (nullableEnumBuilder.EnumBuilder is AnonymousEnumBuilder anonEnumBuilder)
-							{
-								EnumBuilder enumBuilder = FindMatchingEnumBuilder(anonEnumBuilder);
-								if (enumBuilder is null)
-								{
-									enumBuilder = new EnumBuilder(propertyBuilder.Name, anonEnumBuilder.UnderlyingType, anonEnumBuilder.IsFlags, anonEnumBuilder.Fields)
-									{
-										JsonName = propertyBuilder.JsonName,
-										Description = nullableEnumBuilder.Description,
-										Namespace = "",
-									};
-
-									fallbackTypes.Add((TypeReference.ComponentsSchemasRootPath + enumBuilder.Name, enumBuilder));
-								}
-								propertyBuilder.Type = new NullableEnumBuilder(enumBuilder);
-							}
-							else
-							{
-								// OOPS!
-							}
-						}
-						else if (typeBuilder is AnonymousEnumBuilder anonEnumBuilder)
-						{
-							EnumBuilder enumBuilder = FindMatchingEnumBuilder(anonEnumBuilder);
-							if (enumBuilder is null)
-							{
-								enumBuilder = new EnumBuilder(propertyBuilder.Name, anonEnumBuilder.UnderlyingType, anonEnumBuilder.IsFlags, anonEnumBuilder.Fields)
-								{
-									JsonName = propertyBuilder.JsonName,
-									Description = typeBuilder.Description,
-									Namespace = "",
-								};
-
-								fallbackTypes.Add((TypeReference.ComponentsSchemasRootPath + enumBuilder.Name, enumBuilder));
-							}
-							propertyBuilder.Type = enumBuilder;
-						}
-						else
-						{
-							// OOPS!
-						}
-					}
-					else
-					{
-						// OOPS!
-					}
-				}
-
-				if (typeBuilder is DictionaryBuilder dictionaryBuilder)
-				{
-					if (dictionaryBuilder.KeyType.IsJsonPath)
-					{
-						if (!_generatedTypes.TryGetValue(dictionaryBuilder.KeyType.JsonPath, out TypeBuilder? newTypeBuilder))
-							throw new Exception($"Type '{typeBuilder.Name}' has property '{dictionaryBuilder.KeyType.Name}' with reference to unknown type '{dictionaryBuilder.KeyType.JsonPath}'.");
-
-						dictionaryBuilder.KeyType = newTypeBuilder;
-					}
-					else if (typeBuilder is AnonymousEnumBuilder anonEnumBuilder)
-					{
-					}
-
-					if (dictionaryBuilder.ItemType.IsJsonPath)
-					{
-						if (!_generatedTypes.TryGetValue(dictionaryBuilder.ItemType.JsonPath, out TypeBuilder? newTypeBuilder))
-							throw new Exception($"Type '{typeBuilder.Name}' has property '{dictionaryBuilder.ItemType.Name}' with reference to unknown type '{dictionaryBuilder.ItemType.JsonPath}'.");
-
-						dictionaryBuilder.ItemType = newTypeBuilder;
-					}
-					else if (typeBuilder is AnonymousEnumBuilder anonEnumBuilder)
-					{
-					}
-				}
-			}
-			else if (typeBuilder is ArrayBuilder arrayBuilder)
-			{
-				if (arrayBuilder.ElementType.IsJsonPath)
-				{
-					if (!_generatedTypes.TryGetValue(arrayBuilder.ElementType.JsonPath, out TypeBuilder? newTypeBuilder))
-						throw new Exception($"Type '{typeBuilder.Name}' has property '{arrayBuilder.ElementType.Name}' with reference to unknown type '{arrayBuilder.ElementType.JsonPath}'.");
-
-					arrayBuilder.ElementType = newTypeBuilder;
-				}
-			}
-		}
-
-		foreach (var (name, builder) in fallbackTypes)
-			_generatedTypes.Add(name, builder);
-	}
-
-	private void ResolveDefinitionBaseClass()
-	{
-		foreach (var (typeName, typeBuilder) in _generatedTypes)
-		{
-			if (typeName == TypeReference.ComponentsSchemasRootPath + "Destiny.Definitions.DestinyDefinition")
-				continue;
-
-			if (typeBuilder is ClassBuilder classBuilder)
-			{
-				var properties = classBuilder.Properties;
-
-				var hashProperty = properties.Where(p => p.Type.Type == typeof(uint) && p.Name == "Hash").FirstOrDefault();
-				var indexProperty = properties.Where(p => p.Type.Type == typeof(int) && p.Name == "Index").FirstOrDefault();
-				var redactedProperty = properties.Where(p => p.Type.Type == typeof(bool) && p.Name == "Redacted").FirstOrDefault();
-
-				if (hashProperty is not null && indexProperty is not null && redactedProperty is not null)
-				{
-					properties.Remove(hashProperty);
-					properties.Remove(indexProperty);
-					properties.Remove(redactedProperty);
-					classBuilder.BaseType = TypeReference.ComponentsSchemasRootPath + "Destiny.Definitions.DestinyDefinition";
-				}
-			}
-		}
-	}
-
-	private EnumBuilder FindMatchingEnumBuilder(AnonymousEnumBuilder anonEnumBuilder)
-	{
-		// BANG: It will be assigned before returning or else an exception will be thrown.
-		EnumBuilder enumBuilder = null!;
-
-		foreach (var realEnumBuilder in _generatedTypes.Values.OfExactType<EnumBuilder>())
-		{
-			if (anonEnumBuilder.Fields.Count != realEnumBuilder.Fields.Count)
-				continue;
-
-			if (anonEnumBuilder.IsFlags != realEnumBuilder.IsFlags)
-				continue;
-
-			var pairs = anonEnumBuilder.Fields.OrderBy(f => f.Name).Zip(realEnumBuilder.Fields.OrderBy(f => f.Name), (a, b) => new Tuple<EnumFieldBuilder, EnumFieldBuilder>(a, b));
-
-			if (!pairs.All(x => x.Item1.Name == x.Item2.Name && x.Item1.NumericValue == x.Item2.NumericValue))
-				continue;
-
-			if (enumBuilder is not null)
-				throw new Exception("Two enums found.");
-
-			enumBuilder = realEnumBuilder;
-		}
-
-		return enumBuilder;
-	}
-
-	public void WriteEntityFiles(IEnumerable<FileBuilder> fileBuilders)
-	{
-		foreach (var fileBuilder in fileBuilders)
-		{
-			string directory = Path.Combine(Path.Combine(Constants.EntitiesProjectRoot, "Generated_"), Path.Combine(fileBuilder.FolderPaths));
-			if (!Directory.Exists(directory))
-				Directory.CreateDirectory(directory);
-
-			string fullFilePath = Path.Combine(directory, fileBuilder.FileName);
-
-			using (FileStream stream = File.Open(fullFilePath, FileMode.Create, FileAccess.Write, FileShare.None))
-			using (TextWriter writer = new StreamWriter(stream, Encoding.UTF8))
-			{
-				fileBuilder.Write(writer);
-			}
-		}
-	}
-
-	public EnumBuilder ProcessEnumType(OpenApiSchema jsonType, string @namespace, string jsonTypeName, string typeName, string typeDescription)
-	{
-		string jsonFormat = jsonType.Format;
-
-		bool isFlags = jsonType.Extensions.TryGetValue("x-enum-is-bitmask", out var isFlagsTemp) && isFlagsTemp is OpenApiBoolean isFlagsBoolean && isFlagsBoolean.Value;
-
-		var fields = ProcessEnumFields(jsonType);
-
-		return new EnumBuilder(typeName, GetEnumUnderlyingType(jsonFormat), isFlags, fields)
-		{
-			Namespace = @namespace,
-			JsonName = jsonTypeName,
-			Description = typeDescription
-		};
-	}
-
-	private IEnumerable<EnumFieldBuilder> ProcessEnumFields(OpenApiSchema jsonType)
-	{
-		var jsonEnumValues = (OpenApiArray)jsonType.Extensions["x-enum-values"];
-
-		List<EnumFieldBuilder> fieldBuilders = [];
-		foreach (OpenApiObject jsonEnumValue in jsonEnumValues.OfType<OpenApiObject>())
-		{
-			var jsonIdentifier = (OpenApiString)jsonEnumValue["identifier"];
-			var jsonNumericValue = jsonEnumValue["numericValue"];
-			jsonEnumValue.TryGetValue("description", out var jsonMemberDescription);
-
-			var enumFieldBuilder = new EnumFieldBuilder(jsonIdentifier.Value);
-			enumFieldBuilder.JsonName = jsonIdentifier.Value;
-
-			if (jsonNumericValue is OpenApiLong longValue)
-				enumFieldBuilder.NumericValue = longValue.Value.ToString();
-			if (jsonNumericValue is OpenApiInteger integerValue)
-				enumFieldBuilder.NumericValue = integerValue.Value.ToString();
-			if (jsonNumericValue is OpenApiByte byteValue)
-				enumFieldBuilder.NumericValue = byteValue.Value.ToString() ?? "";
-			if (jsonNumericValue is OpenApiString stringValue)
-				enumFieldBuilder.NumericValue = stringValue.Value;
-
-			if (jsonMemberDescription is not null)
-				enumFieldBuilder.Description = ((OpenApiString)jsonMemberDescription).Value;
-
-			fieldBuilders.Add(enumFieldBuilder);
-		}
-
-		return fieldBuilders;
-	}
-
-	public DictionaryBuilder ProcessDictionaryType(OpenApiSchema jsonTypeProperty, OpenApiSchema dictionaryKey, OpenApiSchema dictionaryValue, string @namespace, string jsonTypeName, string typeName, string typeDescription)
-	{
-		ClassBuilder classBuilder = ProcessClassType(jsonTypeProperty, @namespace, jsonTypeName, typeName, typeDescription);
-
-		DictionaryBuilder dictionaryBuilder = new DictionaryBuilder(typeName);
-		dictionaryBuilder.Namespace = @namespace;
-		dictionaryBuilder.JsonName = jsonTypeName;
-		dictionaryBuilder.Description = typeDescription;
-
-		dictionaryBuilder.KeyType = ProcessPropertyType(dictionaryKey);
-		dictionaryBuilder.ItemType = ProcessPropertyType(dictionaryValue);
-
-		foreach (var property in classBuilder.Properties)
-			dictionaryBuilder.Properties.Add(property);
-
-		return dictionaryBuilder;
-	}
-
-	public ClassBuilder ProcessClassType(OpenApiSchema jsonTypeProperty, string @namespace, string jsonTypeName, string typeName, string typeDescription)
-	{
-		ClassBuilder classBuilder = new ClassBuilder(typeName);
-		classBuilder.Namespace = @namespace;
-		classBuilder.JsonName = jsonTypeName;
-		classBuilder.Description = typeDescription;
-
-		var jsonProperties = jsonTypeProperty.Properties;
-
-		foreach (var jsonProperty in jsonProperties)
-		{
-			PropertyBuilder propertyBuilder = new PropertyBuilder(ConvertIdentifierToPascalCase(jsonProperty.Key));
-			propertyBuilder.JsonName = jsonProperty.Key;
-
-			propertyBuilder.Type = ProcessPropertyType(jsonProperty.Value);
-
-			if (propertyBuilder.Type.IsValid)
-				classBuilder.Properties.Add(propertyBuilder);
-		}
-
-		return classBuilder;
-	}
-
-	public TypeReference ProcessPropertyType(OpenApiSchema jsonPropertyValue)
-	{
-		string? jsonDollarRef = jsonPropertyValue.Reference?.ReferenceV3;
-		if (jsonDollarRef is not null)
-			return new TypeReference(jsonDollarRef);
-		string jsonType = jsonPropertyValue.Type;
-		string jsonFormat = jsonPropertyValue.Format;
-		bool jsonNullable = jsonPropertyValue.Nullable;
-		jsonPropertyValue.Extensions.TryGetValue("x-enum-reference", out var enumReferenceTemp);
-
-		if (jsonType == "boolean")
-			return jsonNullable ? typeof(bool?) : typeof(bool);
-
-		if (jsonType == "integer")
-		{
-			if (jsonPropertyValue.Enum is { Count: > 0 })
-			{
-				var fields = ProcessEnumFields(jsonPropertyValue);
-
-				AnonymousEnumBuilder enumBuilder = new AnonymousEnumBuilder(GetEnumUnderlyingType(jsonFormat), false, fields);
-
-				if (jsonNullable)
-					return new NullableEnumBuilder(enumBuilder);
-
-				return enumBuilder;
-			}
-
-			if (enumReferenceTemp is OpenApiObject enumReference)
-			{
-				jsonDollarRef = ((OpenApiString)enumReference["$ref"]).Value;
-				return new TypeReference(jsonDollarRef);
-			}
-
-			switch (jsonFormat)
-			{
-				case "byte":
-					return jsonNullable ? typeof(byte?) : typeof(byte);
-				case "sbyte":
-					return jsonNullable ? typeof(sbyte?) : typeof(sbyte);
-				case "int16":
-					return jsonNullable ? typeof(short?) : typeof(short);
-				case "uint16":
-					return jsonNullable ? typeof(ushort?) : typeof(ushort);
-				case "int32":
-					return jsonNullable ? typeof(int?) : typeof(int);
-				case "uint32":
-					return jsonNullable ? typeof(uint?) : typeof(uint);
-				case "int64":
-					return jsonNullable ? typeof(long?) : typeof(long);
-				case "uint64":
-					return jsonNullable ? typeof(ulong?) : typeof(ulong);
-			}
-		}
-		else if (jsonType == "number")
-		{
-			if (jsonFormat == "float")
-				return jsonNullable ? typeof(decimal?) : typeof(decimal);  //return jsonNullable ? typeof(float?) : typeof(float);
-			else if (jsonFormat == "double")
-				return jsonNullable ? typeof(decimal?) : typeof(decimal);  //return jsonNullable ? typeof(double?) : typeof(double);
-			else //if (jsonFormat == "decimal")
-				return jsonNullable ? typeof(decimal?) : typeof(decimal);
-		}
-		else if (jsonType == "string")
-		{
-			if (jsonFormat == "date-time")
-				return jsonNullable ? typeof(DateTime?) : typeof(DateTime);
-			else if (jsonFormat == "byte")
-				return jsonNullable ? typeof(byte?) : typeof(byte);
-			else
-				return typeof(string);
-		}
-		else if (jsonType == "object")
-		{
-			if (jsonPropertyValue.Extensions.TryGetValue("x-dictionary-key", out var dictionaryKeyTemp))
-			{
-				var dictionaryKey = TranslateDictionaryKeyExtensionToSchema(dictionaryKeyTemp);
-				var dictionaryValue = jsonPropertyValue.AdditionalProperties;
-
-				return new DictionaryBuilder("<undefined>")
-				{
-					KeyType = ProcessPropertyType(dictionaryKey),
-					ItemType = ProcessPropertyType(dictionaryValue)
-				};
-			}
-
-			var allOf = jsonPropertyValue.AllOf;
-			if (allOf is { Count: > 0 })
-				return ProcessPropertyType(allOf[0]);
-
-			return default;
-		}
-		else if (jsonType == "array")
-		{
-			var arrayElementType = ProcessPropertyType(jsonPropertyValue.Items);
-
-			return new ArrayBuilder(arrayElementType.Name + "[]")
-			{
-				ElementType = arrayElementType
-			};
-		}
-
-		return default;
-	}
-
-	private OpenApiSchema TranslateDictionaryKeyExtensionToSchema(IOpenApiExtension extension)
-	{
-		// The value of "x-dictionary-key" is a type reference, which will have a "type" property
-		// and possibly properties like "format" or "enum" depending on the type.
-
-		// This method serializes the object from the Extensions property and deserializes it as an
-		// OpenApiSchema object.
-
-		using (StringWriter stringWriter = new StringWriter())
-		{
-			extension.Write(new OpenApiJsonWriter(stringWriter), OpenApiSpecVersion.OpenApi3_0);
-
-			using (StringReader stringReader = new StringReader(stringWriter.GetStringBuilder().ToString()))
-			{
-				return new OpenApiStringReader().ReadFragment<OpenApiSchema>(stringWriter.GetStringBuilder().ToString(), OpenApiSpecVersion.OpenApi3_0, out var diagnostics);
-			}
-		}
-	}
-
 	public void GenerateClient(bool writeFiles)
 	{
-		List<MethodBuilder> methodBuilders = [];
-
-		foreach (var jsonPathProperty in _openapi.Paths)
-		{
-			string path = jsonPathProperty.Key;
-			string summary = jsonPathProperty.Value.Summary;
-			string description = jsonPathProperty.Value.Description;
-
-			jsonPathProperty.Value.Operations.TryGetValue(OperationType.Get, out var get);
-			jsonPathProperty.Value.Operations.TryGetValue(OperationType.Post, out var post);
-
-			MethodBuilder? methodBuilder = null;
-
-			if (get is not null)
-			{
-				string operationId = get.OperationId;
-				var (area, name) = ParseOperationIdToMethodName(operationId);
-
-				bool isStatsEndpoint = _statsOperations.Contains(operationId);
-
-				methodBuilder = GenerateMethod(_openapi, get, false, isStatsEndpoint, path, area, name, description);
-			}
-			else if (post is not null)
-			{
-				string operationId = post.OperationId;
-				var (area, name) = ParseOperationIdToMethodName(operationId);
-
-				bool isStatsEndpoint = _statsOperations.Contains(operationId);
-
-				methodBuilder = GenerateMethod(_openapi, post, true, isStatsEndpoint, path, area, name, description);
-			}
-
-			if (methodBuilder is not null)
-				methodBuilders.Add(methodBuilder);
-		}
-
 		string @namespace = Constants.RootNamespace + ".Api";
 
 		var interfaceBuilders = (
-			from mb in methodBuilders
+			from mb in _generatedMethods
 			group mb by mb.Area into areas
 			select new InterfaceBuilder($"I{areas.Key}Client")
 			{
@@ -538,6 +716,24 @@ public class CodeGenerator
 			WriteClientFiles(fileBuilders);
 	}
 
+	private void WriteEntityFiles(IEnumerable<FileBuilder> fileBuilders)
+	{
+		foreach (var fileBuilder in fileBuilders/*.Where(fb => fb.Builder is ClassBuilder)*/)
+		{
+			string directory = Path.Combine(Path.Combine(Constants.EntitiesProjectRoot, "Generated_"), Path.Combine(fileBuilder.FolderPaths));
+			if (!Directory.Exists(directory))
+				Directory.CreateDirectory(directory);
+
+			string fullFilePath = Path.Combine(directory, fileBuilder.FileName);
+
+			using (FileStream stream = File.Open(fullFilePath, FileMode.Create, FileAccess.Write, FileShare.None))
+			using (TextWriter writer = new StreamWriter(stream, Encoding.UTF8))
+			{
+				fileBuilder.Write(writer);
+			}
+		}
+	}
+
 	private void WriteClientFiles(IEnumerable<FileBuilder> fileBuilders)
 	{
 		foreach (var fileBuilder in fileBuilders)
@@ -554,185 +750,5 @@ public class CodeGenerator
 				fileBuilder.Write(writer);
 			}
 		}
-	}
-
-	private (string, string) ParseOperationIdToMethodName(string summary)
-	{
-		int dotIndex = summary.IndexOf('.');
-		if (dotIndex < 0)
-			throw new ArgumentException("", nameof(summary));
-
-		string area = summary[..dotIndex];
-		string name = summary[(dotIndex + 1)..];
-
-		if (area == "")
-			area = "App";
-
-		return (area, name);
-	}
-
-	public MethodBuilder GenerateMethod(OpenApiDocument document, OpenApiOperation method, bool isPost, bool isStatsEndpoint, string path, string area, string name, string description)
-	{
-		if (!path.StartsWith('/'))
-			throw new ArgumentException("Path must start and end with a slash.", nameof(path));
-
-		bool includeTrailingSlash = path.EndsWith('/');
-
-		TypeReference returnType = GrokReturnType(document, method.Responses["200"]);
-
-		List<ParameterBuilder> parameterBuilders = (
-			from jsonParameter in method.Parameters
-			select new ParameterBuilder(jsonParameter.Name)
-			{
-				JsonName = jsonParameter.Name,
-				Location = (BuilderParameterLocation?)jsonParameter.In ?? throw new Exception("Null argument location."),
-				Description = jsonParameter.Description,
-				Type = ProcessPropertyType(jsonParameter.Schema),
-			}).ToList();
-
-		foreach (var parameterBuilder in parameterBuilders)
-		{
-			if (parameterBuilder.Type.IsJsonPath)
-			{
-				if (!_generatedTypes.TryGetValue(parameterBuilder.Type.JsonPath, out TypeBuilder? newTypeBuilder))
-					throw new Exception($"Method '{name}' has parameter '{parameterBuilder.Name}' with reference to unknown type '{parameterBuilder.Type.JsonPath}'.");
-
-				parameterBuilder.Type = newTypeBuilder;
-			}
-		}
-
-		// The finalParameterBuilders list orders the path parameters as they're found in the path,
-		// which is not the order they're specified in the JSON, and then appends the remaining
-		// parameters in the order they appear in the JSON.
-		List<ParameterBuilder> finalParameterBuilders = [];
-
-		List<PathSegment> pathSegments = (
-			from ps in path.Split(['/'], StringSplitOptions.RemoveEmptyEntries)
-			select (PathSegment)new ConstantPathSegment() { Value = ps }
-			).ToList();
-
-		for (int index = 0; index < pathSegments.Count; ++index)
-		{
-			PathSegment pathSegment = pathSegments[index];
-
-			string value = ((ConstantPathSegment)pathSegment).Value;
-
-			if (value.StartsWith('{') && value.EndsWith('}'))
-			{
-				string jsonParameterName = value[1..^1];
-				string parameterName = jsonParameterName;
-
-				ParameterBuilder? parameterBuilder = (
-					from p in parameterBuilders
-					where p.Name == parameterName
-					where p.Location == BuilderParameterLocation.Path
-					select p
-					).FirstOrDefault();
-
-				if (parameterBuilder is null)
-					throw new Exception("No parameter found for path segment.");
-
-				pathSegments[index] = new ParameterPathSegment()
-				{
-					Parameter = parameterBuilder
-				};
-
-				finalParameterBuilders.Add(parameterBuilder);
-			}
-		}
-
-		// According to a couple issue discussions, "path" parameters that are not in braces in the
-		// path are actually "query" parameters.  Since "cookie" and "header" aren't used, we can
-		// determine "query" parameters by exclusion.  Trying to validate that every parameter
-		// identified as path is in the path is not possible.
-
-		List<ParameterBuilder> queryItems = (
-			from p in parameterBuilders
-			where !pathSegments.OfType<ParameterPathSegment>().Any(ps => ps.Parameter.Name == p.Name)
-			select p
-			).ToList();
-
-		foreach (var qi in queryItems)
-			finalParameterBuilders.Add(qi);
-
-		if (finalParameterBuilders.Count > 0)
-		{
-			ParameterBuilder lastParameterBuilder = finalParameterBuilders.Last();
-			var typeReference = lastParameterBuilder.Type;
-			if (typeReference.IsTypeBuilder)
-			{
-				if (typeReference.TypeBuilder is ArrayBuilder arrayBuilder && arrayBuilder.ElementType.JsonPath == TypeReference.ComponentsSchemasRootPath + "Destiny.DestinyComponentType")
-					lastParameterBuilder.IsParams = true;
-			}
-		}
-
-		if (isPost)
-		{
-			if (method.RequestBody is not null)
-			{
-				TypeReference typeReference = ProcessPropertyType(method.RequestBody.Content["application/json"].Schema);
-
-				string requestParameterName = "request";
-				if (typeReference.IsJsonPath && _generatedTypes.TryGetValue(typeReference.JsonPath, out TypeBuilder? tb) && tb is ClassBuilder classBuilder)
-				{
-					requestParameterName = ConvertIdentifierToCamelCase(classBuilder.Name);
-				}
-
-				finalParameterBuilders.Insert(0, new ParameterBuilder(requestParameterName)
-				{
-					JsonName = requestParameterName,
-					Location = BuilderParameterLocation.Body,
-					Type = typeReference
-				});
-			}
-		}
-
-		return new MethodBuilder(name)
-		{
-			JsonName = name,
-			Description = description,
-			Area = area,
-			IsPost = isPost,
-			IsStatsEndpoint = isStatsEndpoint,
-			ReturnType = returnType,
-			Parameters = finalParameterBuilders,
-			PathSegments = pathSegments,
-			IncludeTrailingSlash = includeTrailingSlash,
-			QueryItems = queryItems
-		};
-	}
-
-	private TypeReference GrokReturnType(OpenApiDocument document, OpenApiResponse responseRef)
-	{
-		const string prefixIReadOnlyCollectionOf = "IReadOnlyCollectionOf";
-
-		string responseName = responseRef.Reference.ReferenceV3[TypeReference.ComponentsResponsesRootPath.Length..];
-
-		if (responseName.StartsWith(prefixIReadOnlyCollectionOf))
-		{
-			string typeName = responseName[prefixIReadOnlyCollectionOf.Length..];
-
-			string @namespace = _generatedTypes.Values.Where(v => v.Name == typeName).FirstOrDefault()?.Namespace ?? "";
-			string qualifiedTypeName = @namespace + "." + typeName;
-
-			if (document.Components.Schemas.TryGetValue(qualifiedTypeName, out var schemaType))
-			{
-				return new ArrayBuilder($"{schemaType.Reference.ReferenceV3}[]")
-				{
-					ElementType = schemaType.Reference.ReferenceV3
-				};
-			}
-		}
-
-		OpenApiResponse response = document.Components.Responses[responseName];
-
-		var responseType = response.Content["application/json"].Schema.Properties["Response"];
-
-		TypeReference result = ProcessPropertyType(responseType);
-
-		if (result.IsJsonPath)
-			result = _generatedTypes[result.JsonPath];
-
-		return result;
 	}
 }

@@ -6,6 +6,7 @@ namespace LibraryGenerator;
 
 public static class Program
 {
+	[DebuggerNonUserCode]
 	public static async Task Main(string[] args)
 	{
 		HostApplicationBuilder builder = new HostApplicationBuilder();

@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions.Items;
 
-namespace BungieNet.Destiny.Definitions.Items
+partial class DestinyItemPlugDefinition
 {
-	partial class DestinyItemPlugDefinition
-	{
-		[JsonProperty("actionRewardSiteHash")]
-		public uint ActionRewardSiteHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionRewardSiteHash")]
+	public uint ActionRewardSiteHash { get; set; }
 
-		[JsonProperty("actionRewardItemOverrideHash")]
-		public uint ActionRewardItemOverrideHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("actionRewardItemOverrideHash")]
+	public uint ActionRewardItemOverrideHash { get; set; }
 }

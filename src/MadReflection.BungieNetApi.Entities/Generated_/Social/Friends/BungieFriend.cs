@@ -7,35 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public partial class BungieFriend
 {
-	public partial class BungieFriend
-	{
-		[JsonProperty("lastSeenAsMembershipId")]
-		public long LastSeenAsMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastSeenAsMembershipId")]
+	public long? LastSeenAsMembershipId { get; set; }
 
-		[JsonProperty("lastSeenAsBungieMembershipType")]
-		public BungieMembershipType LastSeenAsBungieMembershipType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastSeenAsBungieMembershipType")]
+	public global::BungieNet.BungieMembershipType LastSeenAsBungieMembershipType { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayName")]
-		public string BungieGlobalDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayName")]
+	public string BungieGlobalDisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayNameCode")]
-		public short? BungieGlobalDisplayNameCode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayNameCode")]
+	public short? BungieGlobalDisplayNameCode { get; set; }
 
-		[JsonProperty("onlineStatus")]
-		public Social.Friends.PresenceStatus OnlineStatus { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("onlineStatus")]
+	public global::BungieNet.Social.Friends.PresenceStatus OnlineStatus { get; set; }
 
-		[JsonProperty("onlineTitle")]
-		public Social.Friends.PresenceOnlineStateFlags OnlineTitle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("onlineTitle")]
+	public global::BungieNet.Social.Friends.PresenceOnlineStateFlags OnlineTitle { get; set; }
 
-		[JsonProperty("relationship")]
-		public Social.Friends.FriendRelationshipState Relationship { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("relationship")]
+	public global::BungieNet.Social.Friends.FriendRelationshipState Relationship { get; set; }
 
-		[JsonProperty("bungieNetUser")]
-		public User.GeneralUser BungieNetUser { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetUser")]
+	public global::BungieNet.User.GeneralUser BungieNetUser { get; set; }
 }

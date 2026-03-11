@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingEntryDestinyItem
 {
-	public partial class TrendingEntryDestinyItem
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 }

@@ -7,41 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public partial class ForumRecruitmentDetail
 {
-	public partial class ForumRecruitmentDetail
-	{
-		[JsonProperty("topicId")]
-		public long TopicId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("topicId")]
+	public long? TopicId { get; set; }
 
-		[JsonProperty("microphoneRequired")]
-		public bool MicrophoneRequired { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("microphoneRequired")]
+	public bool? MicrophoneRequired { get; set; }
 
-		[JsonProperty("intensity")]
-		public Forum.ForumRecruitmentIntensityLabel Intensity { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("intensity")]
+	public global::BungieNet.Forum.ForumRecruitmentIntensityLabel Intensity { get; set; }
 
-		[JsonProperty("tone")]
-		public Forum.ForumRecruitmentToneLabel Tone { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tone")]
+	public global::BungieNet.Forum.ForumRecruitmentToneLabel Tone { get; set; }
 
-		[JsonProperty("approved")]
-		public bool Approved { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("approved")]
+	public bool? Approved { get; set; }
 
-		[JsonProperty("conversationId")]
-		public long? ConversationId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("conversationId")]
+	public long? ConversationId { get; set; }
 
-		[JsonProperty("playerSlotsTotal")]
-		public int PlayerSlotsTotal { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("playerSlotsTotal")]
+	public int? PlayerSlotsTotal { get; set; }
 
-		[JsonProperty("playerSlotsRemaining")]
-		public int PlayerSlotsRemaining { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("playerSlotsRemaining")]
+	public int? PlayerSlotsRemaining { get; set; }
 
-		[JsonProperty("Fireteam")]
-		public User.GeneralUser[] Fireteam { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Fireteam")]
+	public global::BungieNet.User.GeneralUser[] Fireteam { get; set; }
 
-		[JsonProperty("kickedPlayerIds")]
-		public long[] KickedPlayerIds { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("kickedPlayerIds")]
+	public long[] KickedPlayerIds { get; set; }
 }

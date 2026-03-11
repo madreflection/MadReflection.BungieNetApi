@@ -7,77 +7,76 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Common.Models;
 
-namespace BungieNet.Common.Models
+public partial class CoreSettingsConfiguration
 {
-	public partial class CoreSettingsConfiguration
-	{
-		[JsonProperty("environment")]
-		public string Environment { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("environment")]
+	public string Environment { get; set; }
 
-		[JsonProperty("systems")]
-		public System.Collections.Generic.Dictionary<string, Common.Models.CoreSystem> Systems { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("systems")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Common.Models.CoreSystem> Systems { get; set; }
 
-		[JsonProperty("ignoreReasons")]
-		public Common.Models.CoreSetting[] IgnoreReasons { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ignoreReasons")]
+	public global::BungieNet.Common.Models.CoreSetting[] IgnoreReasons { get; set; }
 
-		[JsonProperty("forumCategories")]
-		public Common.Models.CoreSetting[] ForumCategories { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("forumCategories")]
+	public global::BungieNet.Common.Models.CoreSetting[] ForumCategories { get; set; }
 
-		[JsonProperty("groupAvatars")]
-		public Common.Models.CoreSetting[] GroupAvatars { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupAvatars")]
+	public global::BungieNet.Common.Models.CoreSetting[] GroupAvatars { get; set; }
 
-		[JsonProperty("defaultGroupTheme")]
-		public Common.Models.CoreSetting DefaultGroupTheme { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultGroupTheme")]
+	public global::BungieNet.Common.Models.CoreSetting DefaultGroupTheme { get; set; }
 
-		[JsonProperty("destinyMembershipTypes")]
-		public Common.Models.CoreSetting[] DestinyMembershipTypes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyMembershipTypes")]
+	public global::BungieNet.Common.Models.CoreSetting[] DestinyMembershipTypes { get; set; }
 
-		[JsonProperty("recruitmentPlatformTags")]
-		public Common.Models.CoreSetting[] RecruitmentPlatformTags { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("recruitmentPlatformTags")]
+	public global::BungieNet.Common.Models.CoreSetting[] RecruitmentPlatformTags { get; set; }
 
-		[JsonProperty("recruitmentMiscTags")]
-		public Common.Models.CoreSetting[] RecruitmentMiscTags { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("recruitmentMiscTags")]
+	public global::BungieNet.Common.Models.CoreSetting[] RecruitmentMiscTags { get; set; }
 
-		[JsonProperty("recruitmentActivities")]
-		public Common.Models.CoreSetting[] RecruitmentActivities { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("recruitmentActivities")]
+	public global::BungieNet.Common.Models.CoreSetting[] RecruitmentActivities { get; set; }
 
-		[JsonProperty("userContentLocales")]
-		public Common.Models.CoreSetting[] UserContentLocales { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userContentLocales")]
+	public global::BungieNet.Common.Models.CoreSetting[] UserContentLocales { get; set; }
 
-		[JsonProperty("systemContentLocales")]
-		public Common.Models.CoreSetting[] SystemContentLocales { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("systemContentLocales")]
+	public global::BungieNet.Common.Models.CoreSetting[] SystemContentLocales { get; set; }
 
-		[JsonProperty("clanBannerDecals")]
-		public Common.Models.CoreSetting[] ClanBannerDecals { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerDecals")]
+	public global::BungieNet.Common.Models.CoreSetting[] ClanBannerDecals { get; set; }
 
-		[JsonProperty("clanBannerDecalColors")]
-		public Common.Models.CoreSetting[] ClanBannerDecalColors { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerDecalColors")]
+	public global::BungieNet.Common.Models.CoreSetting[] ClanBannerDecalColors { get; set; }
 
-		[JsonProperty("clanBannerGonfalons")]
-		public Common.Models.CoreSetting[] ClanBannerGonfalons { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerGonfalons")]
+	public global::BungieNet.Common.Models.CoreSetting[] ClanBannerGonfalons { get; set; }
 
-		[JsonProperty("clanBannerGonfalonColors")]
-		public Common.Models.CoreSetting[] ClanBannerGonfalonColors { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerGonfalonColors")]
+	public global::BungieNet.Common.Models.CoreSetting[] ClanBannerGonfalonColors { get; set; }
 
-		[JsonProperty("clanBannerGonfalonDetails")]
-		public Common.Models.CoreSetting[] ClanBannerGonfalonDetails { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerGonfalonDetails")]
+	public global::BungieNet.Common.Models.CoreSetting[] ClanBannerGonfalonDetails { get; set; }
 
-		[JsonProperty("clanBannerGonfalonDetailColors")]
-		public Common.Models.CoreSetting[] ClanBannerGonfalonDetailColors { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerGonfalonDetailColors")]
+	public global::BungieNet.Common.Models.CoreSetting[] ClanBannerGonfalonDetailColors { get; set; }
 
-		[JsonProperty("clanBannerStandards")]
-		public Common.Models.CoreSetting[] ClanBannerStandards { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerStandards")]
+	public global::BungieNet.Common.Models.CoreSetting[] ClanBannerStandards { get; set; }
 
-		[JsonProperty("destiny2CoreSettings")]
-		public Common.Models.Destiny2CoreSettings Destiny2CoreSettings { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destiny2CoreSettings")]
+	public global::BungieNet.Common.Models.Destiny2CoreSettings Destiny2CoreSettings { get; set; }
 
-		[JsonProperty("emailSettings")]
-		public User.EmailSettings EmailSettings { get; set; }
+	/// <summary>
+	/// The set of all email subscription/opt-in settings and definitions.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("emailSettings")]
+	public global::BungieNet.User.EmailSettings EmailSettings { get; set; }
 
-		[JsonProperty("fireteamActivities")]
-		public Common.Models.CoreSetting[] FireteamActivities { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("fireteamActivities")]
+	public global::BungieNet.Common.Models.CoreSetting[] FireteamActivities { get; set; }
 }

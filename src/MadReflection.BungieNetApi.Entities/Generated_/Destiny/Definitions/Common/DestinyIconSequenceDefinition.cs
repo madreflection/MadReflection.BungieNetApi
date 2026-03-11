@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Common;
 
-namespace BungieNet.Destiny.Definitions.Common
+public partial class DestinyIconSequenceDefinition
 {
-	public partial class DestinyIconSequenceDefinition
-	{
-		[JsonProperty("frames")]
-		public string[] Frames { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("frames")]
+	public string[] Frames { get; set; }
 }

@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Config;
 
-namespace BungieNet.Config
+public partial class GroupTheme
 {
-	public partial class GroupTheme
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("folder")]
-		public string Folder { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("folder")]
+	public string Folder { get; set; }
 
-		[JsonProperty("description")]
-		public string Description { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 }

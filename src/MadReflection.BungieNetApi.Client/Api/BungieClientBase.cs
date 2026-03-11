@@ -1,272 +1,180 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Json;
+using System.Net.Mime;
 using System.Text;
+using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using Microsoft.Extensions.Options;
 
-namespace BungieNet.Api
+namespace BungieNet.Api;
+
+public abstract class BungieClientBase : IDisposable
 {
-	public abstract class BungieClientBase
+	private static readonly JsonSerializerOptions SerializerOptions = new JsonSerializerOptions()
 	{
-		private static readonly JsonSerializerSettings SerializerSettings = new JsonSerializerSettings() { MaxDepth = 128, Formatting = Formatting.None };
+		MaxDepth = 128,
+		WriteIndented = false,
 
-		private readonly HttpClient _httpClient;
-		private readonly string _apiKey;
-		private string _bearerToken;
+		// e.g. Application has "scope" defined as "integer"/"int64" but returns it as a string.
+		NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+	};
 
-
-		private protected BungieClientBase(IBungieApiKey apiKey)
-		{
-			if (apiKey is null)
-				throw new ArgumentNullException(nameof(apiKey));
-			if (apiKey.Value == "")
-				throw new ArgumentException("API key value cannot be an empty string.", nameof(apiKey) + "." + nameof(apiKey.Value));
-
-			_httpClient = new HttpClient();
-			_apiKey = apiKey.Value;
-		}
+	private bool _disposed;
+	private readonly HttpClient _httpClient;
+	private readonly string _apiKey;
+	private string? _bearerToken;
 
 
-		public void SetBearerToken(string bearerToken)
-		{
-			if (bearerToken is null)
-				throw new ArgumentNullException(nameof(bearerToken));
-			if (string.IsNullOrEmpty(bearerToken))
-				throw new ArgumentException("Bearer token cannot be an empty string.", nameof(bearerToken));
+	private protected BungieClientBase(IBungieApiKey apiKey, IOptions<BungieClientOptions>? options)
+	{
+		ArgumentNullException.ThrowIfNull(apiKey);
+		if (apiKey.Value == "")
+			throw new ArgumentException("API key value cannot be an empty string.", nameof(apiKey) + "." + nameof(apiKey.Value));
 
-			_bearerToken = bearerToken;
-		}
+		_httpClient = new HttpClient();
+		_apiKey = apiKey.Value;
 
-		public void ClearBearerToken()
-		{
-			_bearerToken = null;
-		}
+		options ??= new BungieClientOptions();
 
-		internal Uri GetEndpointUri(BungieEndpointBase endpointBase, string[] pathSegments, bool includeTrailingSlash, IEnumerable<QueryStringItem> queryStringItems = null)
-		{
-			if (pathSegments is null)
-				throw new ArgumentNullException(nameof(pathSegments));
-			if (pathSegments.Length == 0)
-				throw new ArgumentException("No endpoint path.");
+		long timeoutMilliseconds = options.Value.TimeoutMilliseconds;
+		if (timeoutMilliseconds is < 0)
+			throw new BungieClientException("Timeout cannot be negative.");
 
-			foreach (string pathSegment in pathSegments)
+		if (timeoutMilliseconds > 0)
+			_httpClient.Timeout = TimeSpan.FromMilliseconds(timeoutMilliseconds);
+	}
+
+
+	public void SetBearerToken(string bearerToken)
+	{
+		ArgumentNullException.ThrowIfNull(bearerToken);
+		if (string.IsNullOrEmpty(bearerToken))
+			throw new ArgumentException("Bearer token cannot be an empty string.", nameof(bearerToken));
+
+		_bearerToken = bearerToken;
+	}
+
+	public void ClearBearerToken()
+	{
+		_bearerToken = null;
+	}
+
+	internal Uri GetEndpointUri(BungieEndpointBase endpointBase, PathPart[] pathParts, IEnumerable<QueryStringItem>? queryStringItems = null)
+	{
+		ArgumentNullException.ThrowIfNull(pathParts);
+		if (pathParts.Length == 0)
+			throw new ArgumentException("No endpoint path.");
+
+		UriBuilder builder = new UriBuilder(
+			endpointBase switch
 			{
-				if (pathSegment is null)
-					throw new ArgumentNullException(nameof(pathSegment), "Array elements cannot be null.");
-				if (pathSegments.Length == 0)
-					throw new ArgumentException("Array element is empty.", nameof(pathSegments));
+				BungieEndpointBase.Destiny1 => Constants.BaseUriD1,
+				BungieEndpointBase.Stats => Constants.BaseUriStats,
+				_ => Constants.BaseUri
+			});
+
+		builder.Path += string.Join("", pathParts);
+
+		if (queryStringItems != null && queryStringItems.Any())
+		{
+			StringBuilder queryString = new StringBuilder();
+
+			foreach (QueryStringItem queryStringItem in queryStringItems)
+			{
+				queryString.Append(WebUtility.UrlEncode(queryStringItem.Name)).Append('=');
+				string value = queryStringItem.Value;
+				if (queryStringItem.EncodeValue)
+					value = WebUtility.UrlEncode(value);
+				queryString.Append(value).Append('&');
 			}
 
-			UriBuilder builder = new UriBuilder(
-				endpointBase switch
-				{
-					BungieEndpointBase.Destiny1 => Constants.BaseUriD1,
-					BungieEndpointBase.Stats => Constants.BaseUriStats,
-					_ => Constants.BaseUri
-				});
+			if (queryString.Length > 0 && queryString[^1] == '&')
+				queryString.Length--;
 
-			builder.Path += string.Join("/", pathSegments);
-			if (includeTrailingSlash)
-				builder.Path += "/";
+			builder.Query = queryString.ToString();
+		}
 
-			if (queryStringItems != null && queryStringItems.Any())
+		return builder.Uri;
+	}
+
+	protected async Task<TResponse> SendAsync<TResponse>(HttpMethod httpMethod, Uri requestUri, object? requestBody, CancellationToken cancellationToken)
+	{
+		ArgumentNullException.ThrowIfNull(httpMethod);
+		ArgumentNullException.ThrowIfNull(requestUri);
+
+		return await SendAsync<TResponse>(httpMethod, requestUri, requestBody, 1, cancellationToken).ConfigureAwait(false);
+	}
+
+	private async Task<TResponse> SendAsync<TResponse>(HttpMethod httpMethod, Uri requestUri, object? requestBody, int redirectsRemaining, CancellationToken cancellationToken)
+	{
+		ObjectDisposedException.ThrowIf(_disposed, typeof(BungieClient));
+
+		HttpContent? requestContent = requestBody is not null ? JsonContent.Create(requestBody, options: SerializerOptions) : null;
+
+		using HttpRequestMessage request = CreateRequestMessage(httpMethod, requestUri, requestContent);
+
+		using HttpResponseMessage response = await _httpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
+
+		if (response.StatusCode.IsRedirectCode())
+		{
+			if (redirectsRemaining == 0)
+				throw new BungieClientException("Too many redirects.");
+
+			if (response.Headers.Location is not { } location)
+				throw new BungieClientException("Redirect is missing the Location header.");
+
+			return await SendAsync<TResponse>(httpMethod, response.Headers.Location, requestContent, redirectsRemaining - 1, cancellationToken).ConfigureAwait(false);
+		}
+
+		using Stream stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+		ApiResponse<TResponse>? apiResponse = await JsonSerializer.DeserializeAsync<ApiResponse<TResponse>>(stream, options: SerializerOptions, cancellationToken: cancellationToken).ConfigureAwait(false);
+
+		if (apiResponse is null)
+			throw new BungieClientException("API returned a 'null' token.");  // Shouldn't ever happen.
+
+		if (apiResponse.ErrorCode > Exceptions.PlatformErrorCodes.Success)
+			throw new BungieException(apiResponse.ErrorCode, apiResponse.ErrorStatus, apiResponse.Message, apiResponse.MessageData);
+
+		if (apiResponse.Response is not { } result)
+			throw new BungieClientException("API returned success but the response was null.");
+
+		return result;
+	}
+
+	private HttpRequestMessage CreateRequestMessage(HttpMethod method, Uri uri, HttpContent? content)
+	{
+		HttpRequestMessage request = new HttpRequestMessage()
+		{
+			Method = method,
+			Headers =
 			{
-				StringBuilder queryString = new StringBuilder();
+				{ "Accept", MediaTypeNames.Application.Json },
+				{ "X-API-Key", _apiKey }
+			},
+			RequestUri = uri,
+			Content = content
+		};
 
-				foreach (QueryStringItem queryStringItem in queryStringItems)
-					queryString.Append(WebUtility.UrlEncode(queryStringItem.Name)).Append('=').Append(WebUtility.UrlEncode(queryStringItem.Value)).Append("&");
+		if (_bearerToken is not null)
+			request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", _bearerToken);
 
-				if (queryString.Length > 0 && queryString[queryString.Length - 1] == '&')
-					queryString.Length--;
+		return request;
+	}
 
-				builder.Query = queryString.ToString();
-			}
+	public void Dispose()
+	{
+		GC.SuppressFinalize(this);
 
-			return builder.Uri;
-		}
-
-		private HttpRequestMessage CreateRequestMessage(Uri uri, HttpMethod method, HttpContent content)
+		if (!_disposed)
 		{
-			HttpRequestMessage request = new HttpRequestMessage()
-			{
-				Method = method,
-				Headers =
-				{
-					{ "Accept", "text/json" },
-					{ "X-API-Key", _apiKey }
-				},
-				RequestUri = uri,
-				Content = content
-			};
-
-			if (_bearerToken is not null)
-				request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", _bearerToken);
-
-			return request;
-		}
-
-		private async Task<string> GetResourceAsync(Uri uri)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			HttpRequestMessage request = CreateRequestMessage(uri, HttpMethod.Get, null);
-
-			HttpResponseMessage response = await _httpClient.SendAsync(request);
-
-			if (response.StatusCode.IsRedirectCode())
-			{
-				request = CreateRequestMessage(response.Headers.Location, HttpMethod.Get, null);
-				response = await _httpClient.SendAsync(request);
-			}
-
-			if (response.StatusCode.IsRedirectCode())
-				throw new BungieClientException("Multiple redirects detected.");
-
-			return await response.Content.ReadAsStringAsync();
-		}
-
-		private async Task<string> PostResourceAsync(Uri uri, string postBody)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			StringContent content = new StringContent(postBody);
-
-			HttpRequestMessage request = CreateRequestMessage(uri, HttpMethod.Post, content);
-
-			HttpResponseMessage response = await _httpClient.SendAsync(request);
-
-			if (response.StatusCode.IsRedirectCode())
-			{
-				request = CreateRequestMessage(response.Headers.Location, HttpMethod.Post, content);
-				response = await _httpClient.SendAsync(request);
-			}
-
-			if (response.StatusCode.IsRedirectCode())
-				throw new BungieClientException("Multiple redirects detected.");
-
-			return await response.Content.ReadAsStringAsync();
-		}
-
-		private async Task<JToken> GetObjectAsync(Uri uri)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			string response = await GetResourceAsync(uri);
-
-			JObject jObject = JObject.Parse(response);
-
-			int errorCode = (int)jObject["ErrorCode"];
-			if (errorCode != 1)
-				throw new BungieException((Exceptions.PlatformErrorCodes)errorCode, (string)jObject["ErrorStatus"], (string)jObject["Message"], jObject["MessageData"]);
-
-			return jObject["Response"];
-		}
-
-		private async Task<JToken> PostObjectAsync(Uri uri)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			string response = await PostResourceAsync(uri, "");
-
-			JObject jObject = JObject.Parse(response);
-
-			int errorCode = (int)jObject["ErrorCode"];
-			if (errorCode != 1)
-				throw new BungieException((Exceptions.PlatformErrorCodes)errorCode, (string)jObject["ErrorStatus"], (string)jObject["Message"], jObject["MessageData"]);
-
-			return jObject["Response"];
-		}
-
-		private async Task<JToken> PostObjectAsync(Uri uri, JToken inputObject)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			string request = JsonConvert.SerializeObject(inputObject, SerializerSettings);
-
-			string response = await PostResourceAsync(uri, request);
-
-			JObject jObject = JObject.Parse(response);
-
-			int errorCode = (int)jObject["ErrorCode"];
-			if (errorCode != 1)
-				throw new BungieException((Exceptions.PlatformErrorCodes)errorCode, (string)jObject["ErrorStatus"], (string)jObject["Message"], jObject["MessageData"]);
-
-			return jObject["Response"];
-		}
-
-		protected async Task<TOutput> GetEntityAsync<TOutput>(Uri uri)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			JObject response = (JObject)await GetObjectAsync(uri);
-			if (response is null)
-				return default;
-
-			return response.ToObject<TOutput>();
-		}
-
-		protected async Task<TOutput> PostEntityAsync<TOutput>(Uri uri)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			JObject response = (JObject)await PostObjectAsync(uri);
-
-			return response.ToObject<TOutput>();
-		}
-
-		protected async Task<TOutput> PostEntityAsync<TInput, TOutput>(Uri uri, TInput inputObject)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			JToken request = JsonConvert.SerializeObject(inputObject, SerializerSettings);
-
-			JObject response = (JObject)await PostObjectAsync(uri, request);
-
-			return response.ToObject<TOutput>();
-		}
-
-		protected async Task<TOutput[]> GetEntityArrayAsync<TOutput>(Uri uri)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			JArray response = (JArray)await GetObjectAsync(uri);
-
-			return response.ToObject<TOutput[]>();
-		}
-
-		protected async Task<TOutput[]> PostEntityArrayAsync<TOutput>(Uri uri)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			JArray response = (JArray)await PostObjectAsync(uri);
-
-			return response.ToObject<TOutput[]>();
-		}
-
-		protected async Task<TOutput[]> PostEntityArrayAsync<TInput, TOutput>(Uri uri, TInput inputObject)
-		{
-			if (uri is null)
-				throw new ArgumentNullException(nameof(uri));
-
-			JToken request = JsonConvert.SerializeObject(inputObject, SerializerSettings);
-
-			JArray response = (JArray)await PostObjectAsync(uri, request);
-
-			return response.ToObject<TOutput[]>();
+			_httpClient.Dispose();
+			_disposed = true;
 		}
 	}
 }

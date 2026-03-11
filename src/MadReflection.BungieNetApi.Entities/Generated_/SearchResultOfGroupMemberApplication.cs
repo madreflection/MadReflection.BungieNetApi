@@ -7,29 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class SearchResultOfGroupMemberApplication
 {
-	public partial class SearchResultOfGroupMemberApplication
-	{
-		[JsonProperty("results")]
-		public GroupsV2.GroupMemberApplication[] Results { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("results")]
+	public global::BungieNet.GroupsV2.GroupMemberApplication[] Results { get; set; }
 
-		[JsonProperty("totalResults")]
-		public int TotalResults { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("totalResults")]
+	public int? TotalResults { get; set; }
 
-		[JsonProperty("hasMore")]
-		public bool HasMore { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasMore")]
+	public bool? HasMore { get; set; }
 
-		[JsonProperty("query")]
-		public Queries.PagedQuery Query { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("query")]
+	public global::BungieNet.Queries.PagedQuery Query { get; set; }
 
-		[JsonProperty("replacementContinuationToken")]
-		public string ReplacementContinuationToken { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("replacementContinuationToken")]
+	public string ReplacementContinuationToken { get; set; }
 
-		[JsonProperty("useTotalResults")]
-		public bool UseTotalResults { get; set; }
-	}
+	/// <summary>
+	/// If useTotalResults is true, then totalResults represents an accurate count.
+	/// If False, it does not, and may be estimated/only the size of the current page.
+	/// Either way, you should probably always only trust hasMore.
+	/// This is a long-held historical throwback to when we used to do paging with known total results. Those queries toasted our database, and we were left to hastily alter our endpoints and create backward- compatible shims, of which useTotalResults is one.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("useTotalResults")]
+	public bool? UseTotalResults { get; set; }
 }

@@ -7,23 +7,30 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Activities;
 
-namespace BungieNet.Destiny.Activities
+/// <summary>
+/// Represents the public-facing status of an activity: any data about what is currently active in the Activity, regardless of an individual character's progress in it.
+/// </summary>
+public partial class DestinyPublicActivityStatus
 {
 	/// <summary>
-	/// Represents the public-facing status of an activity: any data about what is currently active in the Activity, regardless of an individual character's progress in it.
+	/// Active Challenges for the activity, if any - represented as hashes for DestinyObjectiveDefinitions.
 	/// </summary>
-	public partial class DestinyPublicActivityStatus
-	{
-		[JsonProperty("challengeObjectiveHashes")]
-		public uint[] ChallengeObjectiveHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("challengeObjectiveHashes")]
+	public uint[] ChallengeObjectiveHashes { get; set; }
 
-		[JsonProperty("modifierHashes")]
-		public uint[] ModifierHashes { get; set; }
+	/// <summary>
+	/// The active modifiers on this activity, if any - represented as hashes for DestinyActivityModifierDefinitions.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("modifierHashes")]
+	public uint[] ModifierHashes { get; set; }
 
-		[JsonProperty("rewardTooltipItems")]
-		public Destiny.DestinyItemQuantity[] RewardTooltipItems { get; set; }
-	}
+	/// <summary>
+	/// If the activity itself provides any specific "mock" rewards, this will be the items and their quantity.
+	/// Why "mock", you ask? Because these are the rewards as they are represented in the tooltip of the Activity.
+	/// These are often pointers to fake items that look good in a tooltip, but represent an abstract concept of what you will get for a reward rather than the specific items you may obtain.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardTooltipItems")]
+	public global::BungieNet.Destiny.DestinyItemQuantity[] RewardTooltipItems { get; set; }
 }

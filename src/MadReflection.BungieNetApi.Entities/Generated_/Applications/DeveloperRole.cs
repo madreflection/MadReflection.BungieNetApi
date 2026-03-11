@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Applications;
 
-namespace BungieNet.Applications
+public enum DeveloperRole
 {
-	public enum DeveloperRole
-	{
-		None = 0,
+	None = 0,
 
-		Owner = 1,
+	Owner = 1,
 
-		TeamMember = 2
-	}
+	TeamMember = 2
 }

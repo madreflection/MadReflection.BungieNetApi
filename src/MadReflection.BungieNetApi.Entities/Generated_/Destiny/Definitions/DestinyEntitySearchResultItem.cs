@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// An individual Destiny Entity returned from the entity search.
+/// </summary>
+public partial class DestinyEntitySearchResultItem
 {
 	/// <summary>
-	/// An individual Destiny Entity returned from the entity search.
+	/// The hash identifier of the entity. You will use this to look up the DestinyDefinition relevant for the entity found.
 	/// </summary>
-	public partial class DestinyEntitySearchResultItem
-	{
-		[JsonProperty("hash")]
-		public uint Hash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hash")]
+	public uint? Hash { get; set; }
 
-		[JsonProperty("entityType")]
-		public string EntityType { get; set; }
+	/// <summary>
+	/// The type of entity, returned as a string matching the DestinyDefinition's contract class name. You'll have to have your own mapping from class names to actually looking up those definitions in the manifest databases.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("entityType")]
+	public string EntityType { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// Basic display properties on the entity, so you don't have to look up the definition to show basic results for the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("weight")]
-		public decimal Weight { get; set; }
-	}
+	/// <summary>
+	/// The ranking value for sorting that we calculated using our relevance formula. This will hopefully get better with time and iteration.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("weight")]
+	public double? Weight { get; set; }
 }

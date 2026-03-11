@@ -7,23 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Advanced;
 
-namespace BungieNet.Destiny.Advanced
+public partial class AwaPermissionRequested
 {
-	public partial class AwaPermissionRequested
-	{
-		[JsonProperty("type")]
-		public Destiny.Advanced.AwaType Type { get; set; }
+	/// <summary>
+	/// Type of advanced write action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("type")]
+	public global::BungieNet.Destiny.Advanced.AwaType Type { get; set; }
 
-		[JsonProperty("affectedItemId")]
-		public long? AffectedItemId { get; set; }
+	/// <summary>
+	/// Item instance ID the action shall be applied to. This is optional for all but a new AwaType values. Rule of thumb is to provide the item instance ID if one is available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("affectedItemId")]
+	public long? AffectedItemId { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
+	/// <summary>
+	/// Destiny membership type of the account to modify.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 
-		[JsonProperty("characterId")]
-		public long? CharacterId { get; set; }
-	}
+	/// <summary>
+	/// Destiny character ID, if applicable, that will be affected by the action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterId")]
+	public long? CharacterId { get; set; }
 }

@@ -7,29 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Records;
 
-namespace BungieNet.Destiny.Components.Records
+public partial class DestinyRecordComponent
 {
-	public partial class DestinyRecordComponent
-	{
-		[JsonProperty("state")]
-		public Destiny.DestinyRecordState State { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("state")]
+	public global::BungieNet.Destiny.DestinyRecordState State { get; set; }
 
-		[JsonProperty("objectives")]
-		public Destiny.Quests.DestinyObjectiveProgress[] Objectives { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectives")]
+	public global::BungieNet.Destiny.Quests.DestinyObjectiveProgress[] Objectives { get; set; }
 
-		[JsonProperty("intervalObjectives")]
-		public Destiny.Quests.DestinyObjectiveProgress[] IntervalObjectives { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalObjectives")]
+	public global::BungieNet.Destiny.Quests.DestinyObjectiveProgress[] IntervalObjectives { get; set; }
 
-		[JsonProperty("intervalsRedeemedCount")]
-		public int IntervalsRedeemedCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalsRedeemedCount")]
+	public int? IntervalsRedeemedCount { get; set; }
 
-		[JsonProperty("completedCount")]
-		public int? CompletedCount { get; set; }
+	/// <summary>
+	/// If available, this is the number of times this record has been completed. For example, the number of times a seal title has been gilded.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("completedCount")]
+	public int? CompletedCount { get; set; }
 
-		[JsonProperty("rewardVisibilty")]
-		public bool[] RewardVisibilty { get; set; }
-	}
+	/// <summary>
+	/// If available, a list that describes which reward rewards should be shown (true) or hidden (false). This property is for regular record rewards, and not for interval objective rewards.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardVisibilty")]
+	public bool[] RewardVisibilty { get; set; }
 }

@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupPotentialMemberStatus
 {
-	public enum GroupPotentialMemberStatus
-	{
-		None = 0,
+	None = 0,
 
-		Applicant = 1,
+	Applicant = 1,
 
-		Invitee = 2
-	}
+	Invitee = 2
 }

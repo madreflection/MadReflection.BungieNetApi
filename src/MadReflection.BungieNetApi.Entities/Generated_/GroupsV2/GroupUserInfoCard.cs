@@ -7,47 +7,80 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupUserInfoCard
 {
-	public partial class GroupUserInfoCard
-	{
-		[JsonProperty("LastSeenDisplayName")]
-		public string LastSeenDisplayName { get; set; }
+	/// <summary>
+	/// This will be the display name the clan server last saw the user as. If the account is an active cross save override, this will be the display name to use. Otherwise, this will match the displayName property.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("LastSeenDisplayName")]
+	public string LastSeenDisplayName { get; set; }
 
-		[JsonProperty("LastSeenDisplayNameType")]
-		public BungieMembershipType LastSeenDisplayNameType { get; set; }
+	/// <summary>
+	/// The platform of the LastSeenDisplayName
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("LastSeenDisplayNameType")]
+	public global::BungieNet.BungieMembershipType LastSeenDisplayNameType { get; set; }
 
-		[JsonProperty("supplementalDisplayName")]
-		public string SupplementalDisplayName { get; set; }
+	/// <summary>
+	/// A platform specific additional display name - ex: psn Real Name, bnet Unique Name, etc.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("supplementalDisplayName")]
+	public string SupplementalDisplayName { get; set; }
 
-		[JsonProperty("iconPath")]
-		public string IconPath { get; set; }
+	/// <summary>
+	/// URL the Icon if available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconPath")]
+	public string IconPath { get; set; }
 
-		[JsonProperty("crossSaveOverride")]
-		public BungieMembershipType CrossSaveOverride { get; set; }
+	/// <summary>
+	/// If there is a cross save override in effect, this value will tell you the type that is overridding this one.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("crossSaveOverride")]
+	public global::BungieNet.BungieMembershipType CrossSaveOverride { get; set; }
 
-		[JsonProperty("applicableMembershipTypes")]
-		public BungieMembershipType[] ApplicableMembershipTypes { get; set; }
+	/// <summary>
+	/// The list of Membership Types indicating the platforms on which this Membership can be used.
+	///  Not in Cross Save = its original membership type. Cross Save Primary = Any membership types it is overridding, and its original membership type Cross Save Overridden = Empty list
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("applicableMembershipTypes")]
+	public global::BungieNet.BungieMembershipType[] ApplicableMembershipTypes { get; set; }
 
-		[JsonProperty("isPublic")]
-		public bool IsPublic { get; set; }
+	/// <summary>
+	/// If True, this is a public user membership.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPublic")]
+	public bool? IsPublic { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
+	/// <summary>
+	/// Type of the membership. Not necessarily the native type.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 
-		[JsonProperty("membershipId")]
-		public long MembershipId { get; set; }
+	/// <summary>
+	/// Membership ID as they user is known in the Accounts service
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipId")]
+	public long? MembershipId { get; set; }
 
-		[JsonProperty("displayName")]
-		public string DisplayName { get; set; }
+	/// <summary>
+	/// Display Name the player has chosen for themselves. The display name is optional when the data type is used as input to a platform API.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
+	public string DisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayName")]
-		public string BungieGlobalDisplayName { get; set; }
+	/// <summary>
+	/// The bungie global display name, if set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayName")]
+	public string BungieGlobalDisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayNameCode")]
-		public short? BungieGlobalDisplayNameCode { get; set; }
-	}
+	/// <summary>
+	/// The bungie global display name code, if set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayNameCode")]
+	public short? BungieGlobalDisplayNameCode { get; set; }
 }

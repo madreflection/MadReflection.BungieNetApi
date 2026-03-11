@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content.Models;
 
-namespace BungieNet.Content.Models
+public partial class ContentTypePropertySection
 {
-	public partial class ContentTypePropertySection
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("readableName")]
-		public string ReadableName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("readableName")]
+	public string ReadableName { get; set; }
 
-		[JsonProperty("collapsed")]
-		public bool Collapsed { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("collapsed")]
+	public bool? Collapsed { get; set; }
 }

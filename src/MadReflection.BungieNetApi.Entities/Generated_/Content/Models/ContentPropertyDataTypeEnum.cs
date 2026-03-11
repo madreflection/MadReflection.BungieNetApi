@@ -7,40 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Content.Models;
 
-namespace BungieNet.Content.Models
+public enum ContentPropertyDataTypeEnum
 {
-	public enum ContentPropertyDataTypeEnum
-	{
-		None = 0,
+	None = 0,
 
-		Plaintext = 1,
+	Plaintext = 1,
 
-		Html = 2,
+	Html = 2,
 
-		Dropdown = 3,
+	Dropdown = 3,
 
-		List = 4,
+	List = 4,
 
-		Json = 5,
+	Json = 5,
 
-		Content = 6,
+	Content = 6,
 
-		Representation = 7,
+	Representation = 7,
 
-		Set = 8,
+	Set = 8,
 
-		File = 9,
+	File = 9,
 
-		FolderSet = 10,
+	FolderSet = 10,
 
-		Date = 11,
+	Date = 11,
 
-		MultilinePlaintext = 12,
+	MultilinePlaintext = 12,
 
-		DestinyContent = 13,
+	DestinyContent = 13,
 
-		Color = 14
-	}
+	Color = 14
 }

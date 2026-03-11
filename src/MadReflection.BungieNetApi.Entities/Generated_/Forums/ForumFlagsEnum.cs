@@ -7,29 +7,26 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forums;
 
-namespace BungieNet.Forums
+[global::System.Flags]
+public enum ForumFlagsEnum
 {
-	[Flags]
-	public enum ForumFlagsEnum
-	{
-		None = 0x0,
+	None = 0x0,
 
-		BungieStaffPost = 0x1,
+	BungieStaffPost = 0x1,
 
-		ForumNinjaPost = 0x2,
+	ForumNinjaPost = 0x2,
 
-		ForumMentorPost = 0x4,
+	ForumMentorPost = 0x4,
 
-		TopicBungieStaffPosted = 0x8,
+	TopicBungieStaffPosted = 0x8,
 
-		TopicBungieVolunteerPosted = 0x10,
+	TopicBungieVolunteerPosted = 0x10,
 
-		QuestionAnsweredByBungie = 0x20,
+	QuestionAnsweredByBungie = 0x20,
 
-		QuestionAnsweredByNinja = 0x40,
+	QuestionAnsweredByNinja = 0x40,
 
-		CommunityContent = 0x80
-	}
+	CommunityContent = 0x80
 }

@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Seasons;
 
-namespace BungieNet.Destiny.Definitions.Seasons
+/// <summary>
+/// Defines the thumbnail icon, high-res image, and video link for promotional images
+/// </summary>
+public partial class DestinySeasonPreviewImageDefinition
 {
 	/// <summary>
-	/// Defines the thumbnail icon, high-res image, and video link for promotional images
+	/// A thumbnail icon path to preview seasonal content, probably 480x270.
 	/// </summary>
-	public partial class DestinySeasonPreviewImageDefinition
-	{
-		[JsonProperty("thumbnailImage")]
-		public string ThumbnailImage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("thumbnailImage")]
+	public string ThumbnailImage { get; set; }
 
-		[JsonProperty("highResImage")]
-		public string HighResImage { get; set; }
-	}
+	/// <summary>
+	/// An optional path to a high-resolution image, probably 1920x1080.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("highResImage")]
+	public string HighResImage { get; set; }
 }

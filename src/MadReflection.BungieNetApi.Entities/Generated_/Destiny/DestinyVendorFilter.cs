@@ -7,17 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyVendorFilter
 {
-	/// <summary>
-	/// Indicates the type of filter to apply to Vendor results.
-	/// </summary>
-	public enum DestinyVendorFilter
-	{
-		None = 0,
+	None = 0,
 
-		ApiPurchasable = 1
-	}
+	ApiPurchasable = 1
 }

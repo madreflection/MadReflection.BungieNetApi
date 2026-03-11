@@ -7,19 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyProgressionStepDisplayEffect
 {
-	/// <summary>
-	/// If progression is earned, this determines whether the progression shows visual effects on the character or its item - or neither.
-	/// </summary>
-	public enum DestinyProgressionStepDisplayEffect
-	{
-		None = 0,
+	None = 0,
 
-		Character = 1,
+	Character = 1,
 
-		Item = 2
-	}
+	Item = 2
 }

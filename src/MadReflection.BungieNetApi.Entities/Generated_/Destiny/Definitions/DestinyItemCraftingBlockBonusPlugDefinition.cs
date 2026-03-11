@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyItemCraftingBlockBonusPlugDefinition
 {
-	public partial class DestinyItemCraftingBlockBonusPlugDefinition
-	{
-		[JsonProperty("socketTypeHash")]
-		public uint SocketTypeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketTypeHash")]
+	public uint? SocketTypeHash { get; set; }
 
-		[JsonProperty("plugItemHash")]
-		public uint PlugItemHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugItemHash")]
+	public uint? PlugItemHash { get; set; }
 }

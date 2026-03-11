@@ -7,34 +7,36 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface ICommunityContentClient
 {
-	public interface ICommunityContentClient
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetCommunityContent(global::BungieNet.Forum.ForumTopicsCategoryFiltersEnum mediaFilter, int page, global::BungieNet.Forum.CommunityContentSortMode sort, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.ICommunityContentClient CommunityContent { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.ICommunityContentClient
+{
+	public global::BungieNet.Api.ICommunityContentClient CommunityContent => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.ICommunityContentClient.GetCommunityContent(global::BungieNet.Forum.ForumTopicsCategoryFiltersEnum mediaFilter, int page, global::BungieNet.Forum.CommunityContentSortMode sort, global::System.Threading.CancellationToken cancellationToken)
 	{
-		Forum.PostSearchResponse GetCommunityContent(Forum.CommunityContentSortMode sort, Forum.ForumTopicsCategoryFiltersEnum mediaFilter, int page);
-		Task<Forum.PostSearchResponse> GetCommunityContentAsync(Forum.CommunityContentSortMode sort, Forum.ForumTopicsCategoryFiltersEnum mediaFilter, int page);
-	}
-
-	partial interface IBungieClient
-	{
-		ICommunityContentClient CommunityContent { get; }
-	}
-
-	partial class BungieClient : ICommunityContentClient
-	{
-		public ICommunityContentClient CommunityContent => this;
-
-
-		Forum.PostSearchResponse ICommunityContentClient.GetCommunityContent(Forum.CommunityContentSortMode sort, Forum.ForumTopicsCategoryFiltersEnum mediaFilter, int page) => CommunityContent.GetCommunityContentAsync(sort, mediaFilter, page).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> ICommunityContentClient.GetCommunityContentAsync(Forum.CommunityContentSortMode sort, Forum.ForumTopicsCategoryFiltersEnum mediaFilter, int page)
-		{
-			string[] pathSegments = new string[] { "CommunityContent", "Get", ((byte)sort).ToString(), ((int)mediaFilter).ToString(), page.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/CommunityContent/Get/"),
+			global::BungieNet.Api.PathPart.Parameter(sort),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(mediaFilter),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class PartnerRewardHistoryResponse
 {
-	public partial class PartnerRewardHistoryResponse
-	{
-		[JsonProperty("PartnerOffers")]
-		public Tokens.PartnerOfferSkuHistoryResponse[] PartnerOffers { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("PartnerOffers")]
+	public global::BungieNet.Tokens.PartnerOfferSkuHistoryResponse[] PartnerOffers { get; set; }
 
-		[JsonProperty("TwitchDrops")]
-		public Tokens.TwitchDropHistoryResponse[] TwitchDrops { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("TwitchDrops")]
+	public global::BungieNet.Tokens.TwitchDropHistoryResponse[] TwitchDrops { get; set; }
 }

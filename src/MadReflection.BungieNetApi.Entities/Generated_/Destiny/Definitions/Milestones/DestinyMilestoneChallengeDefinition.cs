@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+public partial class DestinyMilestoneChallengeDefinition
 {
-	public partial class DestinyMilestoneChallengeDefinition
-	{
-		[JsonProperty("challengeObjectiveHash")]
-		public uint ChallengeObjectiveHash { get; set; }
-	}
+	/// <summary>
+	/// The challenge related to this milestone.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("challengeObjectiveHash")]
+	public uint? ChallengeObjectiveHash { get; set; }
 }

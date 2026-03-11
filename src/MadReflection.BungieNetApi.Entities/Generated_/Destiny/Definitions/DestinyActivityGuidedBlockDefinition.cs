@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Guided Game information for this activity.
+/// </summary>
+public partial class DestinyActivityGuidedBlockDefinition
 {
 	/// <summary>
-	/// Guided Game information for this activity.
+	/// The maximum amount of people that can be in the waiting lobby.
 	/// </summary>
-	public partial class DestinyActivityGuidedBlockDefinition
-	{
-		[JsonProperty("guidedMaxLobbySize")]
-		public int GuidedMaxLobbySize { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("guidedMaxLobbySize")]
+	public int? GuidedMaxLobbySize { get; set; }
 
-		[JsonProperty("guidedMinLobbySize")]
-		public int GuidedMinLobbySize { get; set; }
+	/// <summary>
+	/// The minimum amount of people that can be in the waiting lobby.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("guidedMinLobbySize")]
+	public int? GuidedMinLobbySize { get; set; }
 
-		[JsonProperty("guidedDisbandCount")]
-		public int GuidedDisbandCount { get; set; }
-	}
+	/// <summary>
+	/// If -1, the guided group cannot be disbanded. Otherwise, take the total # of players in the activity and subtract this number: that is the total # of votes needed for the guided group to disband.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("guidedDisbandCount")]
+	public int? GuidedDisbandCount { get; set; }
 }

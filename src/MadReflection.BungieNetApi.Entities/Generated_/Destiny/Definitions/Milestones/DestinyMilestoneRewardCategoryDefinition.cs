@@ -7,29 +7,40 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+/// <summary>
+/// The definition of a category of rewards, that contains many individual rewards.
+/// </summary>
+public partial class DestinyMilestoneRewardCategoryDefinition
 {
 	/// <summary>
-	/// The definition of a category of rewards, that contains many individual rewards.
+	/// Identifies the reward category. Only guaranteed unique within this specific component!
 	/// </summary>
-	public partial class DestinyMilestoneRewardCategoryDefinition
-	{
-		[JsonProperty("categoryHash")]
-		public uint CategoryHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("categoryHash")]
+	public uint? CategoryHash { get; set; }
 
-		[JsonProperty("categoryIdentifier")]
-		public string CategoryIdentifier { get; set; }
+	/// <summary>
+	/// The string identifier for the category, if you want to use it for some end. Guaranteed unique within the specific component.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("categoryIdentifier")]
+	public string CategoryIdentifier { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// Hopefully this is obvious by now.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("rewardEntries")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Definitions.Milestones.DestinyMilestoneRewardEntryDefinition> RewardEntries { get; set; }
+	/// <summary>
+	/// If this milestone can provide rewards, this will define the sets of rewards that can be earned, the conditions under which they can be acquired, internal data that we'll use at runtime to determine whether you've already earned or redeemed this set of rewards, and the category that this reward should be placed under.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardEntries")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Definitions.Milestones.DestinyMilestoneRewardEntryDefinition> RewardEntries { get; set; }
 
-		[JsonProperty("order")]
-		public int Order { get; set; }
-	}
+	/// <summary>
+	/// If you want to use BNet's recommended order for rendering categories programmatically, use this value and compare it to other categories to determine the order in which they should be rendered. I don't feel great about putting this here, I won't lie.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("order")]
+	public int? Order { get; set; }
 }

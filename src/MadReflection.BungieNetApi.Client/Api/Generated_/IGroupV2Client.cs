@@ -7,421 +7,529 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface IGroupV2Client
 {
-	public interface IGroupV2Client
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<int, string>> GetAvailableAvatars(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Config.GroupTheme[]> GetAvailableThemes(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> GetUserClanInviteSetting(global::BungieNet.BungieMembershipType mType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupV2Card[]> GetRecommendedGroups(global::BungieNet.GroupsV2.GroupDateRange createDateRange, global::BungieNet.GroupsV2.GroupType groupType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupSearchResponse> GroupSearch(global::BungieNet.GroupsV2.GroupQuery request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupResponse> GetGroup(long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupResponse> GetGroupByName(string groupName, global::BungieNet.GroupsV2.GroupType groupType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupResponse> GetGroupByNameV2(global::BungieNet.GroupsV2.GroupNameSearchRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupOptionalConversation[]> GetGroupOptionalConversations(long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> EditGroup(global::BungieNet.GroupsV2.GroupEditAction request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> EditClanBanner(global::BungieNet.GroupsV2.ClanBanner request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> EditFounderOptions(global::BungieNet.GroupsV2.GroupOptionsEditAction request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<long> AddOptionalConversation(global::BungieNet.GroupsV2.GroupOptionalConversationAddRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<long> EditOptionalConversation(global::BungieNet.GroupsV2.GroupOptionalConversationEditRequest request, long conversationId, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMember> GetMembersOfGroup(global::BungieNet.GroupsV2.RuntimeGroupMemberType memberType, string nameSearch, int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMember> GetAdminsAndFounderOfGroup(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> EditGroupMembership(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.GroupsV2.RuntimeGroupMemberType memberType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupMemberLeaveResult> KickMember(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> BanMember(global::BungieNet.GroupsV2.GroupBanRequest request, long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> UnbanMember(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupBan> GetBannedMembersOfGroup(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupEditHistory> GetGroupEditHistory(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> AbdicateFoundership(long founderIdNew, long groupId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMemberApplication> GetPendingMemberships(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMemberApplication> GetInvitedIndividuals(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> ApproveAllPending(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> DenyAllPending(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> ApprovePendingForList(global::BungieNet.GroupsV2.GroupApplicationListRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> ApprovePending(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> DenyPendingForList(global::BungieNet.GroupsV2.GroupApplicationListRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GetGroupsForMemberResponse> GetGroupsForMember(global::BungieNet.GroupsV2.GroupsForMemberFilter filter, global::BungieNet.GroupsV2.GroupType groupType, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupMembershipSearchResponse> RecoverGroupForFounder(global::BungieNet.GroupsV2.GroupType groupType, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupPotentialMembershipSearchResponse> GetPotentialGroupsForMember(global::BungieNet.GroupsV2.GroupPotentialMemberStatus filter, global::BungieNet.GroupsV2.GroupType groupType, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupApplicationResponse> IndividualGroupInvite(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupApplicationResponse> IndividualGroupInviteCancel(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.IGroupV2Client GroupV2 { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.IGroupV2Client
+{
+	public global::BungieNet.Api.IGroupV2Client GroupV2 => this;
+
+
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<int, string>> global::BungieNet.Api.IGroupV2Client.GetAvailableAvatars(global::System.Threading.CancellationToken cancellationToken)
 	{
-		System.Collections.Generic.Dictionary<int, string> GetAvailableAvatars();
-		Task<System.Collections.Generic.Dictionary<int, string>> GetAvailableAvatarsAsync();
-
-		Config.GroupTheme[] GetAvailableThemes();
-		Task<Config.GroupTheme[]> GetAvailableThemesAsync();
-
-		bool GetUserClanInviteSetting(BungieMembershipType mType);
-		Task<bool> GetUserClanInviteSettingAsync(BungieMembershipType mType);
-
-		GroupsV2.GroupV2Card[] GetRecommendedGroups(GroupsV2.GroupType groupType, GroupsV2.GroupDateRange createDateRange);
-		Task<GroupsV2.GroupV2Card[]> GetRecommendedGroupsAsync(GroupsV2.GroupType groupType, GroupsV2.GroupDateRange createDateRange);
-
-		GroupsV2.GroupSearchResponse GroupSearch(GroupsV2.GroupQuery groupQuery);
-		Task<GroupsV2.GroupSearchResponse> GroupSearchAsync(GroupsV2.GroupQuery groupQuery);
-
-		GroupsV2.GroupResponse GetGroup(long groupId);
-		Task<GroupsV2.GroupResponse> GetGroupAsync(long groupId);
-
-		GroupsV2.GroupResponse GetGroupByName(string groupName, GroupsV2.GroupType groupType);
-		Task<GroupsV2.GroupResponse> GetGroupByNameAsync(string groupName, GroupsV2.GroupType groupType);
-
-		GroupsV2.GroupResponse GetGroupByNameV2(GroupsV2.GroupNameSearchRequest groupNameSearchRequest);
-		Task<GroupsV2.GroupResponse> GetGroupByNameV2Async(GroupsV2.GroupNameSearchRequest groupNameSearchRequest);
-
-		GroupsV2.GroupOptionalConversation[] GetGroupOptionalConversations(long groupId);
-		Task<GroupsV2.GroupOptionalConversation[]> GetGroupOptionalConversationsAsync(long groupId);
-
-		int EditGroup(GroupsV2.GroupEditAction groupEditAction, long groupId);
-		Task<int> EditGroupAsync(GroupsV2.GroupEditAction groupEditAction, long groupId);
-
-		int EditClanBanner(GroupsV2.ClanBanner clanBanner, long groupId);
-		Task<int> EditClanBannerAsync(GroupsV2.ClanBanner clanBanner, long groupId);
-
-		int EditFounderOptions(GroupsV2.GroupOptionsEditAction groupOptionsEditAction, long groupId);
-		Task<int> EditFounderOptionsAsync(GroupsV2.GroupOptionsEditAction groupOptionsEditAction, long groupId);
-
-		long AddOptionalConversation(GroupsV2.GroupOptionalConversationAddRequest groupOptionalConversationAddRequest, long groupId);
-		Task<long> AddOptionalConversationAsync(GroupsV2.GroupOptionalConversationAddRequest groupOptionalConversationAddRequest, long groupId);
-
-		long EditOptionalConversation(GroupsV2.GroupOptionalConversationEditRequest groupOptionalConversationEditRequest, long groupId, long conversationId);
-		Task<long> EditOptionalConversationAsync(GroupsV2.GroupOptionalConversationEditRequest groupOptionalConversationEditRequest, long groupId, long conversationId);
-
-		SearchResultOfGroupMember GetMembersOfGroup(long groupId, int currentpage, GroupsV2.RuntimeGroupMemberType memberType, string nameSearch);
-		Task<SearchResultOfGroupMember> GetMembersOfGroupAsync(long groupId, int currentpage, GroupsV2.RuntimeGroupMemberType memberType, string nameSearch);
-
-		SearchResultOfGroupMember GetAdminsAndFounderOfGroup(long groupId, int currentpage);
-		Task<SearchResultOfGroupMember> GetAdminsAndFounderOfGroupAsync(long groupId, int currentpage);
-
-		int EditGroupMembership(long groupId, BungieMembershipType membershipType, long membershipId, GroupsV2.RuntimeGroupMemberType memberType);
-		Task<int> EditGroupMembershipAsync(long groupId, BungieMembershipType membershipType, long membershipId, GroupsV2.RuntimeGroupMemberType memberType);
-
-		GroupsV2.GroupMemberLeaveResult KickMember(long groupId, BungieMembershipType membershipType, long membershipId);
-		Task<GroupsV2.GroupMemberLeaveResult> KickMemberAsync(long groupId, BungieMembershipType membershipType, long membershipId);
-
-		int BanMember(GroupsV2.GroupBanRequest groupBanRequest, long groupId, BungieMembershipType membershipType, long membershipId);
-		Task<int> BanMemberAsync(GroupsV2.GroupBanRequest groupBanRequest, long groupId, BungieMembershipType membershipType, long membershipId);
-
-		int UnbanMember(long groupId, BungieMembershipType membershipType, long membershipId);
-		Task<int> UnbanMemberAsync(long groupId, BungieMembershipType membershipType, long membershipId);
-
-		SearchResultOfGroupBan GetBannedMembersOfGroup(long groupId, int currentpage);
-		Task<SearchResultOfGroupBan> GetBannedMembersOfGroupAsync(long groupId, int currentpage);
-
-		bool AbdicateFoundership(long groupId, BungieMembershipType membershipType, long founderIdNew);
-		Task<bool> AbdicateFoundershipAsync(long groupId, BungieMembershipType membershipType, long founderIdNew);
-
-		SearchResultOfGroupMemberApplication GetPendingMemberships(long groupId, int currentpage);
-		Task<SearchResultOfGroupMemberApplication> GetPendingMembershipsAsync(long groupId, int currentpage);
-
-		SearchResultOfGroupMemberApplication GetInvitedIndividuals(long groupId, int currentpage);
-		Task<SearchResultOfGroupMemberApplication> GetInvitedIndividualsAsync(long groupId, int currentpage);
-
-		Entities.EntityActionResult[] ApproveAllPending(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId);
-		Task<Entities.EntityActionResult[]> ApproveAllPendingAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId);
-
-		Entities.EntityActionResult[] DenyAllPending(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId);
-		Task<Entities.EntityActionResult[]> DenyAllPendingAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId);
-
-		Entities.EntityActionResult[] ApprovePendingForList(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId);
-		Task<Entities.EntityActionResult[]> ApprovePendingForListAsync(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId);
-
-		bool ApprovePending(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId);
-		Task<bool> ApprovePendingAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId);
-
-		Entities.EntityActionResult[] DenyPendingForList(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId);
-		Task<Entities.EntityActionResult[]> DenyPendingForListAsync(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId);
-
-		GroupsV2.GetGroupsForMemberResponse GetGroupsForMember(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupsForMemberFilter filter, GroupsV2.GroupType groupType);
-		Task<GroupsV2.GetGroupsForMemberResponse> GetGroupsForMemberAsync(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupsForMemberFilter filter, GroupsV2.GroupType groupType);
-
-		GroupsV2.GroupMembershipSearchResponse RecoverGroupForFounder(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupType groupType);
-		Task<GroupsV2.GroupMembershipSearchResponse> RecoverGroupForFounderAsync(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupType groupType);
-
-		GroupsV2.GroupPotentialMembershipSearchResponse GetPotentialGroupsForMember(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupPotentialMemberStatus filter, GroupsV2.GroupType groupType);
-		Task<GroupsV2.GroupPotentialMembershipSearchResponse> GetPotentialGroupsForMemberAsync(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupPotentialMemberStatus filter, GroupsV2.GroupType groupType);
-
-		GroupsV2.GroupApplicationResponse IndividualGroupInvite(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId);
-		Task<GroupsV2.GroupApplicationResponse> IndividualGroupInviteAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId);
-
-		GroupsV2.GroupApplicationResponse IndividualGroupInviteCancel(long groupId, BungieMembershipType membershipType, long membershipId);
-		Task<GroupsV2.GroupApplicationResponse> IndividualGroupInviteCancelAsync(long groupId, BungieMembershipType membershipType, long membershipId);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/GetAvailableAvatars/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<int, string>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Config.GroupTheme[]> global::BungieNet.Api.IGroupV2Client.GetAvailableThemes(global::System.Threading.CancellationToken cancellationToken)
 	{
-		IGroupV2Client GroupV2 { get; }
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/GetAvailableThemes/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Config.GroupTheme[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : IGroupV2Client
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.IGroupV2Client.GetUserClanInviteSetting(global::BungieNet.BungieMembershipType mType, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public IGroupV2Client GroupV2 => this;
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/GetUserClanInviteSetting/"),
+			global::BungieNet.Api.PathPart.Parameter(mType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupV2Card[]> global::BungieNet.Api.IGroupV2Client.GetRecommendedGroups(global::BungieNet.GroupsV2.GroupDateRange createDateRange, global::BungieNet.GroupsV2.GroupType groupType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/Recommended/"),
+			global::BungieNet.Api.PathPart.Parameter(groupType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(createDateRange),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupV2Card[]>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<int, string> IGroupV2Client.GetAvailableAvatars() => GroupV2.GetAvailableAvatarsAsync().GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<int, string>> IGroupV2Client.GetAvailableAvatarsAsync()
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupSearchResponse> global::BungieNet.Api.IGroupV2Client.GroupSearch(global::BungieNet.GroupsV2.GroupQuery request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/Search/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupSearchResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupResponse> global::BungieNet.Api.IGroupV2Client.GetGroup(long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupResponse> global::BungieNet.Api.IGroupV2Client.GetGroupByName(string groupName, global::BungieNet.GroupsV2.GroupType groupType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (groupName is null)
+			throw new global::System.ArgumentNullException(nameof(groupName));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/Name/"),
+			global::BungieNet.Api.PathPart.Parameter(groupName),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(groupType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupResponse> global::BungieNet.Api.IGroupV2Client.GetGroupByNameV2(global::BungieNet.GroupsV2.GroupNameSearchRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/NameV2/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupOptionalConversation[]> global::BungieNet.Api.IGroupV2Client.GetGroupOptionalConversations(long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/OptionalConversations/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupOptionalConversation[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IGroupV2Client.EditGroup(global::BungieNet.GroupsV2.GroupEditAction request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Edit/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IGroupV2Client.EditClanBanner(global::BungieNet.GroupsV2.ClanBanner request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/EditClanBanner/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IGroupV2Client.EditFounderOptions(global::BungieNet.GroupsV2.GroupOptionsEditAction request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/EditFounderOptions/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<long> global::BungieNet.Api.IGroupV2Client.AddOptionalConversation(global::BungieNet.GroupsV2.GroupOptionalConversationAddRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/OptionalConversations/Add/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<long>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<long> global::BungieNet.Api.IGroupV2Client.EditOptionalConversation(global::BungieNet.GroupsV2.GroupOptionalConversationEditRequest request, long conversationId, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/OptionalConversations/Edit/"),
+			global::BungieNet.Api.PathPart.Parameter(conversationId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<long>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMember> global::BungieNet.Api.IGroupV2Client.GetMembersOfGroup(global::BungieNet.GroupsV2.RuntimeGroupMemberType memberType, string nameSearch, int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "GroupV2", "GetAvailableAvatars" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<int, string>>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("memberType", memberType),
+			global::BungieNet.Api.QueryStringItem.Create("nameSearch", nameSearch)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.SearchResultOfGroupMember>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Config.GroupTheme[] IGroupV2Client.GetAvailableThemes() => GroupV2.GetAvailableThemesAsync().GetAwaiter().GetResult();
-		Task<Config.GroupTheme[]> IGroupV2Client.GetAvailableThemesAsync()
-		{
-			string[] pathSegments = new string[] { "GroupV2", "GetAvailableThemes" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityArrayAsync<Config.GroupTheme>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMember> global::BungieNet.Api.IGroupV2Client.GetAdminsAndFounderOfGroup(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/AdminsAndFounder/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.SearchResultOfGroupMember>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		bool IGroupV2Client.GetUserClanInviteSetting(BungieMembershipType mType) => GroupV2.GetUserClanInviteSettingAsync(mType).GetAwaiter().GetResult();
-		Task<bool> IGroupV2Client.GetUserClanInviteSettingAsync(BungieMembershipType mType)
-		{
-			string[] pathSegments = new string[] { "GroupV2", "GetUserClanInviteSetting", ((int)mType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<bool>(uri);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IGroupV2Client.EditGroupMembership(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.GroupsV2.RuntimeGroupMemberType memberType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/SetMembershipType/"),
+			global::BungieNet.Api.PathPart.Parameter(memberType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		GroupsV2.GroupV2Card[] IGroupV2Client.GetRecommendedGroups(GroupsV2.GroupType groupType, GroupsV2.GroupDateRange createDateRange) => GroupV2.GetRecommendedGroupsAsync(groupType, createDateRange).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupV2Card[]> IGroupV2Client.GetRecommendedGroupsAsync(GroupsV2.GroupType groupType, GroupsV2.GroupDateRange createDateRange)
-		{
-			string[] pathSegments = new string[] { "GroupV2", "Recommended", ((int)groupType).ToString(), ((int)createDateRange).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityArrayAsync<GroupsV2.GroupV2Card>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupMemberLeaveResult> global::BungieNet.Api.IGroupV2Client.KickMember(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/Kick/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupMemberLeaveResult>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		GroupsV2.GroupSearchResponse IGroupV2Client.GroupSearch(GroupsV2.GroupQuery groupQuery) => GroupV2.GroupSearchAsync(groupQuery).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupSearchResponse> IGroupV2Client.GroupSearchAsync(GroupsV2.GroupQuery groupQuery)
-		{
-			string[] pathSegments = new string[] { "GroupV2", "Search" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupQuery, GroupsV2.GroupSearchResponse>(uri, groupQuery);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IGroupV2Client.BanMember(global::BungieNet.GroupsV2.GroupBanRequest request, long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/Ban/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		GroupsV2.GroupResponse IGroupV2Client.GetGroup(long groupId) => GroupV2.GetGroupAsync(groupId).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupResponse> IGroupV2Client.GetGroupAsync(long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<GroupsV2.GroupResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IGroupV2Client.UnbanMember(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/Unban/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		GroupsV2.GroupResponse IGroupV2Client.GetGroupByName(string groupName, GroupsV2.GroupType groupType) => GroupV2.GetGroupByNameAsync(groupName, groupType).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupResponse> IGroupV2Client.GetGroupByNameAsync(string groupName, GroupsV2.GroupType groupType)
-		{
-			if (groupName is null)
-				throw new ArgumentNullException(nameof(groupName));
-			string[] pathSegments = new string[] { "GroupV2", "Name", groupName, ((int)groupType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<GroupsV2.GroupResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupBan> global::BungieNet.Api.IGroupV2Client.GetBannedMembersOfGroup(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Banned/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.SearchResultOfGroupBan>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		GroupsV2.GroupResponse IGroupV2Client.GetGroupByNameV2(GroupsV2.GroupNameSearchRequest groupNameSearchRequest) => GroupV2.GetGroupByNameV2Async(groupNameSearchRequest).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupResponse> IGroupV2Client.GetGroupByNameV2Async(GroupsV2.GroupNameSearchRequest groupNameSearchRequest)
-		{
-			string[] pathSegments = new string[] { "GroupV2", "NameV2" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupNameSearchRequest, GroupsV2.GroupResponse>(uri, groupNameSearchRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupEditHistory> global::BungieNet.Api.IGroupV2Client.GetGroupEditHistory(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/EditHistory/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.SearchResultOfGroupEditHistory>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		GroupsV2.GroupOptionalConversation[] IGroupV2Client.GetGroupOptionalConversations(long groupId) => GroupV2.GetGroupOptionalConversationsAsync(groupId).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupOptionalConversation[]> IGroupV2Client.GetGroupOptionalConversationsAsync(long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "OptionalConversations" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityArrayAsync<GroupsV2.GroupOptionalConversation>(uri);
-		}
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.IGroupV2Client.AbdicateFoundership(long founderIdNew, long groupId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Admin/AbdicateFoundership/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(founderIdNew),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IGroupV2Client.EditGroup(GroupsV2.GroupEditAction groupEditAction, long groupId) => GroupV2.EditGroupAsync(groupEditAction, groupId).GetAwaiter().GetResult();
-		Task<int> IGroupV2Client.EditGroupAsync(GroupsV2.GroupEditAction groupEditAction, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Edit" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupEditAction, int>(uri, groupEditAction);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMemberApplication> global::BungieNet.Api.IGroupV2Client.GetPendingMemberships(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/Pending/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.SearchResultOfGroupMemberApplication>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IGroupV2Client.EditClanBanner(GroupsV2.ClanBanner clanBanner, long groupId) => GroupV2.EditClanBannerAsync(clanBanner, groupId).GetAwaiter().GetResult();
-		Task<int> IGroupV2Client.EditClanBannerAsync(GroupsV2.ClanBanner clanBanner, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "EditClanBanner" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.ClanBanner, int>(uri, clanBanner);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.SearchResultOfGroupMemberApplication> global::BungieNet.Api.IGroupV2Client.GetInvitedIndividuals(int currentpage, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/InvitedIndividuals/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.SearchResultOfGroupMemberApplication>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IGroupV2Client.EditFounderOptions(GroupsV2.GroupOptionsEditAction groupOptionsEditAction, long groupId) => GroupV2.EditFounderOptionsAsync(groupOptionsEditAction, groupId).GetAwaiter().GetResult();
-		Task<int> IGroupV2Client.EditFounderOptionsAsync(GroupsV2.GroupOptionsEditAction groupOptionsEditAction, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "EditFounderOptions" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupOptionsEditAction, int>(uri, groupOptionsEditAction);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> global::BungieNet.Api.IGroupV2Client.ApproveAllPending(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/ApproveAll/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Entities.EntityActionResult[]>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		long IGroupV2Client.AddOptionalConversation(GroupsV2.GroupOptionalConversationAddRequest groupOptionalConversationAddRequest, long groupId) => GroupV2.AddOptionalConversationAsync(groupOptionalConversationAddRequest, groupId).GetAwaiter().GetResult();
-		Task<long> IGroupV2Client.AddOptionalConversationAsync(GroupsV2.GroupOptionalConversationAddRequest groupOptionalConversationAddRequest, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "OptionalConversations", "Add" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupOptionalConversationAddRequest, long>(uri, groupOptionalConversationAddRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> global::BungieNet.Api.IGroupV2Client.DenyAllPending(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/DenyAll/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Entities.EntityActionResult[]>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		long IGroupV2Client.EditOptionalConversation(GroupsV2.GroupOptionalConversationEditRequest groupOptionalConversationEditRequest, long groupId, long conversationId) => GroupV2.EditOptionalConversationAsync(groupOptionalConversationEditRequest, groupId, conversationId).GetAwaiter().GetResult();
-		Task<long> IGroupV2Client.EditOptionalConversationAsync(GroupsV2.GroupOptionalConversationEditRequest groupOptionalConversationEditRequest, long groupId, long conversationId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "OptionalConversations", "Edit", conversationId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupOptionalConversationEditRequest, long>(uri, groupOptionalConversationEditRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> global::BungieNet.Api.IGroupV2Client.ApprovePendingForList(global::BungieNet.GroupsV2.GroupApplicationListRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/ApproveList/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Entities.EntityActionResult[]>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		SearchResultOfGroupMember IGroupV2Client.GetMembersOfGroup(long groupId, int currentpage, GroupsV2.RuntimeGroupMemberType memberType, string nameSearch) => GroupV2.GetMembersOfGroupAsync(groupId, currentpage, memberType, nameSearch).GetAwaiter().GetResult();
-		Task<SearchResultOfGroupMember> IGroupV2Client.GetMembersOfGroupAsync(long groupId, int currentpage, GroupsV2.RuntimeGroupMemberType memberType, string nameSearch)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("currentpage", currentpage.ToString()),
-				new QueryStringItem("memberType", ((int)memberType).ToString()),
-				new QueryStringItem("nameSearch", (nameSearch ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfGroupMember>(uri);
-		}
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.IGroupV2Client.ApprovePending(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/Approve/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		SearchResultOfGroupMember IGroupV2Client.GetAdminsAndFounderOfGroup(long groupId, int currentpage) => GroupV2.GetAdminsAndFounderOfGroupAsync(groupId, currentpage).GetAwaiter().GetResult();
-		Task<SearchResultOfGroupMember> IGroupV2Client.GetAdminsAndFounderOfGroupAsync(long groupId, int currentpage)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "AdminsAndFounder" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("currentpage", currentpage.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfGroupMember>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Entities.EntityActionResult[]> global::BungieNet.Api.IGroupV2Client.DenyPendingForList(global::BungieNet.GroupsV2.GroupApplicationListRequest request, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/DenyList/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Entities.EntityActionResult[]>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IGroupV2Client.EditGroupMembership(long groupId, BungieMembershipType membershipType, long membershipId, GroupsV2.RuntimeGroupMemberType memberType) => GroupV2.EditGroupMembershipAsync(groupId, membershipType, membershipId, memberType).GetAwaiter().GetResult();
-		Task<int> IGroupV2Client.EditGroupMembershipAsync(long groupId, BungieMembershipType membershipType, long membershipId, GroupsV2.RuntimeGroupMemberType memberType)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", ((int)membershipType).ToString(), membershipId.ToString(), "SetMembershipType", ((int)memberType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<int>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GetGroupsForMemberResponse> global::BungieNet.Api.IGroupV2Client.GetGroupsForMember(global::BungieNet.GroupsV2.GroupsForMemberFilter filter, global::BungieNet.GroupsV2.GroupType groupType, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/User/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(filter),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(groupType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GetGroupsForMemberResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		GroupsV2.GroupMemberLeaveResult IGroupV2Client.KickMember(long groupId, BungieMembershipType membershipType, long membershipId) => GroupV2.KickMemberAsync(groupId, membershipType, membershipId).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupMemberLeaveResult> IGroupV2Client.KickMemberAsync(long groupId, BungieMembershipType membershipType, long membershipId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", ((int)membershipType).ToString(), membershipId.ToString(), "Kick" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupMemberLeaveResult>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupMembershipSearchResponse> global::BungieNet.Api.IGroupV2Client.RecoverGroupForFounder(global::BungieNet.GroupsV2.GroupType groupType, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/Recover/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(groupType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupMembershipSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IGroupV2Client.BanMember(GroupsV2.GroupBanRequest groupBanRequest, long groupId, BungieMembershipType membershipType, long membershipId) => GroupV2.BanMemberAsync(groupBanRequest, groupId, membershipType, membershipId).GetAwaiter().GetResult();
-		Task<int> IGroupV2Client.BanMemberAsync(GroupsV2.GroupBanRequest groupBanRequest, long groupId, BungieMembershipType membershipType, long membershipId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", ((int)membershipType).ToString(), membershipId.ToString(), "Ban" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupBanRequest, int>(uri, groupBanRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupPotentialMembershipSearchResponse> global::BungieNet.Api.IGroupV2Client.GetPotentialGroupsForMember(global::BungieNet.GroupsV2.GroupPotentialMemberStatus filter, global::BungieNet.GroupsV2.GroupType groupType, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/User/Potential/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(filter),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(groupType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupPotentialMembershipSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IGroupV2Client.UnbanMember(long groupId, BungieMembershipType membershipType, long membershipId) => GroupV2.UnbanMemberAsync(groupId, membershipType, membershipId).GetAwaiter().GetResult();
-		Task<int> IGroupV2Client.UnbanMemberAsync(long groupId, BungieMembershipType membershipType, long membershipId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", ((int)membershipType).ToString(), membershipId.ToString(), "Unban" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<int>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupApplicationResponse> global::BungieNet.Api.IGroupV2Client.IndividualGroupInvite(global::BungieNet.GroupsV2.GroupApplicationRequest request, long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/IndividualInvite/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupApplicationResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		SearchResultOfGroupBan IGroupV2Client.GetBannedMembersOfGroup(long groupId, int currentpage) => GroupV2.GetBannedMembersOfGroupAsync(groupId, currentpage).GetAwaiter().GetResult();
-		Task<SearchResultOfGroupBan> IGroupV2Client.GetBannedMembersOfGroupAsync(long groupId, int currentpage)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Banned" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("currentpage", currentpage.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfGroupBan>(uri);
-		}
-
-		bool IGroupV2Client.AbdicateFoundership(long groupId, BungieMembershipType membershipType, long founderIdNew) => GroupV2.AbdicateFoundershipAsync(groupId, membershipType, founderIdNew).GetAwaiter().GetResult();
-		Task<bool> IGroupV2Client.AbdicateFoundershipAsync(long groupId, BungieMembershipType membershipType, long founderIdNew)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Admin", "AbdicateFoundership", ((int)membershipType).ToString(), founderIdNew.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
-
-		SearchResultOfGroupMemberApplication IGroupV2Client.GetPendingMemberships(long groupId, int currentpage) => GroupV2.GetPendingMembershipsAsync(groupId, currentpage).GetAwaiter().GetResult();
-		Task<SearchResultOfGroupMemberApplication> IGroupV2Client.GetPendingMembershipsAsync(long groupId, int currentpage)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "Pending" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("currentpage", currentpage.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfGroupMemberApplication>(uri);
-		}
-
-		SearchResultOfGroupMemberApplication IGroupV2Client.GetInvitedIndividuals(long groupId, int currentpage) => GroupV2.GetInvitedIndividualsAsync(groupId, currentpage).GetAwaiter().GetResult();
-		Task<SearchResultOfGroupMemberApplication> IGroupV2Client.GetInvitedIndividualsAsync(long groupId, int currentpage)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "InvitedIndividuals" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("currentpage", currentpage.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<SearchResultOfGroupMemberApplication>(uri);
-		}
-
-		Entities.EntityActionResult[] IGroupV2Client.ApproveAllPending(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId) => GroupV2.ApproveAllPendingAsync(groupApplicationRequest, groupId).GetAwaiter().GetResult();
-		Task<Entities.EntityActionResult[]> IGroupV2Client.ApproveAllPendingAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "ApproveAll" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityArrayAsync<GroupsV2.GroupApplicationRequest, Entities.EntityActionResult>(uri, groupApplicationRequest);
-		}
-
-		Entities.EntityActionResult[] IGroupV2Client.DenyAllPending(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId) => GroupV2.DenyAllPendingAsync(groupApplicationRequest, groupId).GetAwaiter().GetResult();
-		Task<Entities.EntityActionResult[]> IGroupV2Client.DenyAllPendingAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "DenyAll" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityArrayAsync<GroupsV2.GroupApplicationRequest, Entities.EntityActionResult>(uri, groupApplicationRequest);
-		}
-
-		Entities.EntityActionResult[] IGroupV2Client.ApprovePendingForList(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId) => GroupV2.ApprovePendingForListAsync(groupApplicationListRequest, groupId).GetAwaiter().GetResult();
-		Task<Entities.EntityActionResult[]> IGroupV2Client.ApprovePendingForListAsync(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "ApproveList" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityArrayAsync<GroupsV2.GroupApplicationListRequest, Entities.EntityActionResult>(uri, groupApplicationListRequest);
-		}
-
-		bool IGroupV2Client.ApprovePending(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId) => GroupV2.ApprovePendingAsync(groupApplicationRequest, groupId, membershipType, membershipId).GetAwaiter().GetResult();
-		Task<bool> IGroupV2Client.ApprovePendingAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "Approve", ((int)membershipType).ToString(), membershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupApplicationRequest, bool>(uri, groupApplicationRequest);
-		}
-
-		Entities.EntityActionResult[] IGroupV2Client.DenyPendingForList(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId) => GroupV2.DenyPendingForListAsync(groupApplicationListRequest, groupId).GetAwaiter().GetResult();
-		Task<Entities.EntityActionResult[]> IGroupV2Client.DenyPendingForListAsync(GroupsV2.GroupApplicationListRequest groupApplicationListRequest, long groupId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "DenyList" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityArrayAsync<GroupsV2.GroupApplicationListRequest, Entities.EntityActionResult>(uri, groupApplicationListRequest);
-		}
-
-		GroupsV2.GetGroupsForMemberResponse IGroupV2Client.GetGroupsForMember(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupsForMemberFilter filter, GroupsV2.GroupType groupType) => GroupV2.GetGroupsForMemberAsync(membershipType, membershipId, filter, groupType).GetAwaiter().GetResult();
-		Task<GroupsV2.GetGroupsForMemberResponse> IGroupV2Client.GetGroupsForMemberAsync(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupsForMemberFilter filter, GroupsV2.GroupType groupType)
-		{
-			string[] pathSegments = new string[] { "GroupV2", "User", ((int)membershipType).ToString(), membershipId.ToString(), ((int)filter).ToString(), ((int)groupType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<GroupsV2.GetGroupsForMemberResponse>(uri);
-		}
-
-		GroupsV2.GroupMembershipSearchResponse IGroupV2Client.RecoverGroupForFounder(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupType groupType) => GroupV2.RecoverGroupForFounderAsync(membershipType, membershipId, groupType).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupMembershipSearchResponse> IGroupV2Client.RecoverGroupForFounderAsync(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupType groupType)
-		{
-			string[] pathSegments = new string[] { "GroupV2", "Recover", ((int)membershipType).ToString(), membershipId.ToString(), ((int)groupType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<GroupsV2.GroupMembershipSearchResponse>(uri);
-		}
-
-		GroupsV2.GroupPotentialMembershipSearchResponse IGroupV2Client.GetPotentialGroupsForMember(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupPotentialMemberStatus filter, GroupsV2.GroupType groupType) => GroupV2.GetPotentialGroupsForMemberAsync(membershipType, membershipId, filter, groupType).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupPotentialMembershipSearchResponse> IGroupV2Client.GetPotentialGroupsForMemberAsync(BungieMembershipType membershipType, long membershipId, GroupsV2.GroupPotentialMemberStatus filter, GroupsV2.GroupType groupType)
-		{
-			string[] pathSegments = new string[] { "GroupV2", "User", "Potential", ((int)membershipType).ToString(), membershipId.ToString(), ((int)filter).ToString(), ((int)groupType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<GroupsV2.GroupPotentialMembershipSearchResponse>(uri);
-		}
-
-		GroupsV2.GroupApplicationResponse IGroupV2Client.IndividualGroupInvite(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId) => GroupV2.IndividualGroupInviteAsync(groupApplicationRequest, groupId, membershipType, membershipId).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupApplicationResponse> IGroupV2Client.IndividualGroupInviteAsync(GroupsV2.GroupApplicationRequest groupApplicationRequest, long groupId, BungieMembershipType membershipType, long membershipId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "IndividualInvite", ((int)membershipType).ToString(), membershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupApplicationRequest, GroupsV2.GroupApplicationResponse>(uri, groupApplicationRequest);
-		}
-
-		GroupsV2.GroupApplicationResponse IGroupV2Client.IndividualGroupInviteCancel(long groupId, BungieMembershipType membershipType, long membershipId) => GroupV2.IndividualGroupInviteCancelAsync(groupId, membershipType, membershipId).GetAwaiter().GetResult();
-		Task<GroupsV2.GroupApplicationResponse> IGroupV2Client.IndividualGroupInviteCancelAsync(long groupId, BungieMembershipType membershipType, long membershipId)
-		{
-			string[] pathSegments = new string[] { "GroupV2", groupId.ToString(), "Members", "IndividualInviteCancel", ((int)membershipType).ToString(), membershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<GroupsV2.GroupApplicationResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.GroupsV2.GroupApplicationResponse> global::BungieNet.Api.IGroupV2Client.IndividualGroupInviteCancel(long groupId, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/GroupV2/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/Members/IndividualInviteCancel/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.GroupsV2.GroupApplicationResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

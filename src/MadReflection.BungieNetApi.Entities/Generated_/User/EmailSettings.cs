@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+/// <summary>
+/// The set of all email subscription/opt-in settings and definitions.
+/// </summary>
+public partial class EmailSettings
 {
 	/// <summary>
-	/// The set of all email subscription/opt-in settings and definitions.
+	/// Keyed by the name identifier of the opt-in definition.
 	/// </summary>
-	public partial class EmailSettings
-	{
-		[JsonProperty("optInDefinitions")]
-		public System.Collections.Generic.Dictionary<string, User.EmailOptInDefinition> OptInDefinitions { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("optInDefinitions")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.User.EmailOptInDefinition> OptInDefinitions { get; set; }
 
-		[JsonProperty("subscriptionDefinitions")]
-		public System.Collections.Generic.Dictionary<string, User.EmailSubscriptionDefinition> SubscriptionDefinitions { get; set; }
+	/// <summary>
+	/// Keyed by the name identifier of the Subscription definition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("subscriptionDefinitions")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.User.EmailSubscriptionDefinition> SubscriptionDefinitions { get; set; }
 
-		[JsonProperty("views")]
-		public System.Collections.Generic.Dictionary<string, User.EmailViewDefinition> Views { get; set; }
-	}
+	/// <summary>
+	/// Keyed by the name identifier of the View definition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("views")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.User.EmailViewDefinition> Views { get; set; }
 }

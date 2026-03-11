@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Director;
 
-namespace BungieNet.Destiny.Definitions.Director
+/// <summary>
+/// Represents a single state that a graph node might end up in. Depending on what's going on in the game, graph nodes could be shown in different ways or even excluded from view entirely.
+/// </summary>
+public partial class DestinyActivityGraphNodeStateEntry
 {
-	/// <summary>
-	/// Represents a single state that a graph node might end up in. Depending on what's going on in the game, graph nodes could be shown in different ways or even excluded from view entirely.
-	/// </summary>
-	public partial class DestinyActivityGraphNodeStateEntry
-	{
-		[JsonProperty("state")]
-		public Destiny.DestinyGraphNodeState State { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("state")]
+	public global::BungieNet.Destiny.DestinyGraphNodeState State { get; set; }
 }

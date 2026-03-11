@@ -7,26 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupOptionalConversation
 {
-	public partial class GroupOptionalConversation
-	{
-		[JsonProperty("groupId")]
-		public long GroupId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupId")]
+	public long? GroupId { get; set; }
 
-		[JsonProperty("conversationId")]
-		public long ConversationId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("conversationId")]
+	public long? ConversationId { get; set; }
 
-		[JsonProperty("chatEnabled")]
-		public bool ChatEnabled { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("chatEnabled")]
+	public bool? ChatEnabled { get; set; }
 
-		[JsonProperty("chatName")]
-		public string ChatName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("chatName")]
+	public string ChatName { get; set; }
 
-		[JsonProperty("chatSecurity")]
-		public GroupsV2.ChatSecuritySetting ChatSecurity { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("chatSecurity")]
+	public global::BungieNet.GroupsV2.ChatSecuritySetting ChatSecurity { get; set; }
 }

@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// The definition of an item and quantity required in a character's inventory in order to perform an action.
+/// </summary>
+public partial class DestinyItemActionRequiredItemDefinition
 {
 	/// <summary>
-	/// The definition of an item and quantity required in a character's inventory in order to perform an action.
+	/// The minimum quantity of the item you have to have.
 	/// </summary>
-	public partial class DestinyItemActionRequiredItemDefinition
-	{
-		[JsonProperty("count")]
-		public int Count { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("count")]
+	public int? Count { get; set; }
 
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	/// <summary>
+	/// The hash identifier of the item you need to have. Use it to look up the DestinyInventoryItemDefinition for more info.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("deleteOnAction")]
-		public bool DeleteOnAction { get; set; }
-	}
+	/// <summary>
+	/// If true, the item/quantity will be deleted from your inventory when the action is performed. Otherwise, you'll retain these required items after the action is complete.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("deleteOnAction")]
+	public bool? DeleteOnAction { get; set; }
 }

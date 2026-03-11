@@ -7,23 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+/// <summary>
+/// Defines a single subscription: permission to send emails for a specific, focused subject (generally timeboxed, such as for a specific release of a product or feature).
+/// </summary>
+public partial class EmailSubscriptionDefinition
 {
 	/// <summary>
-	/// Defines a single subscription: permission to send emails for a specific, focused subject (generally timeboxed, such as for a specific release of a product or feature).
+	/// The unique identifier for this subscription.
 	/// </summary>
-	public partial class EmailSubscriptionDefinition
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("localization")]
-		public System.Collections.Generic.Dictionary<string, User.EMailSettingSubscriptionLocalization> Localization { get; set; }
+	/// <summary>
+	/// A dictionary of localized text for the EMail Opt-in setting, keyed by the locale.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("localization")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.User.EMailSettingSubscriptionLocalization> Localization { get; set; }
 
-		[JsonProperty("value")]
-		public long Value { get; set; }
-	}
+	/// <summary>
+	/// The bitflag value for this subscription. Should be a unique power of two value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public long? Value { get; set; }
 }

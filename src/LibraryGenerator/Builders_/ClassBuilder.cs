@@ -1,68 +1,52 @@
-﻿using static LibraryGenerator.Util;
+﻿using LibraryGenerator.Writing;
 
 namespace LibraryGenerator;
 
 public class ClassBuilder : TypeBuilder
 {
-	public ClassBuilder(string name)
+	public ClassBuilder(string name, IEnumerable<PropertyBuilder> properties)
 		: base(name)
 	{
+		Properties = properties.ToArray();
 	}
 
 	public TypeReference BaseType { get; set; }
-	public List<PropertyBuilder> Properties { get; } = [];
+	public PropertyBuilder[] Properties { get; set; }
 
-	public override void Write(TextWriter writer)
+	public override void Write(TextWriter writer, IndentationProvider indent)
 	{
-		writer.WriteLine("using System;");
-		writer.WriteLine("using Newtonsoft.Json;");
+		writer.Write(indent);
+		writer.WriteLine($"namespace {JoinName(Constants.RootNamespace, Namespace)};");
 		writer.WriteLine();
-
-		writer.WriteLine($"namespace {JoinName(Constants.RootNamespace, Namespace)}");
-		writer.WriteLine("{");
 
 		if (!string.IsNullOrEmpty(Description))
 		{
-			writer.WriteLine("\t/// <summary>");
-			foreach (string line in Description.Split(["\r\n"], StringSplitOptions.None))
-				writer.WriteLine($"\t/// {EscapeHtmlString(line)}");
-			writer.WriteLine("\t/// </summary>");
+			writer.Write(indent);
+			writer.WriteLine("/// <summary>");
+			foreach (string line in Description.Split("\r\n", StringSplitOptions.None))
+			{
+				writer.Write(indent);
+				writer.WriteLine($"/// {EscapeHtmlString(line)}");
+			}
+			writer.Write(indent);
+			writer.WriteLine("/// </summary>");
 		}
 
-		writer.Write($"\tpublic partial class {Name}");
+		writer.Write(indent);
+		writer.Write($"public partial class {Name}");
 		if (BaseType.IsValid)
 			writer.Write($" : {BaseType.QualifiedName}");
 		writer.WriteLine();
-		writer.WriteLine("\t{");
 
-		WriteProperties(writer);
-
-		writer.WriteLine("\t}");
-
-		writer.WriteLine("}");
-	}
-
-	protected void WriteProperties(TextWriter writer)
-	{
-		int lastPropertyIndex = Properties.Count - 1;
-		for (int index = 0; index <= lastPropertyIndex; index++)
+		using (new CodeBlock(writer, indent))
 		{
-			PropertyBuilder property = Properties[index];
-			string typeName = property.Type.QualifiedName;
-
-			if (!string.IsNullOrEmpty(property.Description))
+			foreach (var (index, property) in Properties.Index())
 			{
-				writer.WriteLine("\t\t/// <summary>");
-				foreach (string line in property.Description.Split(["\r\n"], StringSplitOptions.None))
-					writer.WriteLine($"\t\t/// {EscapeHtmlString(line)}");
-				writer.WriteLine("\t\t/// </summary>");
+				if (index > 0)
+					writer.WriteLine();
+
+				property.Write(writer, indent);
 			}
-
-			writer.WriteLine($"\t\t[JsonProperty(\"{property.JsonName}\")]");
-			writer.WriteLine($"\t\tpublic {typeName} {property.Name} {{ get; set; }}");
-
-			if (index < lastPropertyIndex)
-				writer.WriteLine();
 		}
 	}
 }

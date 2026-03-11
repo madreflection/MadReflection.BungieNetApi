@@ -7,126 +7,142 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface IUserClient
 {
-	public interface IUserClient
+	global::System.Threading.Tasks.Task<global::BungieNet.User.GeneralUser> GetBungieNetUserById(long id, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, string>> GetSanitizedPlatformDisplayNames(long membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.User.Models.GetCredentialTypesForAccountResponse[]> GetCredentialTypesForTargetAccount(long membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Config.UserTheme[]> GetAvailableThemes(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.User.UserMembershipData> GetMembershipDataById(long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.User.UserMembershipData> GetMembershipDataForCurrentUser(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.User.HardLinkedUserMembership> GetMembershipFromHardLinkedCredential(string credential, global::BungieNet.BungieCredentialType crType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.User.UserSearchResponse> SearchByGlobalNamePrefix(string displayNamePrefix, int page, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.User.UserSearchResponse> SearchByGlobalNamePost(global::BungieNet.User.UserSearchPrefixRequest request, int page, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.IUserClient User { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.IUserClient
+{
+	public global::BungieNet.Api.IUserClient User => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.GeneralUser> global::BungieNet.Api.IUserClient.GetBungieNetUserById(long id, global::System.Threading.CancellationToken cancellationToken)
 	{
-		User.GeneralUser GetBungieNetUserById(long id);
-		Task<User.GeneralUser> GetBungieNetUserByIdAsync(long id);
-
-		System.Collections.Generic.Dictionary<BungieCredentialType, string> GetSanitizedPlatformDisplayNames(long membershipId);
-		Task<System.Collections.Generic.Dictionary<BungieCredentialType, string>> GetSanitizedPlatformDisplayNamesAsync(long membershipId);
-
-		User.Models.GetCredentialTypesForAccountResponse[] GetCredentialTypesForTargetAccount(long membershipId);
-		Task<User.Models.GetCredentialTypesForAccountResponse[]> GetCredentialTypesForTargetAccountAsync(long membershipId);
-
-		Config.UserTheme[] GetAvailableThemes();
-		Task<Config.UserTheme[]> GetAvailableThemesAsync();
-
-		User.UserMembershipData GetMembershipDataById(long membershipId, BungieMembershipType membershipType);
-		Task<User.UserMembershipData> GetMembershipDataByIdAsync(long membershipId, BungieMembershipType membershipType);
-
-		User.UserMembershipData GetMembershipDataForCurrentUser();
-		Task<User.UserMembershipData> GetMembershipDataForCurrentUserAsync();
-
-		User.HardLinkedUserMembership GetMembershipFromHardLinkedCredential(BungieCredentialType crType, string credential);
-		Task<User.HardLinkedUserMembership> GetMembershipFromHardLinkedCredentialAsync(BungieCredentialType crType, string credential);
-
-		User.UserSearchResponse SearchByGlobalNamePrefix(string displayNamePrefix, int page);
-		Task<User.UserSearchResponse> SearchByGlobalNamePrefixAsync(string displayNamePrefix, int page);
-
-		User.UserSearchResponse SearchByGlobalNamePost(User.UserSearchPrefixRequest userSearchPrefixRequest, int page);
-		Task<User.UserSearchResponse> SearchByGlobalNamePostAsync(User.UserSearchPrefixRequest userSearchPrefixRequest, int page);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/GetBungieNetUserById/"),
+			global::BungieNet.Api.PathPart.Parameter(id),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.GeneralUser>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, string>> global::BungieNet.Api.IUserClient.GetSanitizedPlatformDisplayNames(long membershipId, global::System.Threading.CancellationToken cancellationToken)
 	{
-		IUserClient User { get; }
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/GetSanitizedPlatformDisplayNames/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, string>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : IUserClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.Models.GetCredentialTypesForAccountResponse[]> global::BungieNet.Api.IUserClient.GetCredentialTypesForTargetAccount(long membershipId, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public IUserClient User => this;
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/GetCredentialTypesForTargetAccount/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.Models.GetCredentialTypesForAccountResponse[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
+	async global::System.Threading.Tasks.Task<global::BungieNet.Config.UserTheme[]> global::BungieNet.Api.IUserClient.GetAvailableThemes(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/GetAvailableThemes/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Config.UserTheme[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		User.GeneralUser IUserClient.GetBungieNetUserById(long id) => User.GetBungieNetUserByIdAsync(id).GetAwaiter().GetResult();
-		Task<User.GeneralUser> IUserClient.GetBungieNetUserByIdAsync(long id)
-		{
-			string[] pathSegments = new string[] { "User", "GetBungieNetUserById", id.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<User.GeneralUser>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.UserMembershipData> global::BungieNet.Api.IUserClient.GetMembershipDataById(long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/GetMembershipsById/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.UserMembershipData>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<BungieCredentialType, string> IUserClient.GetSanitizedPlatformDisplayNames(long membershipId) => User.GetSanitizedPlatformDisplayNamesAsync(membershipId).GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<BungieCredentialType, string>> IUserClient.GetSanitizedPlatformDisplayNamesAsync(long membershipId)
-		{
-			string[] pathSegments = new string[] { "User", "GetSanitizedPlatformDisplayNames", membershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<BungieCredentialType, string>>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.UserMembershipData> global::BungieNet.Api.IUserClient.GetMembershipDataForCurrentUser(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/GetMembershipsForCurrentUser/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.UserMembershipData>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		User.Models.GetCredentialTypesForAccountResponse[] IUserClient.GetCredentialTypesForTargetAccount(long membershipId) => User.GetCredentialTypesForTargetAccountAsync(membershipId).GetAwaiter().GetResult();
-		Task<User.Models.GetCredentialTypesForAccountResponse[]> IUserClient.GetCredentialTypesForTargetAccountAsync(long membershipId)
-		{
-			string[] pathSegments = new string[] { "User", "GetCredentialTypesForTargetAccount", membershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityArrayAsync<User.Models.GetCredentialTypesForAccountResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.HardLinkedUserMembership> global::BungieNet.Api.IUserClient.GetMembershipFromHardLinkedCredential(string credential, global::BungieNet.BungieCredentialType crType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (credential is null)
+			throw new global::System.ArgumentNullException(nameof(credential));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/GetMembershipFromHardLinkedCredential/"),
+			global::BungieNet.Api.PathPart.Parameter(crType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(credential),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.HardLinkedUserMembership>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Config.UserTheme[] IUserClient.GetAvailableThemes() => User.GetAvailableThemesAsync().GetAwaiter().GetResult();
-		Task<Config.UserTheme[]> IUserClient.GetAvailableThemesAsync()
-		{
-			string[] pathSegments = new string[] { "User", "GetAvailableThemes" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityArrayAsync<Config.UserTheme>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.UserSearchResponse> global::BungieNet.Api.IUserClient.SearchByGlobalNamePrefix(string displayNamePrefix, int page, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (displayNamePrefix is null)
+			throw new global::System.ArgumentNullException(nameof(displayNamePrefix));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/Search/Prefix/"),
+			global::BungieNet.Api.PathPart.Parameter(displayNamePrefix),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.UserSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		User.UserMembershipData IUserClient.GetMembershipDataById(long membershipId, BungieMembershipType membershipType) => User.GetMembershipDataByIdAsync(membershipId, membershipType).GetAwaiter().GetResult();
-		Task<User.UserMembershipData> IUserClient.GetMembershipDataByIdAsync(long membershipId, BungieMembershipType membershipType)
-		{
-			string[] pathSegments = new string[] { "User", "GetMembershipsById", membershipId.ToString(), ((int)membershipType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<User.UserMembershipData>(uri);
-		}
-
-		User.UserMembershipData IUserClient.GetMembershipDataForCurrentUser() => User.GetMembershipDataForCurrentUserAsync().GetAwaiter().GetResult();
-		Task<User.UserMembershipData> IUserClient.GetMembershipDataForCurrentUserAsync()
-		{
-			string[] pathSegments = new string[] { "User", "GetMembershipsForCurrentUser" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<User.UserMembershipData>(uri);
-		}
-
-		User.HardLinkedUserMembership IUserClient.GetMembershipFromHardLinkedCredential(BungieCredentialType crType, string credential) => User.GetMembershipFromHardLinkedCredentialAsync(crType, credential).GetAwaiter().GetResult();
-		Task<User.HardLinkedUserMembership> IUserClient.GetMembershipFromHardLinkedCredentialAsync(BungieCredentialType crType, string credential)
-		{
-			if (credential is null)
-				throw new ArgumentNullException(nameof(credential));
-			string[] pathSegments = new string[] { "User", "GetMembershipFromHardLinkedCredential", ((byte)crType).ToString(), credential };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<User.HardLinkedUserMembership>(uri);
-		}
-
-		User.UserSearchResponse IUserClient.SearchByGlobalNamePrefix(string displayNamePrefix, int page) => User.SearchByGlobalNamePrefixAsync(displayNamePrefix, page).GetAwaiter().GetResult();
-		Task<User.UserSearchResponse> IUserClient.SearchByGlobalNamePrefixAsync(string displayNamePrefix, int page)
-		{
-			if (displayNamePrefix is null)
-				throw new ArgumentNullException(nameof(displayNamePrefix));
-			string[] pathSegments = new string[] { "User", "Search", "Prefix", displayNamePrefix, page.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<User.UserSearchResponse>(uri);
-		}
-
-		User.UserSearchResponse IUserClient.SearchByGlobalNamePost(User.UserSearchPrefixRequest userSearchPrefixRequest, int page) => User.SearchByGlobalNamePostAsync(userSearchPrefixRequest, page).GetAwaiter().GetResult();
-		Task<User.UserSearchResponse> IUserClient.SearchByGlobalNamePostAsync(User.UserSearchPrefixRequest userSearchPrefixRequest, int page)
-		{
-			string[] pathSegments = new string[] { "User", "Search", "GlobalName", page.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<User.UserSearchPrefixRequest, User.UserSearchResponse>(uri, userSearchPrefixRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.UserSearchResponse> global::BungieNet.Api.IUserClient.SearchByGlobalNamePost(global::BungieNet.User.UserSearchPrefixRequest request, int page, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/User/Search/GlobalName/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.UserSearchResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
 	}
 }

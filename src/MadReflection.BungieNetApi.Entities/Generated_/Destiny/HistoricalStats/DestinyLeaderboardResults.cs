@@ -7,18 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Collections.Generic;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public class DestinyLeaderboardResults : global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>
 {
-	public class DestinyLeaderboardResults : Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>
-	{
-		[JsonProperty("focusMembershipId")]
-		public long? FocusMembershipId { get; set; }
+	/// <summary>
+	/// Indicate the membership ID of the account that is the focal point of the provided leaderboards.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("focusMembershipId")]
+	public long? FocusMembershipId { get; set; }
 
-		[JsonProperty("focusCharacterId")]
-		public long? FocusCharacterId { get; set; }
-	}
+	/// <summary>
+	/// Indicate the character ID of the character that is the focal point of the provided leaderboards. May be null, in which case any character from the focus membership can appear in the provided leaderboards.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("focusCharacterId")]
+	public long? FocusCharacterId { get; set; }
 }

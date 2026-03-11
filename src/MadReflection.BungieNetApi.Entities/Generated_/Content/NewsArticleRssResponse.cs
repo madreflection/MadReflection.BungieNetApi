@@ -7,26 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Content;
 
-namespace BungieNet.Content
+public partial class NewsArticleRssResponse
 {
-	public partial class NewsArticleRssResponse
-	{
-		[JsonProperty("NewsArticles")]
-		public Content.NewsArticleRssItem[] NewsArticles { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("CurrentPaginationToken")]
+	public int? CurrentPaginationToken { get; set; }
 
-		[JsonProperty("CurrentPaginationToken")]
-		public int CurrentPaginationToken { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("NextPaginationToken")]
+	public int? NextPaginationToken { get; set; }
 
-		[JsonProperty("NextPaginationToken")]
-		public int? NextPaginationToken { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ResultCountThisPage")]
+	public int? ResultCountThisPage { get; set; }
 
-		[JsonProperty("ResultCountThisPage")]
-		public int ResultCountThisPage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("NewsArticles")]
+	public global::BungieNet.Content.NewsArticleRssItem[] NewsArticles { get; set; }
 
-		[JsonProperty("CategoryFilter")]
-		public string CategoryFilter { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("CategoryFilter")]
+	public string CategoryFilter { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("PagerAction")]
+	public string PagerAction { get; set; }
 }

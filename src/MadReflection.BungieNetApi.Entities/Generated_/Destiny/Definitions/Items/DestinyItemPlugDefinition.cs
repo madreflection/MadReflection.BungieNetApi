@@ -7,66 +7,114 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Items;
 
-namespace BungieNet.Destiny.Definitions.Items
+/// <summary>
+/// If an item is a Plug, its DestinyInventoryItemDefinition.plug property will be populated with an instance of one of these bad boys.
+/// This gives information about when it can be inserted, what the plug's category is (and thus whether it is compatible with a socket... see DestinySocketTypeDefinition for information about Plug Categories and socket compatibility), whether it is enabled and other Plug info.
+/// </summary>
+public partial class DestinyItemPlugDefinition
 {
 	/// <summary>
-	/// If an item is a Plug, its DestinyInventoryItemDefinition.plug property will be populated with an instance of one of these bad boys.
-	/// This gives information about when it can be inserted, what the plug's category is (and thus whether it is compatible with a socket... see DestinySocketTypeDefinition for information about Plug Categories and socket compatibility), whether it is enabled and other Plug info.
+	/// The rules around when this plug can be inserted into a socket, aside from the socket's individual restrictions.
+	/// The live data DestinyItemPlugComponent.insertFailIndexes will be an index into this array, so you can pull out the failure strings appropriate for the user.
 	/// </summary>
-	public partial class DestinyItemPlugDefinition
-	{
-		[JsonProperty("insertionRules")]
-		public Destiny.Definitions.Items.DestinyPlugRuleDefinition[] InsertionRules { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("insertionRules")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyPlugRuleDefinition[] InsertionRules { get; set; }
 
-		[JsonProperty("plugCategoryIdentifier")]
-		public string PlugCategoryIdentifier { get; set; }
+	/// <summary>
+	/// The string identifier for the plug's category. Use the socket's DestinySocketTypeDefinition.plugWhitelist to determine whether this plug can be inserted into the socket.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugCategoryIdentifier")]
+	public string PlugCategoryIdentifier { get; set; }
 
-		[JsonProperty("plugCategoryHash")]
-		public uint PlugCategoryHash { get; set; }
+	/// <summary>
+	/// The hash for the plugCategoryIdentifier. You can use this instead if you wish: I put both in the definition for debugging purposes.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugCategoryHash")]
+	public uint? PlugCategoryHash { get; set; }
 
-		[JsonProperty("onActionRecreateSelf")]
-		public bool OnActionRecreateSelf { get; set; }
+	/// <summary>
+	/// If you successfully socket the item, this will determine whether or not you get "refunded" on the plug.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("onActionRecreateSelf")]
+	public bool? OnActionRecreateSelf { get; set; }
 
-		[JsonProperty("insertionMaterialRequirementHash")]
-		public uint InsertionMaterialRequirementHash { get; set; }
+	/// <summary>
+	/// If inserting this plug requires materials, this is the hash identifier for looking up the DestinyMaterialRequirementSetDefinition for those requirements.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("insertionMaterialRequirementHash")]
+	public uint? InsertionMaterialRequirementHash { get; set; }
 
-		[JsonProperty("previewItemOverrideHash")]
-		public uint PreviewItemOverrideHash { get; set; }
+	/// <summary>
+	/// In the game, if you're inspecting a plug item directly, this will be the item shown with the plug attached. Look up the DestinyInventoryItemDefinition for this hash for the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("previewItemOverrideHash")]
+	public uint? PreviewItemOverrideHash { get; set; }
 
-		[JsonProperty("enabledMaterialRequirementHash")]
-		public uint EnabledMaterialRequirementHash { get; set; }
+	/// <summary>
+	/// It's not enough for the plug to be inserted. It has to be enabled as well. For it to be enabled, it may require materials. This is the hash identifier for the DestinyMaterialRequirementSetDefinition for those requirements, if there is one.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("enabledMaterialRequirementHash")]
+	public uint? EnabledMaterialRequirementHash { get; set; }
 
-		[JsonProperty("enabledRules")]
-		public Destiny.Definitions.Items.DestinyPlugRuleDefinition[] EnabledRules { get; set; }
+	/// <summary>
+	/// The rules around whether the plug, once inserted, is enabled and providing its benefits.
+	/// The live data DestinyItemPlugComponent.enableFailIndexes will be an index into this array, so you can pull out the failure strings appropriate for the user.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("enabledRules")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyPlugRuleDefinition[] EnabledRules { get; set; }
 
-		[JsonProperty("uiPlugLabel")]
-		public string UIPlugLabel { get; set; }
+	/// <summary>
+	/// Plugs can have arbitrary, UI-defined identifiers that the UI designers use to determine the style applied to plugs. Unfortunately, we have neither a definitive list of these labels nor advance warning of when new labels might be applied or how that relates to how they get rendered. If you want to, you can refer to known labels to change your own styles: but know that new ones can be created arbitrarily, and we have no way of associating the labels with any specific UI style guidance... you'll have to piece that together on your end. Or do what we do, and just show plugs more generically, without specialized styles.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("uiPlugLabel")]
+	public string UIPlugLabel { get; set; }
 
-		[JsonProperty("plugStyle")]
-		public Destiny.PlugUiStyles PlugStyle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugStyle")]
+	public global::BungieNet.Destiny.PlugUiStyles PlugStyle { get; set; }
 
-		[JsonProperty("plugAvailability")]
-		public Destiny.PlugAvailabilityMode PlugAvailability { get; set; }
+	/// <summary>
+	/// Indicates the rules about when this plug can be used. See the PlugAvailabilityMode enumeration for more information!
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugAvailability")]
+	public global::BungieNet.Destiny.PlugAvailabilityMode PlugAvailability { get; set; }
 
-		[JsonProperty("alternateUiPlugLabel")]
-		public string AlternateUiPlugLabel { get; set; }
+	/// <summary>
+	/// If the plug meets certain state requirements, it may have an alternative label applied to it. This is the alternative label that will be applied in such a situation.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("alternateUiPlugLabel")]
+	public string AlternateUiPlugLabel { get; set; }
 
-		[JsonProperty("alternatePlugStyle")]
-		public Destiny.PlugUiStyles AlternatePlugStyle { get; set; }
+	/// <summary>
+	/// The alternate plug of the plug: only applies when the item is in states that only the server can know about and control, unfortunately. See AlternateUiPlugLabel for the related label info.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("alternatePlugStyle")]
+	public global::BungieNet.Destiny.PlugUiStyles AlternatePlugStyle { get; set; }
 
-		[JsonProperty("isDummyPlug")]
-		public bool IsDummyPlug { get; set; }
+	/// <summary>
+	/// If TRUE, this plug is used for UI display purposes only, and doesn't have any interesting effects of its own.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isDummyPlug")]
+	public bool? IsDummyPlug { get; set; }
 
-		[JsonProperty("parentItemOverride")]
-		public Destiny.Definitions.Items.DestinyParentItemOverride ParentItemOverride { get; set; }
+	/// <summary>
+	/// Do you ever get the feeling that a system has become so overburdened by edge cases that it probably should have become some other system entirely? So do I!
+	/// In totally unrelated news, Plugs can now override properties of their parent items. This is some of the relevant definition data for those overrides.
+	/// If this is populated, it will have the override data to be applied when this plug is applied to an item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentItemOverride")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyParentItemOverride ParentItemOverride { get; set; }
 
-		[JsonProperty("energyCapacity")]
-		public Destiny.Definitions.Items.DestinyEnergyCapacityEntry EnergyCapacity { get; set; }
+	/// <summary>
+	/// IF not null, this plug provides Energy capacity to the item in which it is socketed. In Armor 2.0 for example, is implemented in a similar way to Masterworks, where visually it's a single area of the UI being clicked on to "Upgrade" to higher energy levels, but it's actually socketing new plugs.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyCapacity")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyEnergyCapacityEntry EnergyCapacity { get; set; }
 
-		[JsonProperty("energyCost")]
-		public Destiny.Definitions.Items.DestinyEnergyCostEntry EnergyCost { get; set; }
-	}
+	/// <summary>
+	/// IF not null, this plug has an energy cost. This contains the details of that cost.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("energyCost")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyEnergyCostEntry EnergyCost { get; set; }
 }

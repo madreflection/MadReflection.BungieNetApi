@@ -7,53 +7,91 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats.Definitions;
 
-namespace BungieNet.Destiny.HistoricalStats.Definitions
+public partial class DestinyHistoricalStatsDefinition
 {
-	public partial class DestinyHistoricalStatsDefinition
-	{
-		[JsonProperty("statId")]
-		public string StatId { get; set; }
+	/// <summary>
+	/// Unique programmer friendly ID for this stat
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("statId")]
+	public string StatId { get; set; }
 
-		[JsonProperty("group")]
-		public Destiny.HistoricalStats.Definitions.DestinyStatsGroupType Group { get; set; }
+	/// <summary>
+	/// Statistic group
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("group")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyStatsGroupType Group { get; set; }
 
-		[JsonProperty("periodTypes")]
-		public Destiny.HistoricalStats.Definitions.PeriodType[] PeriodTypes { get; set; }
+	/// <summary>
+	/// Time periods the statistic covers
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("periodTypes")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.PeriodType[] PeriodTypes { get; set; }
 
-		[JsonProperty("modes")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] Modes { get; set; }
+	/// <summary>
+	/// Game modes where this statistic can be reported.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("modes")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] Modes { get; set; }
 
-		[JsonProperty("category")]
-		public Destiny.HistoricalStats.Definitions.DestinyStatsCategoryType Category { get; set; }
+	/// <summary>
+	/// Category for the stat.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("category")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyStatsCategoryType Category { get; set; }
 
-		[JsonProperty("statName")]
-		public string StatName { get; set; }
+	/// <summary>
+	/// Display name
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("statName")]
+	public string StatName { get; set; }
 
-		[JsonProperty("statNameAbbr")]
-		public string StatNameAbbr { get; set; }
+	/// <summary>
+	/// Display name abbreviated
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("statNameAbbr")]
+	public string StatNameAbbr { get; set; }
 
-		[JsonProperty("statDescription")]
-		public string StatDescription { get; set; }
+	/// <summary>
+	/// Description of a stat if applicable.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("statDescription")]
+	public string StatDescription { get; set; }
 
-		[JsonProperty("unitType")]
-		public Destiny.HistoricalStats.Definitions.UnitType UnitType { get; set; }
+	/// <summary>
+	/// Unit, if any, for the statistic
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("unitType")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.UnitType UnitType { get; set; }
 
-		[JsonProperty("iconImage")]
-		public string IconImage { get; set; }
+	/// <summary>
+	/// Optional URI to an icon for the statistic
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconImage")]
+	public string IconImage { get; set; }
 
-		[JsonProperty("mergeMethod")]
-		public Destiny.HistoricalStats.Definitions.DestinyStatsMergeMethod? MergeMethod { get; set; }
+	/// <summary>
+	/// Optional icon for the statistic
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("mergeMethod")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyStatsMergeMethod MergeMethod { get; set; }
 
-		[JsonProperty("unitLabel")]
-		public string UnitLabel { get; set; }
+	/// <summary>
+	/// Localized Unit Name for the stat.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("unitLabel")]
+	public string UnitLabel { get; set; }
 
-		[JsonProperty("weight")]
-		public int Weight { get; set; }
+	/// <summary>
+	/// Weight assigned to this stat indicating its relative impressiveness.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("weight")]
+	public int? Weight { get; set; }
 
-		[JsonProperty("medalTierHash")]
-		public uint? MedalTierHash { get; set; }
-	}
+	/// <summary>
+	/// The tier associated with this medal - be it implicitly or explicitly.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("medalTierHash")]
+	public uint? MedalTierHash { get; set; }
 }

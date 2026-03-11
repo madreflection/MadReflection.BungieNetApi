@@ -7,89 +7,81 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyItemSubType
 {
+	None = 0,
+
 	/// <summary>
-	/// This Enumeration further classifies items by more specific categorizations than DestinyItemType. The "Sub-Type" is where we classify and categorize items one step further in specificity: "Auto Rifle" instead of just "Weapon" for example, or "Vanguard Bounty" instead of merely "Bounty".
-	/// These sub-types are provided for historical compatibility with Destiny 1, but an ideal alternative is to use DestinyItemCategoryDefinitions and the DestinyItemDefinition.itemCategories property instead. Item Categories allow for arbitrary hierarchies of specificity, and for items to belong to multiple categories across multiple hierarchies simultaneously. For this enum, we pick a single type as a "best guess" fit.
-	/// NOTE: This is not all of the item types available, and some of these are holdovers from Destiny 1 that may or may not still exist.
+	/// DEPRECATED. Items can be both "Crucible" and something else interesting.
 	/// </summary>
-	public enum DestinyItemSubType
-	{
-		None = 0,
+	Crucible = 1,
 
-		/// <summary>
-		/// DEPRECATED. Items can be both "Crucible" and something else interesting.
-		/// </summary>
-		Crucible = 1,
+	/// <summary>
+	/// DEPRECATED. An item can both be "Vanguard" and something else.
+	/// </summary>
+	Vanguard = 2,
 
-		/// <summary>
-		/// DEPRECATED. An item can both be "Vanguard" and something else.
-		/// </summary>
-		Vanguard = 2,
+	/// <summary>
+	/// DEPRECATED. An item can both be Exotic and something else.
+	/// </summary>
+	Exotic = 5,
 
-		/// <summary>
-		/// DEPRECATED. An item can both be Exotic and something else.
-		/// </summary>
-		Exotic = 5,
+	AutoRifle = 6,
 
-		AutoRifle = 6,
+	Shotgun = 7,
 
-		Shotgun = 7,
+	Machinegun = 8,
 
-		Machinegun = 8,
+	HandCannon = 9,
 
-		HandCannon = 9,
+	RocketLauncher = 10,
 
-		RocketLauncher = 10,
+	FusionRifle = 11,
 
-		FusionRifle = 11,
+	SniperRifle = 12,
 
-		SniperRifle = 12,
+	PulseRifle = 13,
 
-		PulseRifle = 13,
+	ScoutRifle = 14,
 
-		ScoutRifle = 14,
+	/// <summary>
+	/// DEPRECATED. An item can both be CRM and something else.
+	/// </summary>
+	Crm = 16,
 
-		/// <summary>
-		/// DEPRECATED. An item can both be CRM and something else.
-		/// </summary>
-		Crm = 16,
+	Sidearm = 17,
 
-		Sidearm = 17,
+	Sword = 18,
 
-		Sword = 18,
+	Mask = 19,
 
-		Mask = 19,
+	Shader = 20,
 
-		Shader = 20,
+	Ornament = 21,
 
-		Ornament = 21,
+	FusionRifleLine = 22,
 
-		FusionRifleLine = 22,
+	GrenadeLauncher = 23,
 
-		GrenadeLauncher = 23,
+	SubmachineGun = 24,
 
-		SubmachineGun = 24,
+	TraceRifle = 25,
 
-		TraceRifle = 25,
+	HelmetArmor = 26,
 
-		HelmetArmor = 26,
+	GauntletsArmor = 27,
 
-		GauntletsArmor = 27,
+	ChestArmor = 28,
 
-		ChestArmor = 28,
+	LegArmor = 29,
 
-		LegArmor = 29,
+	ClassArmor = 30,
 
-		ClassArmor = 30,
+	Bow = 31,
 
-		Bow = 31,
+	DummyRepeatableBounty = 32,
 
-		DummyRepeatableBounty = 32,
-
-		Glaive = 33
-	}
+	Glaive = 33
 }

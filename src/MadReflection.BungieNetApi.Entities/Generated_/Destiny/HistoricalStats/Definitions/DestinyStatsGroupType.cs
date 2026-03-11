@@ -7,43 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.HistoricalStats.Definitions;
 
-namespace BungieNet.Destiny.HistoricalStats.Definitions
+public enum DestinyStatsGroupType
 {
+	None = 0,
+
+	General = 1,
+
+	Weapons = 2,
+
+	Medals = 3,
+
 	/// <summary>
-	/// If the enum value is &gt; 100, it is a "special" group that cannot be queried for directly (special cases apply to when they are returned, and are not relevant in general cases)
+	/// This is purely to serve as the dividing line between filterable and un-filterable groups. Below this number is a group you can pass as a filter. Above it are groups used in very specific circumstances and not relevant for filtering.
 	/// </summary>
-	public enum DestinyStatsGroupType
-	{
-		None = 0,
+	ReservedGroups = 100,
 
-		General = 1,
+	/// <summary>
+	/// Only applicable while generating leaderboards.
+	/// </summary>
+	Leaderboard = 101,
 
-		Weapons = 2,
+	/// <summary>
+	/// These will *only* be consumed by GetAggregateStatsByActivity
+	/// </summary>
+	Activity = 102,
 
-		Medals = 3,
+	/// <summary>
+	/// These are only consumed and returned by GetUniqueWeaponHistory
+	/// </summary>
+	UniqueWeapon = 103,
 
-		/// <summary>
-		/// This is purely to serve as the dividing line between filterable and un-filterable groups. Below this number is a group you can pass as a filter. Above it are groups used in very specific circumstances and not relevant for filtering.
-		/// </summary>
-		ReservedGroups = 100,
-
-		/// <summary>
-		/// Only applicable while generating leaderboards.
-		/// </summary>
-		Leaderboard = 101,
-
-		/// <summary>
-		/// These will *only* be consumed by GetAggregateStatsByActivity
-		/// </summary>
-		Activity = 102,
-
-		/// <summary>
-		/// These are only consumed and returned by GetUniqueWeaponHistory
-		/// </summary>
-		UniqueWeapon = 103,
-
-		Internal = 104
-	}
+	Internal = 104
 }

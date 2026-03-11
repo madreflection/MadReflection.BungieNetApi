@@ -7,41 +7,64 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Quests;
 
-namespace BungieNet.Destiny.Quests
+/// <summary>
+/// Data regarding the progress of a Quest for a specific character. Quests are composed of multiple steps, each with potentially multiple objectives: this QuestStatus will return Objective data for the *currently active* step in this quest.
+/// </summary>
+public partial class DestinyQuestStatus
 {
 	/// <summary>
-	/// Data regarding the progress of a Quest for a specific character. Quests are composed of multiple steps, each with potentially multiple objectives: this QuestStatus will return Objective data for the *currently active* step in this quest.
+	/// The hash identifier for the Quest Item. (Note: Quests are defined as Items, and thus you would use this to look up the quest's DestinyInventoryItemDefinition). For information on all steps in the quest, you can then examine its DestinyInventoryItemDefinition.setData property for Quest Steps (which are *also* items). You can use the Item Definition to display human readable data about the overall quest.
 	/// </summary>
-	public partial class DestinyQuestStatus
-	{
-		[JsonProperty("questHash")]
-		public uint QuestHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("questHash")]
+	public uint? QuestHash { get; set; }
 
-		[JsonProperty("stepHash")]
-		public uint StepHash { get; set; }
+	/// <summary>
+	/// The hash identifier of the current Quest Step, which is also a DestinyInventoryItemDefinition. You can use this to get human readable data about the current step and what to do in that step.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stepHash")]
+	public uint? StepHash { get; set; }
 
-		[JsonProperty("stepObjectives")]
-		public Destiny.Quests.DestinyObjectiveProgress[] StepObjectives { get; set; }
+	/// <summary>
+	/// A step can have multiple objectives. This will give you the progress for each objective in the current step, in the order in which they are rendered in-game.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stepObjectives")]
+	public global::BungieNet.Destiny.Quests.DestinyObjectiveProgress[] StepObjectives { get; set; }
 
-		[JsonProperty("tracked")]
-		public bool Tracked { get; set; }
+	/// <summary>
+	/// Whether or not the quest is tracked
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tracked")]
+	public bool? Tracked { get; set; }
 
-		[JsonProperty("itemInstanceId")]
-		public long ItemInstanceId { get; set; }
+	/// <summary>
+	/// The current Quest Step will be an instanced item in the player's inventory. If you care about that, this is the instance ID of that item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemInstanceId")]
+	public long? ItemInstanceId { get; set; }
 
-		[JsonProperty("completed")]
-		public bool Completed { get; set; }
+	/// <summary>
+	/// Whether or not the whole quest has been completed, regardless of whether or not you have redeemed the rewards for the quest.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("completed")]
+	public bool? Completed { get; set; }
 
-		[JsonProperty("redeemed")]
-		public bool Redeemed { get; set; }
+	/// <summary>
+	/// Whether or not you have redeemed rewards for this quest.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("redeemed")]
+	public bool? Redeemed { get; set; }
 
-		[JsonProperty("started")]
-		public bool Started { get; set; }
+	/// <summary>
+	/// Whether or not you have started this quest.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("started")]
+	public bool? Started { get; set; }
 
-		[JsonProperty("vendorHash")]
-		public uint? VendorHash { get; set; }
-	}
+	/// <summary>
+	/// If the quest has a related Vendor that you should talk to in order to initiate the quest/earn rewards/continue the quest, this will be the hash identifier of that Vendor. Look it up its DestinyVendorDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorHash")]
+	public uint? VendorHash { get; set; }
 }

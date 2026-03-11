@@ -7,23 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyGamePrivacySetting
 {
-	/// <summary>
-	/// A player can choose to restrict requests to join their Fireteam to specific states. These are the possible states a user can choose.
-	/// </summary>
-	public enum DestinyGamePrivacySetting
-	{
-		Open = 0,
+	Open = 0,
 
-		ClanAndFriendsOnly = 1,
+	ClanAndFriendsOnly = 1,
 
-		FriendsOnly = 2,
+	FriendsOnly = 2,
 
-		InvitationOnly = 3,
+	InvitationOnly = 3,
 
-		Closed = 4
-	}
+	Closed = 4
 }

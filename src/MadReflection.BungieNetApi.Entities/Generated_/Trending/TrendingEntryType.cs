@@ -7,37 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public enum TrendingEntryType
 {
-	/// <summary>
-	/// The known entity types that you can have returned from Trending.
-	/// </summary>
-	public enum TrendingEntryType
-	{
-		News = 0,
+	News = 0,
 
-		DestinyItem = 1,
+	DestinyItem = 1,
 
-		DestinyActivity = 2,
+	DestinyActivity = 2,
 
-		DestinyRitual = 3,
+	DestinyRitual = 3,
 
-		SupportArticle = 4,
+	SupportArticle = 4,
 
-		Creation = 5,
+	Creation = 5,
 
-		Stream = 6,
+	Stream = 6,
 
-		Update = 7,
+	Update = 7,
 
-		Link = 8,
+	Link = 8,
 
-		ForumTag = 9,
+	ForumTag = 9,
 
-		Container = 10,
+	Container = 10,
 
-		Release = 11
-	}
+	Release = 11
 }

@@ -7,32 +7,46 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+/// <summary>
+/// The definition of a specific reward, which may be contained in a category of rewards and that has optional information about how it is obtained.
+/// </summary>
+public partial class DestinyMilestoneRewardEntryDefinition
 {
 	/// <summary>
-	/// The definition of a specific reward, which may be contained in a category of rewards and that has optional information about how it is obtained.
+	/// The identifier for this reward entry. Runtime data will refer to reward entries by this hash. Only guaranteed unique within the specific Milestone.
 	/// </summary>
-	public partial class DestinyMilestoneRewardEntryDefinition
-	{
-		[JsonProperty("rewardEntryHash")]
-		public uint RewardEntryHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardEntryHash")]
+	public uint? RewardEntryHash { get; set; }
 
-		[JsonProperty("rewardEntryIdentifier")]
-		public string RewardEntryIdentifier { get; set; }
+	/// <summary>
+	/// The string identifier, if you care about it. Only guaranteed unique within the specific Milestone.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardEntryIdentifier")]
+	public string RewardEntryIdentifier { get; set; }
 
-		[JsonProperty("items")]
-		public Destiny.DestinyItemQuantity[] Items { get; set; }
+	/// <summary>
+	/// The items you will get as rewards, and how much of it you'll get.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("items")]
+	public global::BungieNet.Destiny.DestinyItemQuantity[] Items { get; set; }
 
-		[JsonProperty("vendorHash")]
-		public uint? VendorHash { get; set; }
+	/// <summary>
+	/// If this reward is redeemed at a Vendor, this is the hash of the Vendor to go to in order to redeem the reward. Use this hash to look up the DestinyVendorDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorHash")]
+	public uint? VendorHash { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// For us to bother returning this info, we should be able to return some kind of information about why these rewards are grouped together. This is ideally that information. Look at how confident I am that this will always remain true.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("order")]
-		public int Order { get; set; }
-	}
+	/// <summary>
+	/// If you want to follow BNet's ordering of these rewards, use this number within a given category to order the rewards. Yeah, I know. I feel dirty too.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("order")]
+	public int? Order { get; set; }
 }

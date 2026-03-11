@@ -7,33 +7,47 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Profiles;
 
-namespace BungieNet.Destiny.Components.Profiles
+/// <summary>
+/// If you are playing in an activity, this is some information about it.
+/// Note that we cannot guarantee any of this resembles what ends up in the PGCR in any way. They are sourced by two entirely separate systems with their own logic, and the one we source this data from should be considered non-authoritative in comparison.
+/// </summary>
+public partial class DestinyProfileTransitoryCurrentActivity
 {
 	/// <summary>
-	/// If you are playing in an activity, this is some information about it.
-	/// Note that we cannot guarantee any of this resembles what ends up in the PGCR in any way. They are sourced by two entirely separate systems with their own logic, and the one we source this data from should be considered non-authoritative in comparison.
+	/// When the activity started.
 	/// </summary>
-	public partial class DestinyProfileTransitoryCurrentActivity
-	{
-		[JsonProperty("startTime")]
-		public DateTime? StartTime { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("startTime")]
+	public global::System.DateTime? StartTime { get; set; }
 
-		[JsonProperty("endTime")]
-		public DateTime? EndTime { get; set; }
+	/// <summary>
+	/// If you're still in it but it "ended" (like when folks are dancing around the loot after they beat a boss), this is when the activity ended.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("endTime")]
+	public global::System.DateTime? EndTime { get; set; }
 
-		[JsonProperty("score")]
-		public decimal Score { get; set; }
+	/// <summary>
+	/// This is what our non-authoritative source thought the score was.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("score")]
+	public float? Score { get; set; }
 
-		[JsonProperty("highestOpposingFactionScore")]
-		public decimal HighestOpposingFactionScore { get; set; }
+	/// <summary>
+	/// If you have human opponents, this is the highest opposing team's score.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("highestOpposingFactionScore")]
+	public float? HighestOpposingFactionScore { get; set; }
 
-		[JsonProperty("numberOfOpponents")]
-		public int NumberOfOpponents { get; set; }
+	/// <summary>
+	/// This is how many human or poorly crafted aimbot opponents you have.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("numberOfOpponents")]
+	public int? NumberOfOpponents { get; set; }
 
-		[JsonProperty("numberOfPlayers")]
-		public int NumberOfPlayers { get; set; }
-	}
+	/// <summary>
+	/// This is how many human or poorly crafted aimbots are on your team.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("numberOfPlayers")]
+	public int? NumberOfPlayers { get; set; }
 }

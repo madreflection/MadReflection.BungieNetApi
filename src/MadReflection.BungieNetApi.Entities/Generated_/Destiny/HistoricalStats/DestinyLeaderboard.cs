@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyLeaderboard
 {
-	public partial class DestinyLeaderboard
-	{
-		[JsonProperty("statId")]
-		public string StatId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("statId")]
+	public string StatId { get; set; }
 
-		[JsonProperty("entries")]
-		public Destiny.HistoricalStats.DestinyLeaderboardEntry[] Entries { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("entries")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboardEntry[] Entries { get; set; }
 }

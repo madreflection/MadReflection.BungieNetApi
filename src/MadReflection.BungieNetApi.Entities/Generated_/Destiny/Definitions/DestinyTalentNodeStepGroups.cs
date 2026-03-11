@@ -7,29 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// These properties are an attempt to categorize talent node steps by certain common properties. See the related enumerations for the type of properties being categorized.
+/// </summary>
+public partial class DestinyTalentNodeStepGroups
 {
-	/// <summary>
-	/// These properties are an attempt to categorize talent node steps by certain common properties. See the related enumerations for the type of properties being categorized.
-	/// </summary>
-	public partial class DestinyTalentNodeStepGroups
-	{
-		[JsonProperty("weaponPerformance")]
-		public Destiny.Definitions.DestinyTalentNodeStepWeaponPerformances WeaponPerformance { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weaponPerformance")]
+	public global::BungieNet.Destiny.Definitions.DestinyTalentNodeStepWeaponPerformances WeaponPerformance { get; set; }
 
-		[JsonProperty("impactEffects")]
-		public Destiny.Definitions.DestinyTalentNodeStepImpactEffects ImpactEffects { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("impactEffects")]
+	public global::BungieNet.Destiny.Definitions.DestinyTalentNodeStepImpactEffects ImpactEffects { get; set; }
 
-		[JsonProperty("guardianAttributes")]
-		public Destiny.Definitions.DestinyTalentNodeStepGuardianAttributes GuardianAttributes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("guardianAttributes")]
+	public global::BungieNet.Destiny.Definitions.DestinyTalentNodeStepGuardianAttributes GuardianAttributes { get; set; }
 
-		[JsonProperty("lightAbilities")]
-		public Destiny.Definitions.DestinyTalentNodeStepLightAbilities LightAbilities { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lightAbilities")]
+	public global::BungieNet.Destiny.Definitions.DestinyTalentNodeStepLightAbilities LightAbilities { get; set; }
 
-		[JsonProperty("damageTypes")]
-		public Destiny.Definitions.DestinyTalentNodeStepDamageTypes DamageTypes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("damageTypes")]
+	public global::BungieNet.Destiny.Definitions.DestinyTalentNodeStepDamageTypes DamageTypes { get; set; }
 }

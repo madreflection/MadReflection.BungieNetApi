@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum ForumMediaType
 {
-	public enum ForumMediaType
-	{
-		None = 0,
+	None = 0,
 
-		Image = 1,
+	Image = 1,
 
-		Video = 2,
+	Video = 2,
 
-		Youtube = 3
-	}
+	Youtube = 3
 }

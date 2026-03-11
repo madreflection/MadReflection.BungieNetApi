@@ -7,32 +7,42 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyProgressionDisplayPropertiesDefinition
 {
-	public partial class DestinyProgressionDisplayPropertiesDefinition
-	{
-		[JsonProperty("displayUnitsName")]
-		public string DisplayUnitsName { get; set; }
+	/// <summary>
+	/// When progressions show your "experience" gained, that bar has units (i.e. "Experience", "Bad Dudes Snuffed Out", whatever). This is the localized string for that unit of measurement.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayUnitsName")]
+	public string DisplayUnitsName { get; set; }
 
-		[JsonProperty("description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("icon")]
-		public string Icon { get; set; }
+	/// <summary>
+	/// Note that "icon" is sometimes misleading, and should be interpreted in the context of the entity. For instance, in Destiny 1 the DestinyRecordBookDefinition's icon was a big picture of a book.
+	/// But usually, it will be a small square image that you can use as... well, an icon.
+	/// They are currently represented as 96px x 96px images.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("icon")]
+	public string Icon { get; set; }
 
-		[JsonProperty("iconSequences")]
-		public Destiny.Definitions.Common.DestinyIconSequenceDefinition[] IconSequences { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconHash")]
+	public uint? IconHash { get; set; }
 
-		[JsonProperty("highResIcon")]
-		public string HighResIcon { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("iconSequences")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyIconSequenceDefinition[] IconSequences { get; set; }
 
-		[JsonProperty("hasIcon")]
-		public bool HasIcon { get; set; }
-	}
+	/// <summary>
+	/// If this item has a high-res icon (at least for now, many things won't), then the path to that icon will be here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("highResIcon")]
+	public string HighResIcon { get; set; }
+
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasIcon")]
+	public bool? HasIcon { get; set; }
 }

@@ -7,22 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum ForumPostPopularity
 {
-	public enum ForumPostPopularity
-	{
-		Empty = 0,
+	Empty = 0,
 
-		Default = 1,
+	Default = 1,
 
-		Discussed = 2,
+	Discussed = 2,
 
-		CoolStory = 3,
+	CoolStory = 3,
 
-		HeatingUp = 4,
+	HeatingUp = 4,
 
-		Hot = 5
-	}
+	Hot = 5
 }

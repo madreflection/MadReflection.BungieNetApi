@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Reporting;
 
-namespace BungieNet.Destiny.Definitions.Reporting
+/// <summary>
+/// A specific reason for being banned. Only accessible under the related category (DestinyReportReasonCategoryDefinition) under which it is shown. Note that this means that report reasons' reasonHash are not globally unique: and indeed, entries like "Other" are defined under most categories for example.
+/// </summary>
+public partial class DestinyReportReasonDefinition
 {
 	/// <summary>
-	/// A specific reason for being banned. Only accessible under the related category (DestinyReportReasonCategoryDefinition) under which it is shown. Note that this means that report reasons' reasonHash are not globally unique: and indeed, entries like "Other" are defined under most categories for example.
+	/// The identifier for the reason: they are only guaranteed unique under the Category in which they are found.
 	/// </summary>
-	public partial class DestinyReportReasonDefinition
-	{
-		[JsonProperty("reasonHash")]
-		public uint ReasonHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("reasonHash")]
+	public uint? ReasonHash { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
-	}
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 }

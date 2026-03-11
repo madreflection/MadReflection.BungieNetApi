@@ -7,27 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Describes the way that an Item Stat (see DestinyStatDefinition) is transformed using the DestinyStatGroupDefinition related to that item. See both of the aforementioned definitions for more information about the stages of stat transformation.
+/// This represents the transformation of a stat into a "Display" stat (the closest value that BNet can get to the in-game display value of the stat)
+/// </summary>
+public partial class DestinyStatDisplayDefinition
 {
 	/// <summary>
-	/// Describes the way that an Item Stat (see DestinyStatDefinition) is transformed using the DestinyStatGroupDefinition related to that item. See both of the aforementioned definitions for more information about the stages of stat transformation.
-	/// This represents the transformation of a stat into a "Display" stat (the closest value that BNet can get to the in-game display value of the stat)
+	/// The hash identifier for the stat being transformed into a Display stat.
+	/// Use it to look up the DestinyStatDefinition, or key into a DestinyInventoryItemDefinition's stats property.
 	/// </summary>
-	public partial class DestinyStatDisplayDefinition
-	{
-		[JsonProperty("statHash")]
-		public uint StatHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("statHash")]
+	public uint? StatHash { get; set; }
 
-		[JsonProperty("maximumValue")]
-		public int MaximumValue { get; set; }
+	/// <summary>
+	/// Regardless of the output of interpolation, this is the maximum possible value that the stat can be. It should also be used as the upper bound for displaying the stat as a progress bar (the minimum always being 0)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("maximumValue")]
+	public int? MaximumValue { get; set; }
 
-		[JsonProperty("displayAsNumeric")]
-		public bool DisplayAsNumeric { get; set; }
+	/// <summary>
+	/// If this is true, the stat should be displayed as a number. Otherwise, display it as a progress bar. Or, you know, do whatever you want. There's no displayAsNumeric police.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayAsNumeric")]
+	public bool? DisplayAsNumeric { get; set; }
 
-		[JsonProperty("displayInterpolation")]
-		public Interpolation.InterpolationPoint[] DisplayInterpolation { get; set; }
-	}
+	/// <summary>
+	/// The interpolation table representing how the Investment Stat is transformed into a Display Stat. 
+	/// See DestinyStatDefinition for a description of the stages of stat transformation.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayInterpolation")]
+	public global::BungieNet.Interpolation.InterpolationPoint[] DisplayInterpolation { get; set; }
 }

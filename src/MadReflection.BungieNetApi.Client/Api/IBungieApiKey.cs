@@ -1,7 +1,6 @@
-﻿namespace BungieNet.Api
+﻿namespace BungieNet.Api;
+
+public interface IBungieApiKey
 {
-	public interface IBungieApiKey
-	{
-		string Value { get; }
-	}
+	string Value { get; }
 }

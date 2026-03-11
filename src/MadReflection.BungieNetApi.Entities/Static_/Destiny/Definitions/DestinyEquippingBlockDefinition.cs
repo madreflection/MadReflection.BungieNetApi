@@ -1,15 +1,12 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyEquippingBlockDefinition
 {
-	partial class DestinyEquippingBlockDefinition
-	{
-		[Undocumented]
-		[JsonProperty("equippingSoundHash")]
-		public uint EquippingSoundHash { get; set; }
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("equippingSoundHash")]
+	public uint EquippingSoundHash { get; set; }
 
-		[Undocumented]
-		[JsonProperty("hornSoundHash")]
-		public uint HornSoundHash { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("hornSoundHash")]
+	public uint HornSoundHash { get; set; }
 }

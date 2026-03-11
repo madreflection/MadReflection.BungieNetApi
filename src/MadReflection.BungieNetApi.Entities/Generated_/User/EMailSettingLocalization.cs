@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+/// <summary>
+/// Localized text relevant to a given EMail setting in a given localization.
+/// </summary>
+public partial class EMailSettingLocalization
 {
-	/// <summary>
-	/// Localized text relevant to a given EMail setting in a given localization.
-	/// </summary>
-	public partial class EMailSettingLocalization
-	{
-		[JsonProperty("title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("title")]
+	public string Title { get; set; }
 
-		[JsonProperty("description")]
-		public string Description { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("description")]
+	public string Description { get; set; }
 }

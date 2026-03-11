@@ -7,19 +7,18 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Items;
 
-namespace BungieNet.Destiny.Entities.Items
+/// <summary>
+/// If you want the stats on an item's instanced data, get this component.
+/// These are stats like Attack, Defense etc... and *not* historical stats.
+/// Note that some stats have additional computation in-game at runtime - for instance, Magazine Size - and thus these stats might not be 100% accurate compared to what you see in-game for some stats. I know, it sucks. I hate it too.
+/// </summary>
+public partial class DestinyItemStatsComponent
 {
 	/// <summary>
-	/// If you want the stats on an item's instanced data, get this component.
-	/// These are stats like Attack, Defense etc... and *not* historical stats.
-	/// Note that some stats have additional computation in-game at runtime - for instance, Magazine Size - and thus these stats might not be 100% accurate compared to what you see in-game for some stats. I know, it sucks. I hate it too.
+	/// If the item has stats that it provides (damage, defense, etc...), it will be given here.
 	/// </summary>
-	public partial class DestinyItemStatsComponent
-	{
-		[JsonProperty("stats")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.DestinyStat> Stats { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("stats")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.DestinyStat> Stats { get; set; }
 }

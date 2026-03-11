@@ -7,56 +7,113 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Responses;
 
-namespace BungieNet.Destiny.Responses
+/// <summary>
+/// The response contract for GetDestinyCharacter, with components that can be returned for character and item-level data.
+/// </summary>
+public partial class DestinyCharacterResponse
 {
 	/// <summary>
-	/// The response contract for GetDestinyCharacter, with components that can be returned for character and item-level data.
+	/// The character-level non-equipped inventory items.
+	/// COMPONENT TYPE: CharacterInventories
 	/// </summary>
-	public partial class DestinyCharacterResponse
-	{
-		[JsonProperty("inventory")]
-		public SingleComponentResponseOfDestinyInventoryComponent Inventory { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("inventory")]
+	public global::BungieNet.SingleComponentResponseOfDestinyInventoryComponent Inventory { get; set; }
 
-		[JsonProperty("character")]
-		public SingleComponentResponseOfDestinyCharacterComponent Character { get; set; }
+	/// <summary>
+	/// Base information about the character in question.
+	/// COMPONENT TYPE: Characters
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("character")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCharacterComponent Character { get; set; }
 
-		[JsonProperty("progressions")]
-		public SingleComponentResponseOfDestinyCharacterProgressionComponent Progressions { get; set; }
+	/// <summary>
+	/// Character progression data, including Milestones.
+	/// COMPONENT TYPE: CharacterProgressions
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressions")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCharacterProgressionComponent Progressions { get; set; }
 
-		[JsonProperty("renderData")]
-		public SingleComponentResponseOfDestinyCharacterRenderComponent RenderData { get; set; }
+	/// <summary>
+	/// Character rendering data - a minimal set of information about equipment and dyes used for rendering.
+	/// COMPONENT TYPE: CharacterRenderData
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("renderData")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCharacterRenderComponent RenderData { get; set; }
 
-		[JsonProperty("activities")]
-		public SingleComponentResponseOfDestinyCharacterActivitiesComponent Activities { get; set; }
+	/// <summary>
+	/// Activity data - info about current activities available to the player.
+	/// COMPONENT TYPE: CharacterActivities
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activities")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCharacterActivitiesComponent Activities { get; set; }
 
-		[JsonProperty("equipment")]
-		public SingleComponentResponseOfDestinyInventoryComponent Equipment { get; set; }
+	/// <summary>
+	/// Equipped items on the character.
+	/// COMPONENT TYPE: CharacterEquipment
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("equipment")]
+	public global::BungieNet.SingleComponentResponseOfDestinyInventoryComponent Equipment { get; set; }
 
-		[JsonProperty("kiosks")]
-		public SingleComponentResponseOfDestinyKiosksComponent Kiosks { get; set; }
+	/// <summary>
+	/// The loadouts available to the character.
+	/// COMPONENT TYPE: CharacterLoadouts
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("loadouts")]
+	public global::BungieNet.SingleComponentResponseOfDestinyLoadoutsComponent Loadouts { get; set; }
 
-		[JsonProperty("plugSets")]
-		public SingleComponentResponseOfDestinyPlugSetsComponent PlugSets { get; set; }
+	/// <summary>
+	/// Items available from Kiosks that are available to this specific character. 
+	/// COMPONENT TYPE: Kiosks
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("kiosks")]
+	public global::BungieNet.SingleComponentResponseOfDestinyKiosksComponent Kiosks { get; set; }
 
-		[JsonProperty("presentationNodes")]
-		public SingleComponentResponseOfDestinyPresentationNodesComponent PresentationNodes { get; set; }
+	/// <summary>
+	/// When sockets refer to reusable Plug Sets (see DestinyPlugSetDefinition for more info), this is the set of plugs and their states that are scoped to this character.
+	/// This comes back with ItemSockets, as it is needed for a complete picture of the sockets on requested items.
+	/// COMPONENT TYPE: ItemSockets
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("plugSets")]
+	public global::BungieNet.SingleComponentResponseOfDestinyPlugSetsComponent PlugSets { get; set; }
 
-		[JsonProperty("records")]
-		public SingleComponentResponseOfDestinyCharacterRecordsComponent Records { get; set; }
+	/// <summary>
+	/// COMPONENT TYPE: PresentationNodes
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodes")]
+	public global::BungieNet.SingleComponentResponseOfDestinyPresentationNodesComponent PresentationNodes { get; set; }
 
-		[JsonProperty("collectibles")]
-		public SingleComponentResponseOfDestinyCollectiblesComponent Collectibles { get; set; }
+	/// <summary>
+	/// COMPONENT TYPE: Records
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("records")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCharacterRecordsComponent Records { get; set; }
 
-		[JsonProperty("itemComponents")]
-		public DestinyItemComponentSetOfint64 ItemComponents { get; set; }
+	/// <summary>
+	/// COMPONENT TYPE: Collectibles
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("collectibles")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCollectiblesComponent Collectibles { get; set; }
 
-		[JsonProperty("uninstancedItemComponents")]
-		public DestinyBaseItemComponentSetOfuint32 UninstancedItemComponents { get; set; }
+	/// <summary>
+	/// The set of components belonging to the player's instanced items.
+	/// COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemComponents")]
+	public global::BungieNet.DestinyItemComponentSetOfint64 ItemComponents { get; set; }
 
-		[JsonProperty("currencyLookups")]
-		public SingleComponentResponseOfDestinyCurrenciesComponent CurrencyLookups { get; set; }
-	}
+	/// <summary>
+	/// The set of components belonging to the player's UNinstanced items. Because apparently now those too can have information relevant to the character's state.
+	/// COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("uninstancedItemComponents")]
+	public global::BungieNet.DestinyBaseItemComponentSetOfuint32 UninstancedItemComponents { get; set; }
+
+	/// <summary>
+	/// A "lookup" convenience component that can be used to quickly check if the character has access to items that can be used for purchasing.
+	/// COMPONENT TYPE: CurrencyLookups
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currencyLookups")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCurrenciesComponent CurrencyLookups { get; set; }
 }

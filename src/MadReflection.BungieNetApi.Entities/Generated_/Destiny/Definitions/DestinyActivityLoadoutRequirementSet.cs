@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyActivityLoadoutRequirementSet
 {
-	public partial class DestinyActivityLoadoutRequirementSet
-	{
-		[JsonProperty("requirements")]
-		public Destiny.Definitions.DestinyActivityLoadoutRequirement[] Requirements { get; set; }
-	}
+	/// <summary>
+	/// The set of requirements that will be applied on the activity if this requirement set is active.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requirements")]
+	public global::BungieNet.Destiny.Definitions.DestinyActivityLoadoutRequirement[] Requirements { get; set; }
 }

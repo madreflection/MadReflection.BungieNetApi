@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingEntryDestinyActivity
 {
-	public partial class TrendingEntryDestinyActivity
-	{
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("status")]
-		public Destiny.Activities.DestinyPublicActivityStatus Status { get; set; }
-	}
+	/// <summary>
+	/// Represents the public-facing status of an activity: any data about what is currently active in the Activity, regardless of an individual character's progress in it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("status")]
+	public global::BungieNet.Destiny.Activities.DestinyPublicActivityStatus Status { get; set; }
 }

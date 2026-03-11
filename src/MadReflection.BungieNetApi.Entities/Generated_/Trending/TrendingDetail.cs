@@ -7,35 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingDetail
 {
-	public partial class TrendingDetail
-	{
-		[JsonProperty("identifier")]
-		public string Identifier { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("identifier")]
+	public string Identifier { get; set; }
 
-		[JsonProperty("entityType")]
-		public Trending.TrendingEntryType EntityType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("entityType")]
+	public global::BungieNet.Trending.TrendingEntryType EntityType { get; set; }
 
-		[JsonProperty("news")]
-		public Trending.TrendingEntryNews News { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("news")]
+	public global::BungieNet.Trending.TrendingEntryNews News { get; set; }
 
-		[JsonProperty("support")]
-		public Trending.TrendingEntrySupportArticle Support { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("support")]
+	public global::BungieNet.Trending.TrendingEntrySupportArticle Support { get; set; }
 
-		[JsonProperty("destinyItem")]
-		public Trending.TrendingEntryDestinyItem DestinyItem { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyItem")]
+	public global::BungieNet.Trending.TrendingEntryDestinyItem DestinyItem { get; set; }
 
-		[JsonProperty("destinyActivity")]
-		public Trending.TrendingEntryDestinyActivity DestinyActivity { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyActivity")]
+	public global::BungieNet.Trending.TrendingEntryDestinyActivity DestinyActivity { get; set; }
 
-		[JsonProperty("destinyRitual")]
-		public Trending.TrendingEntryDestinyRitual DestinyRitual { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyRitual")]
+	public global::BungieNet.Trending.TrendingEntryDestinyRitual DestinyRitual { get; set; }
 
-		[JsonProperty("creation")]
-		public Trending.TrendingEntryCommunityCreation Creation { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("creation")]
+	public global::BungieNet.Trending.TrendingEntryCommunityCreation Creation { get; set; }
 }

@@ -8,7 +8,7 @@
 //------------------------------------------------------------------------------
 
 using System;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace BungieNet.Destiny.Definitions
 {
@@ -17,7 +17,7 @@ namespace BungieNet.Destiny.Definitions
 	/// </summary>
 	 partial class DestinyUnlockDefinition
 	{
-		[JsonProperty("unlockType")]
+		[global::System.Text.Json.Serialization.JsonPropertyName("unlockType")]
 		public int UnlockType { get; set; }
 	}
 }

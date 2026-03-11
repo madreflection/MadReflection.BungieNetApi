@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Entities;
 
-namespace BungieNet.Entities
+public partial class EntityActionResult
 {
-	public partial class EntityActionResult
-	{
-		[JsonProperty("entityId")]
-		public long EntityId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("entityId")]
+	public long? EntityId { get; set; }
 
-		[JsonProperty("result")]
-		public Exceptions.PlatformErrorCodes Result { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("result")]
+	public global::BungieNet.Exceptions.PlatformErrorCodes Result { get; set; }
 }

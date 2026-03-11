@@ -7,35 +7,54 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Quests;
 
-namespace BungieNet.Destiny.Quests
+/// <summary>
+/// Returns data about a character's status with a given Objective. Combine with DestinyObjectiveDefinition static data for display purposes.
+/// </summary>
+public partial class DestinyObjectiveProgress
 {
 	/// <summary>
-	/// Returns data about a character's status with a given Objective. Combine with DestinyObjectiveDefinition static data for display purposes.
+	/// The unique identifier of the Objective being referred to. Use to look up the DestinyObjectiveDefinition in static data.
 	/// </summary>
-	public partial class DestinyObjectiveProgress
-	{
-		[JsonProperty("objectiveHash")]
-		public uint ObjectiveHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveHash")]
+	public uint? ObjectiveHash { get; set; }
 
-		[JsonProperty("destinationHash")]
-		public uint? DestinationHash { get; set; }
+	/// <summary>
+	/// If the Objective has a Destination associated with it, this is the unique identifier of the Destination being referred to. Use to look up the DestinyDestinationDefinition in static data. This will give localized data about *where* in the universe the objective should be achieved.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinationHash")]
+	public uint? DestinationHash { get; set; }
 
-		[JsonProperty("activityHash")]
-		public uint? ActivityHash { get; set; }
+	/// <summary>
+	/// If the Objective has an Activity associated with it, this is the unique identifier of the Activity being referred to. Use to look up the DestinyActivityDefinition in static data. This will give localized data about *what* you should be playing for the objective to be achieved.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("progress")]
-		public int? Progress { get; set; }
+	/// <summary>
+	/// If progress has been made, and the progress can be measured numerically, this will be the value of that progress. You can compare it to the DestinyObjectiveDefinition.completionValue property for current vs. upper bounds, and use DestinyObjectiveDefinition.inProgressValueStyle or completedValueStyle to determine how this should be rendered. Note that progress, in Destiny 2, need not be a literal numeric progression. It could be one of a number of possible values, even a Timestamp. Always examine DestinyObjectiveDefinition.inProgressValueStyle or completedValueStyle before rendering progress.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progress")]
+	public int? Progress { get; set; }
 
-		[JsonProperty("completionValue")]
-		public int CompletionValue { get; set; }
+	/// <summary>
+	/// As of Forsaken, objectives' completion value is determined dynamically at runtime.
+	/// This value represents the threshold of progress you need to surpass in order for this objective to be considered "complete".
+	/// If you were using objective data, switch from using the DestinyObjectiveDefinition's "completionValue" to this value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("completionValue")]
+	public int? CompletionValue { get; set; }
 
-		[JsonProperty("complete")]
-		public bool Complete { get; set; }
+	/// <summary>
+	/// Whether or not the Objective is completed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("complete")]
+	public bool? Complete { get; set; }
 
-		[JsonProperty("visible")]
-		public bool Visible { get; set; }
-	}
+	/// <summary>
+	/// If this is true, the objective is visible in-game. Otherwise, it's not yet visible to the player. Up to you if you want to honor this property.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("visible")]
+	public bool? Visible { get; set; }
 }

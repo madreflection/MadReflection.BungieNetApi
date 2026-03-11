@@ -7,537 +7,681 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface IDestiny2Client
 {
-	public interface IDestiny2Client
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Config.DestinyManifest> GetDestinyManifest(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Definitions.DestinyDefinition> GetDestinyEntityDefinition(string entityType, uint hashIdentifier, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.User.UserInfoCard[]> SearchDestinyPlayerByBungieName(global::BungieNet.User.ExactSearchRequest request, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyLinkedProfilesResponse> GetLinkedProfiles(bool getAllMemberships, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyProfileResponse> GetProfile(long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyCharacterResponse> GetCharacter(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Milestones.DestinyMilestone> GetClanWeeklyRewardState(long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.ClanBannerSource> GetClanBannerSource(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyItemResponse> GetItem(long destinyMembershipId, long itemInstanceId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyVendorsResponse> GetVendors(global::BungieNet.Destiny.DestinyVendorFilter filter, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyVendorResponse> GetVendor(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, uint vendorHash, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyPublicVendorsResponse> GetPublicVendors(global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyCollectibleNodeDetailResponse> GetCollectibleNodeDetails(long characterId, uint collectiblePresentationNodeHash, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> TransferItem(global::BungieNet.Destiny.Requests.DestinyItemTransferRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> PullFromPostmaster(global::BungieNet.Destiny.Requests.Actions.DestinyPostmasterTransferRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> EquipItem(global::BungieNet.Destiny.Requests.Actions.DestinyItemActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.DestinyEquipItemResults> EquipItems(global::BungieNet.Destiny.Requests.Actions.DestinyItemSetActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> EquipLoadout(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> SnapshotLoadout(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutUpdateActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> UpdateLoadoutIdentifiers(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutUpdateActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> ClearLoadout(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> SetItemLockState(global::BungieNet.Destiny.Requests.Actions.DestinyItemStateRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> SetQuestTrackedState(global::BungieNet.Destiny.Requests.Actions.DestinyItemStateRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyItemChangeResponse> InsertSocketPlug(global::BungieNet.Destiny.Requests.Actions.DestinyInsertPlugsActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyItemChangeResponse> InsertSocketPlugFree(global::BungieNet.Destiny.Requests.Actions.DestinyInsertPlugsFreeActionRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyPostGameCarnageReportData> GetPostGameCarnageReport(long activityId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> ReportOffensivePostGameCarnageReportPlayer(global::BungieNet.Destiny.Reporting.Requests.DestinyReportOffensePgcrRequest request, long activityId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition>> GetHistoricalStatsDefinition(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>> GetClanLeaderboards(int maxtop, string modes, string statid, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyClanAggregateStat[]> GetClanAggregateStats(string modes, long groupId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>> GetLeaderboards(int maxtop, string modes, string statid, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>> GetLeaderboardsForCharacter(int maxtop, string modes, string statid, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Definitions.DestinyEntitySearchResult> SearchDestinyEntities(int page, string searchTerm, string type, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod>> GetHistoricalStats(global::System.DateTime dayend, global::System.DateTime daystart, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] modes, global::BungieNet.Destiny.HistoricalStats.Definitions.PeriodType periodType, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult> GetHistoricalStatsForAccount(long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyActivityHistoryResults> GetActivityHistory(int count, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType mode, int page, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData> GetUniqueWeaponHistory(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyAggregateActivityResults> GetDestinyAggregateActivityStats(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Milestones.DestinyMilestoneContent> GetPublicMilestoneContent(uint milestoneHash, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Milestones.DestinyPublicMilestone>> GetPublicMilestones(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Advanced.AwaInitializeResponse> AwaInitializeRequest(global::BungieNet.Destiny.Advanced.AwaPermissionRequested request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<int> AwaProvideAuthorizationResult(global::BungieNet.Destiny.Advanced.AwaUserResponse request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Advanced.AwaAuthorizationResult> AwaGetActionToken(string correlationId, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.IDestiny2Client Destiny2 { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.IDestiny2Client
+{
+	public global::BungieNet.Api.IDestiny2Client Destiny2 => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Config.DestinyManifest> global::BungieNet.Api.IDestiny2Client.GetDestinyManifest(global::System.Threading.CancellationToken cancellationToken)
 	{
-		Destiny.Config.DestinyManifest GetDestinyManifest();
-		Task<Destiny.Config.DestinyManifest> GetDestinyManifestAsync();
-
-		Destiny.Definitions.DestinyDefinition GetDestinyEntityDefinition(string entityType, uint hashIdentifier);
-		Task<Destiny.Definitions.DestinyDefinition> GetDestinyEntityDefinitionAsync(string entityType, uint hashIdentifier);
-
-		User.UserInfoCard[] SearchDestinyPlayerByBungieName(User.ExactSearchRequest exactSearchRequest, BungieMembershipType membershipType);
-		Task<User.UserInfoCard[]> SearchDestinyPlayerByBungieNameAsync(User.ExactSearchRequest exactSearchRequest, BungieMembershipType membershipType);
-
-		Destiny.Responses.DestinyLinkedProfilesResponse GetLinkedProfiles(BungieMembershipType membershipType, long membershipId, bool getAllMemberships);
-		Task<Destiny.Responses.DestinyLinkedProfilesResponse> GetLinkedProfilesAsync(BungieMembershipType membershipType, long membershipId, bool getAllMemberships);
-
-		Destiny.Responses.DestinyProfileResponse GetProfile(BungieMembershipType membershipType, long destinyMembershipId, params Destiny.DestinyComponentType[] components);
-		Task<Destiny.Responses.DestinyProfileResponse> GetProfileAsync(BungieMembershipType membershipType, long destinyMembershipId, params Destiny.DestinyComponentType[] components);
-
-		Destiny.Responses.DestinyCharacterResponse GetCharacter(BungieMembershipType membershipType, long destinyMembershipId, long characterId, params Destiny.DestinyComponentType[] components);
-		Task<Destiny.Responses.DestinyCharacterResponse> GetCharacterAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, params Destiny.DestinyComponentType[] components);
-
-		Destiny.Milestones.DestinyMilestone GetClanWeeklyRewardState(long groupId);
-		Task<Destiny.Milestones.DestinyMilestone> GetClanWeeklyRewardStateAsync(long groupId);
-
-		Config.ClanBanner.ClanBannerSource GetClanBannerSource();
-		Task<Config.ClanBanner.ClanBannerSource> GetClanBannerSourceAsync();
-
-		Destiny.Responses.DestinyItemResponse GetItem(BungieMembershipType membershipType, long destinyMembershipId, long itemInstanceId, params Destiny.DestinyComponentType[] components);
-		Task<Destiny.Responses.DestinyItemResponse> GetItemAsync(BungieMembershipType membershipType, long destinyMembershipId, long itemInstanceId, params Destiny.DestinyComponentType[] components);
-
-		Destiny.Responses.DestinyVendorsResponse GetVendors(BungieMembershipType membershipType, long destinyMembershipId, long characterId, Destiny.DestinyComponentType[] components, Destiny.DestinyVendorFilter filter);
-		Task<Destiny.Responses.DestinyVendorsResponse> GetVendorsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, Destiny.DestinyComponentType[] components, Destiny.DestinyVendorFilter filter);
-
-		Destiny.Responses.DestinyVendorResponse GetVendor(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint vendorHash, params Destiny.DestinyComponentType[] components);
-		Task<Destiny.Responses.DestinyVendorResponse> GetVendorAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint vendorHash, params Destiny.DestinyComponentType[] components);
-
-		Destiny.Responses.DestinyPublicVendorsResponse GetPublicVendors(params Destiny.DestinyComponentType[] components);
-		Task<Destiny.Responses.DestinyPublicVendorsResponse> GetPublicVendorsAsync(params Destiny.DestinyComponentType[] components);
-
-		Destiny.Responses.DestinyCollectibleNodeDetailResponse GetCollectibleNodeDetails(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint collectiblePresentationNodeHash, params Destiny.DestinyComponentType[] components);
-		Task<Destiny.Responses.DestinyCollectibleNodeDetailResponse> GetCollectibleNodeDetailsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint collectiblePresentationNodeHash, params Destiny.DestinyComponentType[] components);
-
-		int TransferItem(Destiny.Requests.DestinyItemTransferRequest destinyItemTransferRequest);
-		Task<int> TransferItemAsync(Destiny.Requests.DestinyItemTransferRequest destinyItemTransferRequest);
-
-		int PullFromPostmaster(Destiny.Requests.Actions.DestinyPostmasterTransferRequest destinyPostmasterTransferRequest);
-		Task<int> PullFromPostmasterAsync(Destiny.Requests.Actions.DestinyPostmasterTransferRequest destinyPostmasterTransferRequest);
-
-		int EquipItem(Destiny.Requests.Actions.DestinyItemActionRequest destinyItemActionRequest);
-		Task<int> EquipItemAsync(Destiny.Requests.Actions.DestinyItemActionRequest destinyItemActionRequest);
-
-		Destiny.DestinyEquipItemResults EquipItems(Destiny.Requests.Actions.DestinyItemSetActionRequest destinyItemSetActionRequest);
-		Task<Destiny.DestinyEquipItemResults> EquipItemsAsync(Destiny.Requests.Actions.DestinyItemSetActionRequest destinyItemSetActionRequest);
-
-		int SetItemLockState(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest);
-		Task<int> SetItemLockStateAsync(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest);
-
-		int SetQuestTrackedState(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest);
-		Task<int> SetQuestTrackedStateAsync(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest);
-
-		Destiny.Responses.DestinyItemChangeResponse InsertSocketPlug(Destiny.Requests.Actions.DestinyInsertPlugsActionRequest destinyInsertPlugsActionRequest);
-		Task<Destiny.Responses.DestinyItemChangeResponse> InsertSocketPlugAsync(Destiny.Requests.Actions.DestinyInsertPlugsActionRequest destinyInsertPlugsActionRequest);
-
-		Destiny.Responses.DestinyItemChangeResponse InsertSocketPlugFree(Destiny.Requests.Actions.DestinyInsertPlugsFreeActionRequest destinyInsertPlugsFreeActionRequest);
-		Task<Destiny.Responses.DestinyItemChangeResponse> InsertSocketPlugFreeAsync(Destiny.Requests.Actions.DestinyInsertPlugsFreeActionRequest destinyInsertPlugsFreeActionRequest);
-
-		Destiny.HistoricalStats.DestinyPostGameCarnageReportData GetPostGameCarnageReport(long activityId);
-		Task<Destiny.HistoricalStats.DestinyPostGameCarnageReportData> GetPostGameCarnageReportAsync(long activityId);
-
-		int ReportOffensivePostGameCarnageReportPlayer(Destiny.Reporting.Requests.DestinyReportOffensePgcrRequest destinyReportOffensePgcrRequest, long activityId);
-		Task<int> ReportOffensivePostGameCarnageReportPlayerAsync(Destiny.Reporting.Requests.DestinyReportOffensePgcrRequest destinyReportOffensePgcrRequest, long activityId);
-
-		System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition> GetHistoricalStatsDefinition();
-		Task<System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition>> GetHistoricalStatsDefinitionAsync();
-
-		System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>> GetClanLeaderboards(long groupId, int maxtop, string modes, string statid);
-		Task<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>> GetClanLeaderboardsAsync(long groupId, int maxtop, string modes, string statid);
-
-		Destiny.HistoricalStats.DestinyClanAggregateStat[] GetClanAggregateStats(long groupId, string modes);
-		Task<Destiny.HistoricalStats.DestinyClanAggregateStat[]> GetClanAggregateStatsAsync(long groupId, string modes);
-
-		System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>> GetLeaderboards(BungieMembershipType membershipType, long destinyMembershipId, int maxtop, string modes, string statid);
-		Task<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>> GetLeaderboardsAsync(BungieMembershipType membershipType, long destinyMembershipId, int maxtop, string modes, string statid);
-
-		System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>> GetLeaderboardsForCharacter(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int maxtop, string modes, string statid);
-		Task<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>> GetLeaderboardsForCharacterAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int maxtop, string modes, string statid);
-
-		Destiny.Definitions.DestinyEntitySearchResult SearchDestinyEntities(string type, string searchTerm, int page);
-		Task<Destiny.Definitions.DestinyEntitySearchResult> SearchDestinyEntitiesAsync(string type, string searchTerm, int page);
-
-		System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod> GetHistoricalStats(BungieMembershipType membershipType, long destinyMembershipId, long characterId, DateTime dayend, DateTime daystart, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] modes, Destiny.HistoricalStats.Definitions.PeriodType periodType);
-		Task<System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod>> GetHistoricalStatsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, DateTime dayend, DateTime daystart, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] modes, Destiny.HistoricalStats.Definitions.PeriodType periodType);
-
-		Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult GetHistoricalStatsForAccount(BungieMembershipType membershipType, long destinyMembershipId, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups);
-		Task<Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult> GetHistoricalStatsForAccountAsync(BungieMembershipType membershipType, long destinyMembershipId, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups);
-
-		Destiny.HistoricalStats.DestinyActivityHistoryResults GetActivityHistory(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int count, Destiny.HistoricalStats.Definitions.DestinyActivityModeType mode, int page);
-		Task<Destiny.HistoricalStats.DestinyActivityHistoryResults> GetActivityHistoryAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int count, Destiny.HistoricalStats.Definitions.DestinyActivityModeType mode, int page);
-
-		Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData GetUniqueWeaponHistory(BungieMembershipType membershipType, long destinyMembershipId, long characterId);
-		Task<Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData> GetUniqueWeaponHistoryAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId);
-
-		Destiny.HistoricalStats.DestinyAggregateActivityResults GetDestinyAggregateActivityStats(BungieMembershipType membershipType, long destinyMembershipId, long characterId);
-		Task<Destiny.HistoricalStats.DestinyAggregateActivityResults> GetDestinyAggregateActivityStatsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId);
-
-		Destiny.Milestones.DestinyMilestoneContent GetPublicMilestoneContent(uint milestoneHash);
-		Task<Destiny.Milestones.DestinyMilestoneContent> GetPublicMilestoneContentAsync(uint milestoneHash);
-
-		System.Collections.Generic.Dictionary<uint, Destiny.Milestones.DestinyPublicMilestone> GetPublicMilestones();
-		Task<System.Collections.Generic.Dictionary<uint, Destiny.Milestones.DestinyPublicMilestone>> GetPublicMilestonesAsync();
-
-		Destiny.Advanced.AwaInitializeResponse AwaInitializeRequest(Destiny.Advanced.AwaPermissionRequested awaPermissionRequested);
-		Task<Destiny.Advanced.AwaInitializeResponse> AwaInitializeRequestAsync(Destiny.Advanced.AwaPermissionRequested awaPermissionRequested);
-
-		int AwaProvideAuthorizationResult(Destiny.Advanced.AwaUserResponse awaUserResponse);
-		Task<int> AwaProvideAuthorizationResultAsync(Destiny.Advanced.AwaUserResponse awaUserResponse);
-
-		Destiny.Advanced.AwaAuthorizationResult AwaGetActionToken(string correlationId);
-		Task<Destiny.Advanced.AwaAuthorizationResult> AwaGetActionTokenAsync(string correlationId);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Manifest/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Config.DestinyManifest>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Definitions.DestinyDefinition> global::BungieNet.Api.IDestiny2Client.GetDestinyEntityDefinition(string entityType, uint hashIdentifier, global::System.Threading.CancellationToken cancellationToken)
 	{
-		IDestiny2Client Destiny2 { get; }
+		if (entityType is null)
+			throw new global::System.ArgumentNullException(nameof(entityType));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Manifest/"),
+			global::BungieNet.Api.PathPart.Parameter(entityType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(hashIdentifier),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Definitions.DestinyDefinition>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : IDestiny2Client
+	async global::System.Threading.Tasks.Task<global::BungieNet.User.UserInfoCard[]> global::BungieNet.Api.IDestiny2Client.SearchDestinyPlayerByBungieName(global::BungieNet.User.ExactSearchRequest request, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public IDestiny2Client Destiny2 => this;
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/SearchDestinyPlayerByBungieName/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.User.UserInfoCard[]>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-
-		Destiny.Config.DestinyManifest IDestiny2Client.GetDestinyManifest() => Destiny2.GetDestinyManifestAsync().GetAwaiter().GetResult();
-		Task<Destiny.Config.DestinyManifest> IDestiny2Client.GetDestinyManifestAsync()
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyLinkedProfilesResponse> global::BungieNet.Api.IDestiny2Client.GetLinkedProfiles(bool getAllMemberships, long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Profile/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/LinkedProfiles/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", "Manifest" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Destiny.Config.DestinyManifest>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("getAllMemberships", getAllMemberships)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyLinkedProfilesResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Definitions.DestinyDefinition IDestiny2Client.GetDestinyEntityDefinition(string entityType, uint hashIdentifier) => Destiny2.GetDestinyEntityDefinitionAsync(entityType, hashIdentifier).GetAwaiter().GetResult();
-		Task<Destiny.Definitions.DestinyDefinition> IDestiny2Client.GetDestinyEntityDefinitionAsync(string entityType, uint hashIdentifier)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyProfileResponse> global::BungieNet.Api.IDestiny2Client.GetProfile(long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Profile/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			if (entityType is null)
-				throw new ArgumentNullException(nameof(entityType));
-			string[] pathSegments = new string[] { "Destiny2", "Manifest", entityType, hashIdentifier.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Destiny.Definitions.DestinyDefinition>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("components", components)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyProfileResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		User.UserInfoCard[] IDestiny2Client.SearchDestinyPlayerByBungieName(User.ExactSearchRequest exactSearchRequest, BungieMembershipType membershipType) => Destiny2.SearchDestinyPlayerByBungieNameAsync(exactSearchRequest, membershipType).GetAwaiter().GetResult();
-		Task<User.UserInfoCard[]> IDestiny2Client.SearchDestinyPlayerByBungieNameAsync(User.ExactSearchRequest exactSearchRequest, BungieMembershipType membershipType)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyCharacterResponse> global::BungieNet.Api.IDestiny2Client.GetCharacter(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Profile/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", "SearchDestinyPlayerByBungieName", ((int)membershipType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityArrayAsync<User.ExactSearchRequest, User.UserInfoCard>(uri, exactSearchRequest);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("components", components)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyCharacterResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyLinkedProfilesResponse IDestiny2Client.GetLinkedProfiles(BungieMembershipType membershipType, long membershipId, bool getAllMemberships) => Destiny2.GetLinkedProfilesAsync(membershipType, membershipId, getAllMemberships).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyLinkedProfilesResponse> IDestiny2Client.GetLinkedProfilesAsync(BungieMembershipType membershipType, long membershipId, bool getAllMemberships)
-		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Profile", membershipId.ToString(), "LinkedProfiles" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("getAllMemberships", getAllMemberships.ToString().ToLower())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyLinkedProfilesResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Milestones.DestinyMilestone> global::BungieNet.Api.IDestiny2Client.GetClanWeeklyRewardState(long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Clan/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/WeeklyRewardState/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Milestones.DestinyMilestone>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyProfileResponse IDestiny2Client.GetProfile(BungieMembershipType membershipType, long destinyMembershipId, params Destiny.DestinyComponentType[] components) => Destiny2.GetProfileAsync(membershipType, destinyMembershipId, components).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyProfileResponse> IDestiny2Client.GetProfileAsync(BungieMembershipType membershipType, long destinyMembershipId, params Destiny.DestinyComponentType[] components)
-		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Profile", destinyMembershipId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("components", string.Join(",", components))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyProfileResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.ClanBannerSource> global::BungieNet.Api.IDestiny2Client.GetClanBannerSource(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Clan/ClanBannerDictionary/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.ClanBannerSource>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyCharacterResponse IDestiny2Client.GetCharacter(BungieMembershipType membershipType, long destinyMembershipId, long characterId, params Destiny.DestinyComponentType[] components) => Destiny2.GetCharacterAsync(membershipType, destinyMembershipId, characterId, components).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyCharacterResponse> IDestiny2Client.GetCharacterAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, params Destiny.DestinyComponentType[] components)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyItemResponse> global::BungieNet.Api.IDestiny2Client.GetItem(long destinyMembershipId, long itemInstanceId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Profile/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Item/"),
+			global::BungieNet.Api.PathPart.Parameter(itemInstanceId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Profile", destinyMembershipId.ToString(), "Character", characterId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("components", string.Join(",", components))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyCharacterResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("components", components)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyItemResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Milestones.DestinyMilestone IDestiny2Client.GetClanWeeklyRewardState(long groupId) => Destiny2.GetClanWeeklyRewardStateAsync(groupId).GetAwaiter().GetResult();
-		Task<Destiny.Milestones.DestinyMilestone> IDestiny2Client.GetClanWeeklyRewardStateAsync(long groupId)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyVendorsResponse> global::BungieNet.Api.IDestiny2Client.GetVendors(global::BungieNet.Destiny.DestinyVendorFilter filter, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Profile/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/Vendors/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", "Clan", groupId.ToString(), "WeeklyRewardState" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Destiny.Milestones.DestinyMilestone>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("filter", filter),
+			global::BungieNet.Api.QueryStringItem.Create("components", components)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyVendorsResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Config.ClanBanner.ClanBannerSource IDestiny2Client.GetClanBannerSource() => Destiny2.GetClanBannerSourceAsync().GetAwaiter().GetResult();
-		Task<Config.ClanBanner.ClanBannerSource> IDestiny2Client.GetClanBannerSourceAsync()
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyVendorResponse> global::BungieNet.Api.IDestiny2Client.GetVendor(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, uint vendorHash, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Profile/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/Vendors/"),
+			global::BungieNet.Api.PathPart.Parameter(vendorHash),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", "Clan", "ClanBannerDictionary" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Config.ClanBanner.ClanBannerSource>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("components", components)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyVendorResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyItemResponse IDestiny2Client.GetItem(BungieMembershipType membershipType, long destinyMembershipId, long itemInstanceId, params Destiny.DestinyComponentType[] components) => Destiny2.GetItemAsync(membershipType, destinyMembershipId, itemInstanceId, components).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyItemResponse> IDestiny2Client.GetItemAsync(BungieMembershipType membershipType, long destinyMembershipId, long itemInstanceId, params Destiny.DestinyComponentType[] components)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyPublicVendorsResponse> global::BungieNet.Api.IDestiny2Client.GetPublicVendors(global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Vendors/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Profile", destinyMembershipId.ToString(), "Item", itemInstanceId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("components", string.Join(",", components))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyItemResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("components", components)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyPublicVendorsResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyVendorsResponse IDestiny2Client.GetVendors(BungieMembershipType membershipType, long destinyMembershipId, long characterId, Destiny.DestinyComponentType[] components, Destiny.DestinyVendorFilter filter) => Destiny2.GetVendorsAsync(membershipType, destinyMembershipId, characterId, components, filter).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyVendorsResponse> IDestiny2Client.GetVendorsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, Destiny.DestinyComponentType[] components, Destiny.DestinyVendorFilter filter)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyCollectibleNodeDetailResponse> global::BungieNet.Api.IDestiny2Client.GetCollectibleNodeDetails(long characterId, uint collectiblePresentationNodeHash, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.DestinyComponentType[] components, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Profile/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/Collectibles/"),
+			global::BungieNet.Api.PathPart.Parameter(collectiblePresentationNodeHash),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Profile", destinyMembershipId.ToString(), "Character", characterId.ToString(), "Vendors" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("components", string.Join(",", components)),
-				new QueryStringItem("filter", ((int)filter).ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyVendorsResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("components", components)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyCollectibleNodeDetailResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyVendorResponse IDestiny2Client.GetVendor(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint vendorHash, params Destiny.DestinyComponentType[] components) => Destiny2.GetVendorAsync(membershipType, destinyMembershipId, characterId, vendorHash, components).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyVendorResponse> IDestiny2Client.GetVendorAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint vendorHash, params Destiny.DestinyComponentType[] components)
-		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Profile", destinyMembershipId.ToString(), "Character", characterId.ToString(), "Vendors", vendorHash.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("components", string.Join(",", components))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyVendorResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.TransferItem(global::BungieNet.Destiny.Requests.DestinyItemTransferRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/TransferItem/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyPublicVendorsResponse IDestiny2Client.GetPublicVendors(params Destiny.DestinyComponentType[] components) => Destiny2.GetPublicVendorsAsync(components).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyPublicVendorsResponse> IDestiny2Client.GetPublicVendorsAsync(params Destiny.DestinyComponentType[] components)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Vendors" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("components", string.Join(",", components))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyPublicVendorsResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.PullFromPostmaster(global::BungieNet.Destiny.Requests.Actions.DestinyPostmasterTransferRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/PullFromPostmaster/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyCollectibleNodeDetailResponse IDestiny2Client.GetCollectibleNodeDetails(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint collectiblePresentationNodeHash, params Destiny.DestinyComponentType[] components) => Destiny2.GetCollectibleNodeDetailsAsync(membershipType, destinyMembershipId, characterId, collectiblePresentationNodeHash, components).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyCollectibleNodeDetailResponse> IDestiny2Client.GetCollectibleNodeDetailsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, uint collectiblePresentationNodeHash, params Destiny.DestinyComponentType[] components)
-		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Profile", destinyMembershipId.ToString(), "Character", characterId.ToString(), "Collectibles", collectiblePresentationNodeHash.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("components", string.Join(",", components))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Responses.DestinyCollectibleNodeDetailResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.EquipItem(global::BungieNet.Destiny.Requests.Actions.DestinyItemActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/EquipItem/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IDestiny2Client.TransferItem(Destiny.Requests.DestinyItemTransferRequest destinyItemTransferRequest) => Destiny2.TransferItemAsync(destinyItemTransferRequest).GetAwaiter().GetResult();
-		Task<int> IDestiny2Client.TransferItemAsync(Destiny.Requests.DestinyItemTransferRequest destinyItemTransferRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "TransferItem" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.DestinyItemTransferRequest, int>(uri, destinyItemTransferRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.DestinyEquipItemResults> global::BungieNet.Api.IDestiny2Client.EquipItems(global::BungieNet.Destiny.Requests.Actions.DestinyItemSetActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/EquipItems/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.DestinyEquipItemResults>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IDestiny2Client.PullFromPostmaster(Destiny.Requests.Actions.DestinyPostmasterTransferRequest destinyPostmasterTransferRequest) => Destiny2.PullFromPostmasterAsync(destinyPostmasterTransferRequest).GetAwaiter().GetResult();
-		Task<int> IDestiny2Client.PullFromPostmasterAsync(Destiny.Requests.Actions.DestinyPostmasterTransferRequest destinyPostmasterTransferRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "PullFromPostmaster" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.Actions.DestinyPostmasterTransferRequest, int>(uri, destinyPostmasterTransferRequest);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.EquipLoadout(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Loadouts/EquipLoadout/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IDestiny2Client.EquipItem(Destiny.Requests.Actions.DestinyItemActionRequest destinyItemActionRequest) => Destiny2.EquipItemAsync(destinyItemActionRequest).GetAwaiter().GetResult();
-		Task<int> IDestiny2Client.EquipItemAsync(Destiny.Requests.Actions.DestinyItemActionRequest destinyItemActionRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "EquipItem" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.Actions.DestinyItemActionRequest, int>(uri, destinyItemActionRequest);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.SnapshotLoadout(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutUpdateActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Loadouts/SnapshotLoadout/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.DestinyEquipItemResults IDestiny2Client.EquipItems(Destiny.Requests.Actions.DestinyItemSetActionRequest destinyItemSetActionRequest) => Destiny2.EquipItemsAsync(destinyItemSetActionRequest).GetAwaiter().GetResult();
-		Task<Destiny.DestinyEquipItemResults> IDestiny2Client.EquipItemsAsync(Destiny.Requests.Actions.DestinyItemSetActionRequest destinyItemSetActionRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "EquipItems" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.Actions.DestinyItemSetActionRequest, Destiny.DestinyEquipItemResults>(uri, destinyItemSetActionRequest);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.UpdateLoadoutIdentifiers(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutUpdateActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Loadouts/UpdateLoadoutIdentifiers/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IDestiny2Client.SetItemLockState(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest) => Destiny2.SetItemLockStateAsync(destinyItemStateRequest).GetAwaiter().GetResult();
-		Task<int> IDestiny2Client.SetItemLockStateAsync(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "SetLockState" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.Actions.DestinyItemStateRequest, int>(uri, destinyItemStateRequest);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.ClearLoadout(global::BungieNet.Destiny.Requests.Actions.DestinyLoadoutActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Loadouts/ClearLoadout/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IDestiny2Client.SetQuestTrackedState(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest) => Destiny2.SetQuestTrackedStateAsync(destinyItemStateRequest).GetAwaiter().GetResult();
-		Task<int> IDestiny2Client.SetQuestTrackedStateAsync(Destiny.Requests.Actions.DestinyItemStateRequest destinyItemStateRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "SetTrackedState" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.Actions.DestinyItemStateRequest, int>(uri, destinyItemStateRequest);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.SetItemLockState(global::BungieNet.Destiny.Requests.Actions.DestinyItemStateRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/SetLockState/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyItemChangeResponse IDestiny2Client.InsertSocketPlug(Destiny.Requests.Actions.DestinyInsertPlugsActionRequest destinyInsertPlugsActionRequest) => Destiny2.InsertSocketPlugAsync(destinyInsertPlugsActionRequest).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyItemChangeResponse> IDestiny2Client.InsertSocketPlugAsync(Destiny.Requests.Actions.DestinyInsertPlugsActionRequest destinyInsertPlugsActionRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "InsertSocketPlug" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.Actions.DestinyInsertPlugsActionRequest, Destiny.Responses.DestinyItemChangeResponse>(uri, destinyInsertPlugsActionRequest);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.SetQuestTrackedState(global::BungieNet.Destiny.Requests.Actions.DestinyItemStateRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/SetTrackedState/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Responses.DestinyItemChangeResponse IDestiny2Client.InsertSocketPlugFree(Destiny.Requests.Actions.DestinyInsertPlugsFreeActionRequest destinyInsertPlugsFreeActionRequest) => Destiny2.InsertSocketPlugFreeAsync(destinyInsertPlugsFreeActionRequest).GetAwaiter().GetResult();
-		Task<Destiny.Responses.DestinyItemChangeResponse> IDestiny2Client.InsertSocketPlugFreeAsync(Destiny.Requests.Actions.DestinyInsertPlugsFreeActionRequest destinyInsertPlugsFreeActionRequest)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Actions", "Items", "InsertSocketPlugFree" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Requests.Actions.DestinyInsertPlugsFreeActionRequest, Destiny.Responses.DestinyItemChangeResponse>(uri, destinyInsertPlugsFreeActionRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyItemChangeResponse> global::BungieNet.Api.IDestiny2Client.InsertSocketPlug(global::BungieNet.Destiny.Requests.Actions.DestinyInsertPlugsActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/InsertSocketPlug/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyItemChangeResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.HistoricalStats.DestinyPostGameCarnageReportData IDestiny2Client.GetPostGameCarnageReport(long activityId) => Destiny2.GetPostGameCarnageReportAsync(activityId).GetAwaiter().GetResult();
-		Task<Destiny.HistoricalStats.DestinyPostGameCarnageReportData> IDestiny2Client.GetPostGameCarnageReportAsync(long activityId)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Stats", "PostGameCarnageReport", activityId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Stats, pathSegments, true, null);
-			return GetEntityAsync<Destiny.HistoricalStats.DestinyPostGameCarnageReportData>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Responses.DestinyItemChangeResponse> global::BungieNet.Api.IDestiny2Client.InsertSocketPlugFree(global::BungieNet.Destiny.Requests.Actions.DestinyInsertPlugsFreeActionRequest request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Actions/Items/InsertSocketPlugFree/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Responses.DestinyItemChangeResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IDestiny2Client.ReportOffensivePostGameCarnageReportPlayer(Destiny.Reporting.Requests.DestinyReportOffensePgcrRequest destinyReportOffensePgcrRequest, long activityId) => Destiny2.ReportOffensivePostGameCarnageReportPlayerAsync(destinyReportOffensePgcrRequest, activityId).GetAwaiter().GetResult();
-		Task<int> IDestiny2Client.ReportOffensivePostGameCarnageReportPlayerAsync(Destiny.Reporting.Requests.DestinyReportOffensePgcrRequest destinyReportOffensePgcrRequest, long activityId)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Stats", "PostGameCarnageReport", activityId.ToString(), "Report" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Reporting.Requests.DestinyReportOffensePgcrRequest, int>(uri, destinyReportOffensePgcrRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyPostGameCarnageReportData> global::BungieNet.Api.IDestiny2Client.GetPostGameCarnageReport(long activityId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Stats/PostGameCarnageReport/"),
+			global::BungieNet.Api.PathPart.Parameter(activityId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Stats, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.HistoricalStats.DestinyPostGameCarnageReportData>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition> IDestiny2Client.GetHistoricalStatsDefinition() => Destiny2.GetHistoricalStatsDefinitionAsync().GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition>> IDestiny2Client.GetHistoricalStatsDefinitionAsync()
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Stats", "Definition" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition>>(uri);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.ReportOffensivePostGameCarnageReportPlayer(global::BungieNet.Destiny.Reporting.Requests.DestinyReportOffensePgcrRequest request, long activityId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Stats/PostGameCarnageReport/"),
+			global::BungieNet.Api.PathPart.Parameter(activityId),
+			global::BungieNet.Api.PathPart.Literal("/Report/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>> IDestiny2Client.GetClanLeaderboards(long groupId, int maxtop, string modes, string statid) => Destiny2.GetClanLeaderboardsAsync(groupId, maxtop, modes, statid).GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>> IDestiny2Client.GetClanLeaderboardsAsync(long groupId, int maxtop, string modes, string statid)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Stats", "Leaderboards", "Clans", groupId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("maxtop", maxtop.ToString()),
-				new QueryStringItem("modes", (modes ?? "")),
-				new QueryStringItem("statid", (statid ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition>> global::BungieNet.Api.IDestiny2Client.GetHistoricalStatsDefinition(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Stats/Definition/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyHistoricalStatsDefinition>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.HistoricalStats.DestinyClanAggregateStat[] IDestiny2Client.GetClanAggregateStats(long groupId, string modes) => Destiny2.GetClanAggregateStatsAsync(groupId, modes).GetAwaiter().GetResult();
-		Task<Destiny.HistoricalStats.DestinyClanAggregateStat[]> IDestiny2Client.GetClanAggregateStatsAsync(long groupId, string modes)
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>> global::BungieNet.Api.IDestiny2Client.GetClanLeaderboards(int maxtop, string modes, string statid, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Stats/Leaderboards/Clans/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", "Stats", "AggregateClanStats", groupId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("modes", (modes ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityArrayAsync<Destiny.HistoricalStats.DestinyClanAggregateStat>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("maxtop", maxtop),
+			global::BungieNet.Api.QueryStringItem.Create("modes", modes),
+			global::BungieNet.Api.QueryStringItem.Create("statid", statid)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>> IDestiny2Client.GetLeaderboards(BungieMembershipType membershipType, long destinyMembershipId, int maxtop, string modes, string statid) => Destiny2.GetLeaderboardsAsync(membershipType, destinyMembershipId, maxtop, modes, statid).GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>> IDestiny2Client.GetLeaderboardsAsync(BungieMembershipType membershipType, long destinyMembershipId, int maxtop, string modes, string statid)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyClanAggregateStat[]> global::BungieNet.Api.IDestiny2Client.GetClanAggregateStats(string modes, long groupId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Stats/AggregateClanStats/"),
+			global::BungieNet.Api.PathPart.Parameter(groupId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Account", destinyMembershipId.ToString(), "Stats", "Leaderboards" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("maxtop", maxtop.ToString()),
-				new QueryStringItem("modes", (modes ?? "")),
-				new QueryStringItem("statid", (statid ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("modes", modes)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.HistoricalStats.DestinyClanAggregateStat[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>> IDestiny2Client.GetLeaderboardsForCharacter(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int maxtop, string modes, string statid) => Destiny2.GetLeaderboardsForCharacterAsync(membershipType, destinyMembershipId, characterId, maxtop, modes, statid).GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>> IDestiny2Client.GetLeaderboardsForCharacterAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int maxtop, string modes, string statid)
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>> global::BungieNet.Api.IDestiny2Client.GetLeaderboards(int maxtop, string modes, string statid, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Account/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Stats/Leaderboards/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", "Stats", "Leaderboards", ((int)membershipType).ToString(), destinyMembershipId.ToString(), characterId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("maxtop", maxtop.ToString()),
-				new QueryStringItem("modes", (modes ?? "")),
-				new QueryStringItem("statid", (statid ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyLeaderboard>>>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("maxtop", maxtop),
+			global::BungieNet.Api.QueryStringItem.Create("modes", modes),
+			global::BungieNet.Api.QueryStringItem.Create("statid", statid)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Definitions.DestinyEntitySearchResult IDestiny2Client.SearchDestinyEntities(string type, string searchTerm, int page) => Destiny2.SearchDestinyEntitiesAsync(type, searchTerm, page).GetAwaiter().GetResult();
-		Task<Destiny.Definitions.DestinyEntitySearchResult> IDestiny2Client.SearchDestinyEntitiesAsync(string type, string searchTerm, int page)
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>> global::BungieNet.Api.IDestiny2Client.GetLeaderboardsForCharacter(int maxtop, string modes, string statid, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Stats/Leaderboards/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			if (type is null)
-				throw new ArgumentNullException(nameof(type));
-			if (searchTerm is null)
-				throw new ArgumentNullException(nameof(searchTerm));
-			string[] pathSegments = new string[] { "Destiny2", "Armory", "Search", type, searchTerm };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("page", page.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.Definitions.DestinyEntitySearchResult>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("maxtop", maxtop),
+			global::BungieNet.Api.QueryStringItem.Create("modes", modes),
+			global::BungieNet.Api.QueryStringItem.Create("statid", statid)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyLeaderboard>>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod> IDestiny2Client.GetHistoricalStats(BungieMembershipType membershipType, long destinyMembershipId, long characterId, DateTime dayend, DateTime daystart, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] modes, Destiny.HistoricalStats.Definitions.PeriodType periodType) => Destiny2.GetHistoricalStatsAsync(membershipType, destinyMembershipId, characterId, dayend, daystart, groups, modes, periodType).GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod>> IDestiny2Client.GetHistoricalStatsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, DateTime dayend, DateTime daystart, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] modes, Destiny.HistoricalStats.Definitions.PeriodType periodType)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Definitions.DestinyEntitySearchResult> global::BungieNet.Api.IDestiny2Client.SearchDestinyEntities(int page, string searchTerm, string type, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (searchTerm is null)
+			throw new global::System.ArgumentNullException(nameof(searchTerm));
+		if (type is null)
+			throw new global::System.ArgumentNullException(nameof(type));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Armory/Search/"),
+			global::BungieNet.Api.PathPart.Parameter(type),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(searchTerm),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Account", destinyMembershipId.ToString(), "Character", characterId.ToString(), "Stats" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("dayend", dayend.ToString()),
-				new QueryStringItem("daystart", daystart.ToString()),
-				new QueryStringItem("groups", string.Join(",", groups)),
-				new QueryStringItem("modes", string.Join(",", modes)),
-				new QueryStringItem("periodType", ((int)periodType).ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod>>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("page", page)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.Definitions.DestinyEntitySearchResult>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult IDestiny2Client.GetHistoricalStatsForAccount(BungieMembershipType membershipType, long destinyMembershipId, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups) => Destiny2.GetHistoricalStatsForAccountAsync(membershipType, destinyMembershipId, groups).GetAwaiter().GetResult();
-		Task<Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult> IDestiny2Client.GetHistoricalStatsForAccountAsync(BungieMembershipType membershipType, long destinyMembershipId, Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups)
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod>> global::BungieNet.Api.IDestiny2Client.GetHistoricalStats(global::System.DateTime dayend, global::System.DateTime daystart, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] modes, global::BungieNet.Destiny.HistoricalStats.Definitions.PeriodType periodType, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Account/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/Stats/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Account", destinyMembershipId.ToString(), "Stats" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("groups", string.Join(",", groups))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("dayend", dayend),
+			global::BungieNet.Api.QueryStringItem.Create("daystart", daystart),
+			global::BungieNet.Api.QueryStringItem.Create("groups", groups),
+			global::BungieNet.Api.QueryStringItem.Create("modes", modes),
+			global::BungieNet.Api.QueryStringItem.Create("periodType", periodType)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsByPeriod>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.HistoricalStats.DestinyActivityHistoryResults IDestiny2Client.GetActivityHistory(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int count, Destiny.HistoricalStats.Definitions.DestinyActivityModeType mode, int page) => Destiny2.GetActivityHistoryAsync(membershipType, destinyMembershipId, characterId, count, mode, page).GetAwaiter().GetResult();
-		Task<Destiny.HistoricalStats.DestinyActivityHistoryResults> IDestiny2Client.GetActivityHistoryAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId, int count, Destiny.HistoricalStats.Definitions.DestinyActivityModeType mode, int page)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult> global::BungieNet.Api.IDestiny2Client.GetHistoricalStatsForAccount(long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyStatsGroupType[] groups, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Account/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Stats/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Account", destinyMembershipId.ToString(), "Character", characterId.ToString(), "Stats", "Activities" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("count", count.ToString()),
-				new QueryStringItem("mode", ((int)mode).ToString()),
-				new QueryStringItem("page", page.ToString())
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Destiny.HistoricalStats.DestinyActivityHistoryResults>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("groups", groups)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsAccountResult>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData IDestiny2Client.GetUniqueWeaponHistory(BungieMembershipType membershipType, long destinyMembershipId, long characterId) => Destiny2.GetUniqueWeaponHistoryAsync(membershipType, destinyMembershipId, characterId).GetAwaiter().GetResult();
-		Task<Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData> IDestiny2Client.GetUniqueWeaponHistoryAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyActivityHistoryResults> global::BungieNet.Api.IDestiny2Client.GetActivityHistory(int count, global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType mode, int page, long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Account/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/Stats/Activities/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Account", destinyMembershipId.ToString(), "Character", characterId.ToString(), "Stats", "UniqueWeapons" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("count", count),
+			global::BungieNet.Api.QueryStringItem.Create("mode", mode),
+			global::BungieNet.Api.QueryStringItem.Create("page", page)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Destiny.HistoricalStats.DestinyActivityHistoryResults>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.HistoricalStats.DestinyAggregateActivityResults IDestiny2Client.GetDestinyAggregateActivityStats(BungieMembershipType membershipType, long destinyMembershipId, long characterId) => Destiny2.GetDestinyAggregateActivityStatsAsync(membershipType, destinyMembershipId, characterId).GetAwaiter().GetResult();
-		Task<Destiny.HistoricalStats.DestinyAggregateActivityResults> IDestiny2Client.GetDestinyAggregateActivityStatsAsync(BungieMembershipType membershipType, long destinyMembershipId, long characterId)
-		{
-			string[] pathSegments = new string[] { "Destiny2", ((int)membershipType).ToString(), "Account", destinyMembershipId.ToString(), "Character", characterId.ToString(), "Stats", "AggregateActivityStats" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Destiny.HistoricalStats.DestinyAggregateActivityResults>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData> global::BungieNet.Api.IDestiny2Client.GetUniqueWeaponHistory(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Account/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/Stats/UniqueWeapons/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalWeaponStatsData>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Milestones.DestinyMilestoneContent IDestiny2Client.GetPublicMilestoneContent(uint milestoneHash) => Destiny2.GetPublicMilestoneContentAsync(milestoneHash).GetAwaiter().GetResult();
-		Task<Destiny.Milestones.DestinyMilestoneContent> IDestiny2Client.GetPublicMilestoneContentAsync(uint milestoneHash)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Milestones", milestoneHash.ToString(), "Content" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Destiny.Milestones.DestinyMilestoneContent>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.HistoricalStats.DestinyAggregateActivityResults> global::BungieNet.Api.IDestiny2Client.GetDestinyAggregateActivityStats(long characterId, long destinyMembershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/Account/"),
+			global::BungieNet.Api.PathPart.Parameter(destinyMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Character/"),
+			global::BungieNet.Api.PathPart.Parameter(characterId),
+			global::BungieNet.Api.PathPart.Literal("/Stats/AggregateActivityStats/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.HistoricalStats.DestinyAggregateActivityResults>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		System.Collections.Generic.Dictionary<uint, Destiny.Milestones.DestinyPublicMilestone> IDestiny2Client.GetPublicMilestones() => Destiny2.GetPublicMilestonesAsync().GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<uint, Destiny.Milestones.DestinyPublicMilestone>> IDestiny2Client.GetPublicMilestonesAsync()
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Milestones" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<uint, Destiny.Milestones.DestinyPublicMilestone>>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Milestones.DestinyMilestoneContent> global::BungieNet.Api.IDestiny2Client.GetPublicMilestoneContent(uint milestoneHash, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Milestones/"),
+			global::BungieNet.Api.PathPart.Parameter(milestoneHash),
+			global::BungieNet.Api.PathPart.Literal("/Content/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Milestones.DestinyMilestoneContent>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Advanced.AwaInitializeResponse IDestiny2Client.AwaInitializeRequest(Destiny.Advanced.AwaPermissionRequested awaPermissionRequested) => Destiny2.AwaInitializeRequestAsync(awaPermissionRequested).GetAwaiter().GetResult();
-		Task<Destiny.Advanced.AwaInitializeResponse> IDestiny2Client.AwaInitializeRequestAsync(Destiny.Advanced.AwaPermissionRequested awaPermissionRequested)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Awa", "Initialize" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Advanced.AwaPermissionRequested, Destiny.Advanced.AwaInitializeResponse>(uri, awaPermissionRequested);
-		}
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Milestones.DestinyPublicMilestone>> global::BungieNet.Api.IDestiny2Client.GetPublicMilestones(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Milestones/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Milestones.DestinyPublicMilestone>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		int IDestiny2Client.AwaProvideAuthorizationResult(Destiny.Advanced.AwaUserResponse awaUserResponse) => Destiny2.AwaProvideAuthorizationResultAsync(awaUserResponse).GetAwaiter().GetResult();
-		Task<int> IDestiny2Client.AwaProvideAuthorizationResultAsync(Destiny.Advanced.AwaUserResponse awaUserResponse)
-		{
-			string[] pathSegments = new string[] { "Destiny2", "Awa", "AwaProvideAuthorizationResult" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Destiny.Advanced.AwaUserResponse, int>(uri, awaUserResponse);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Advanced.AwaInitializeResponse> global::BungieNet.Api.IDestiny2Client.AwaInitializeRequest(global::BungieNet.Destiny.Advanced.AwaPermissionRequested request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Awa/Initialize/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Advanced.AwaInitializeResponse>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
 
-		Destiny.Advanced.AwaAuthorizationResult IDestiny2Client.AwaGetActionToken(string correlationId) => Destiny2.AwaGetActionTokenAsync(correlationId).GetAwaiter().GetResult();
-		Task<Destiny.Advanced.AwaAuthorizationResult> IDestiny2Client.AwaGetActionTokenAsync(string correlationId)
-		{
-			if (correlationId is null)
-				throw new ArgumentNullException(nameof(correlationId));
-			string[] pathSegments = new string[] { "Destiny2", "Awa", "GetActionToken", correlationId };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Destiny.Advanced.AwaAuthorizationResult>(uri);
-		}
+	async global::System.Threading.Tasks.Task<int> global::BungieNet.Api.IDestiny2Client.AwaProvideAuthorizationResult(global::BungieNet.Destiny.Advanced.AwaUserResponse request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Awa/AwaProvideAuthorizationResult/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<int>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
+	}
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Destiny.Advanced.AwaAuthorizationResult> global::BungieNet.Api.IDestiny2Client.AwaGetActionToken(string correlationId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (correlationId is null)
+			throw new global::System.ArgumentNullException(nameof(correlationId));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Destiny2/Awa/GetActionToken/"),
+			global::BungieNet.Api.PathPart.Parameter(correlationId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Destiny.Advanced.AwaAuthorizationResult>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

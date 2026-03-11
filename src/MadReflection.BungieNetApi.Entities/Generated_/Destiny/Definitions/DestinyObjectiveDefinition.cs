@@ -7,74 +7,127 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Defines an "Objective".
+/// An objective is a specific task you should accomplish in the game. These are referred to by:
+/// - Quest Steps (which are DestinyInventoryItemDefinition entities with Objectives)
+/// - Challenges (which are Objectives defined on an DestinyActivityDefintion)
+/// - Milestones (which refer to Objectives that are defined on both Quest Steps and Activities)
+/// - Anything else that the designers decide to do later.
+/// Objectives have progress, a notion of having been Completed, human readable data describing the task to be accomplished, and a lot of optional tack-on data that can enhance the information provided about the task.
+/// </summary>
+public partial class DestinyObjectiveDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Defines an "Objective".
-	/// An objective is a specific task you should accomplish in the game. These are referred to by:
-	/// - Quest Steps (which are DestinyInventoryItemDefinition entities with Objectives)
-	/// - Challenges (which are Objectives defined on an DestinyActivityDefintion)
-	/// - Milestones (which refer to Objectives that are defined on both Quest Steps and Activities)
-	/// - Anything else that the designers decide to do later.
-	/// Objectives have progress, a notion of having been Completed, human readable data describing the task to be accomplished, and a lot of optional tack-on data that can enhance the information provided about the task.
+	/// Ideally, this should tell you what your task is. I'm not going to lie to you though. Sometimes this doesn't have useful information at all. Which sucks, but there's nothing either of us can do about it.
 	/// </summary>
-	public partial class DestinyObjectiveDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("completionValue")]
-		public int CompletionValue { get; set; }
+	/// <summary>
+	/// The value that the unlock value defined in unlockValueHash must reach in order for the objective to be considered Completed. Used in calculating progress and completion status.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("completionValue")]
+	public int? CompletionValue { get; set; }
 
-		[JsonProperty("scope")]
-		public Destiny.DestinyGatingScope Scope { get; set; }
+	/// <summary>
+	/// A shortcut for determining the most restrictive gating that this Objective is set to use. This includes both the dynamic determination of progress and of completion values. See the DestinyGatingScope enum's documentation for more details.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("scope")]
+	public global::BungieNet.Destiny.DestinyGatingScope Scope { get; set; }
 
-		[JsonProperty("locationHash")]
-		public uint LocationHash { get; set; }
+	/// <summary>
+	/// OPTIONAL: a hash identifier for the location at which this objective must be accomplished, if there is a location defined. Look up the DestinyLocationDefinition for this hash for that additional location info.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("locationHash")]
+	public uint? LocationHash { get; set; }
 
-		[JsonProperty("allowNegativeValue")]
-		public bool AllowNegativeValue { get; set; }
+	/// <summary>
+	/// If true, the value is allowed to go negative.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowNegativeValue")]
+	public bool? AllowNegativeValue { get; set; }
 
-		[JsonProperty("allowValueChangeWhenCompleted")]
-		public bool AllowValueChangeWhenCompleted { get; set; }
+	/// <summary>
+	/// If true, you can effectively "un-complete" this objective if you lose progress after crossing the completion threshold. 
+	/// If False, once you complete the task it will remain completed forever by locking the value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowValueChangeWhenCompleted")]
+	public bool? AllowValueChangeWhenCompleted { get; set; }
 
-		[JsonProperty("isCountingDownward")]
-		public bool IsCountingDownward { get; set; }
+	/// <summary>
+	/// If true, completion means having an unlock value less than or equal to the completionValue.
+	/// If False, completion means having an unlock value greater than or equal to the completionValue.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isCountingDownward")]
+	public bool? IsCountingDownward { get; set; }
 
-		[JsonProperty("valueStyle")]
-		public Destiny.DestinyUnlockValueUIStyle ValueStyle { get; set; }
+	/// <summary>
+	/// The UI style applied to the objective. It's an enum, take a look at DestinyUnlockValueUIStyle for details of the possible styles. Use this info as you wish to customize your UI.
+	/// DEPRECATED: This is no longer populated by Destiny 2 game content. Please use inProgressValueStyle and completedValueStyle instead.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("valueStyle")]
+	public global::BungieNet.Destiny.DestinyUnlockValueUIStyle ValueStyle { get; set; }
 
-		[JsonProperty("progressDescription")]
-		public string ProgressDescription { get; set; }
+	/// <summary>
+	/// Text to describe the progress bar.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressDescription")]
+	public string ProgressDescription { get; set; }
 
-		[JsonProperty("perks")]
-		public Destiny.Definitions.DestinyObjectivePerkEntryDefinition Perks { get; set; }
+	/// <summary>
+	/// If this objective enables Perks intrinsically, the conditions for that enabling are defined here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("perks")]
+	public global::BungieNet.Destiny.Definitions.DestinyObjectivePerkEntryDefinition Perks { get; set; }
 
-		[JsonProperty("stats")]
-		public Destiny.Definitions.DestinyObjectiveStatEntryDefinition Stats { get; set; }
+	/// <summary>
+	/// If this objective enables modifications on a player's stats intrinsically, the conditions are defined here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stats")]
+	public global::BungieNet.Destiny.Definitions.DestinyObjectiveStatEntryDefinition Stats { get; set; }
 
-		[JsonProperty("minimumVisibilityThreshold")]
-		public int MinimumVisibilityThreshold { get; set; }
+	/// <summary>
+	/// If nonzero, this is the minimum value at which the objective's progression should be shown. Otherwise, don't show it yet.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("minimumVisibilityThreshold")]
+	public int? MinimumVisibilityThreshold { get; set; }
 
-		[JsonProperty("allowOvercompletion")]
-		public bool AllowOvercompletion { get; set; }
+	/// <summary>
+	/// If True, the progress will continue even beyond the point where the objective met its minimum completion requirements. Your UI will have to accommodate it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowOvercompletion")]
+	public bool? AllowOvercompletion { get; set; }
 
-		[JsonProperty("showValueOnComplete")]
-		public bool ShowValueOnComplete { get; set; }
+	/// <summary>
+	/// If True, you should continue showing the progression value in the UI after it's complete. I mean, we already do that in BNet anyways, but if you want to be better behaved than us you could honor this flag.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("showValueOnComplete")]
+	public bool? ShowValueOnComplete { get; set; }
 
-		[JsonProperty("completedValueStyle")]
-		public Destiny.DestinyUnlockValueUIStyle CompletedValueStyle { get; set; }
+	/// <summary>
+	/// The style to use when the objective is completed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("completedValueStyle")]
+	public global::BungieNet.Destiny.DestinyUnlockValueUIStyle CompletedValueStyle { get; set; }
 
-		[JsonProperty("inProgressValueStyle")]
-		public Destiny.DestinyUnlockValueUIStyle InProgressValueStyle { get; set; }
+	/// <summary>
+	/// The style to use when the objective is still in progress.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("inProgressValueStyle")]
+	public global::BungieNet.Destiny.DestinyUnlockValueUIStyle InProgressValueStyle { get; set; }
 
-		[JsonProperty("uiLabel")]
-		public string UILabel { get; set; }
+	/// <summary>
+	/// Objectives can have arbitrary UI-defined identifiers that define the style applied to objectives. For convenience, known UI labels will be defined in the uiStyle enum value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("uiLabel")]
+	public string UILabel { get; set; }
 
-		[JsonProperty("uiStyle")]
-		public Destiny.DestinyObjectiveUiStyle UIStyle { get; set; }
-	}
+	/// <summary>
+	/// If the objective has a known UI label value, this property will represent it.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("uiStyle")]
+	public global::BungieNet.Destiny.DestinyObjectiveUiStyle UIStyle { get; set; }
 }

@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum ItemBindStatus
 {
-	public enum ItemBindStatus
-	{
-		NotBound = 0,
+	NotBound = 0,
 
-		BoundToCharacter = 1,
+	BoundToCharacter = 1,
 
-		BoundToAccount = 2,
+	BoundToAccount = 2,
 
-		BoundToGuild = 3
-	}
+	BoundToGuild = 3
 }

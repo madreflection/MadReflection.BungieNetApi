@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupPostPublicity
 {
-	public enum GroupPostPublicity
-	{
-		Public = 0,
+	Public = 0,
 
-		Alliance = 1,
+	Alliance = 1,
 
-		Private = 2
-	}
+	Private = 2
 }

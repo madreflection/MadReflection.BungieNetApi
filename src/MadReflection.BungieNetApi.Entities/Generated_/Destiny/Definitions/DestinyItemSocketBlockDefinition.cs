@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// If defined, the item has at least one socket.
+/// </summary>
+public partial class DestinyItemSocketBlockDefinition
 {
 	/// <summary>
-	/// If defined, the item has at least one socket.
+	/// This was supposed to be a string that would give per-item details about sockets. In practice, it turns out that all this ever has is the localized word "details". ... that's lame, but perhaps it will become something cool in the future.
 	/// </summary>
-	public partial class DestinyItemSocketBlockDefinition
-	{
-		[JsonProperty("detail")]
-		public string Detail { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("detail")]
+	public string Detail { get; set; }
 
-		[JsonProperty("socketEntries")]
-		public Destiny.Definitions.DestinyItemSocketEntryDefinition[] SocketEntries { get; set; }
+	/// <summary>
+	/// Each non-intrinsic (or mutable) socket on an item is defined here. Check inside for more info.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketEntries")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemSocketEntryDefinition[] SocketEntries { get; set; }
 
-		[JsonProperty("intrinsicSockets")]
-		public Destiny.Definitions.DestinyItemIntrinsicSocketEntryDefinition[] IntrinsicSockets { get; set; }
+	/// <summary>
+	/// Each intrinsic (or immutable/permanent) socket on an item is defined here, along with the plug that is permanently affixed to the socket.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("intrinsicSockets")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemIntrinsicSocketEntryDefinition[] IntrinsicSockets { get; set; }
 
-		[JsonProperty("socketCategories")]
-		public Destiny.Definitions.DestinyItemSocketCategoryDefinition[] SocketCategories { get; set; }
-	}
+	/// <summary>
+	/// A convenience property, that refers to the sockets in the "sockets" property, pre-grouped by category and ordered in the manner that they should be grouped in the UI. You could form this yourself with the existing data, but why would you want to? Enjoy life man.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("socketCategories")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemSocketCategoryDefinition[] SocketCategories { get; set; }
 }

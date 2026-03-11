@@ -7,162 +7,212 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface IForumClient
 {
-	public interface IForumClient
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetTopicsPaged(string locales, string tagstring, global::BungieNet.Forum.ForumTopicsCategoryFiltersEnum categoryFilter, long group, int page, int pageSize, global::BungieNet.Forum.ForumTopicsQuickDateEnum quickDate, global::BungieNet.Forum.ForumTopicsSortEnum sort, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetCoreTopicsPaged(string locales, global::BungieNet.Forum.ForumTopicsCategoryFiltersEnum categoryFilter, int page, global::BungieNet.Forum.ForumTopicsQuickDateEnum quickDate, global::BungieNet.Forum.ForumTopicsSortEnum sort, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetPostsThreadedPaged(string showbanned, bool getParentPost, int page, int pageSize, long parentPostId, int replySize, bool rootThreadMode, global::BungieNet.Forum.ForumPostSortEnum sortMode, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetPostsThreadedPagedFromChild(string showbanned, long childPostId, int page, int pageSize, int replySize, bool rootThreadMode, global::BungieNet.Forum.ForumPostSortEnum sortMode, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetPostAndParent(string showbanned, long childPostId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetPostAndParentAwaitingApproval(string showbanned, long childPostId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<long> GetTopicForContent(long contentId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Tags.Models.Contracts.TagResponse[]> GetForumTagSuggestions(string partialtag, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> GetPoll(long topicId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Forum.ForumRecruitmentDetail[]> GetRecruitmentThreadSummaries(long[] request, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.IForumClient Forum { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.IForumClient
+{
+	public global::BungieNet.Api.IForumClient Forum => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.IForumClient.GetTopicsPaged(string locales, string tagstring, global::BungieNet.Forum.ForumTopicsCategoryFiltersEnum categoryFilter, long group, int page, int pageSize, global::BungieNet.Forum.ForumTopicsQuickDateEnum quickDate, global::BungieNet.Forum.ForumTopicsSortEnum sort, global::System.Threading.CancellationToken cancellationToken)
 	{
-		Forum.PostSearchResponse GetTopicsPaged(int page, int pageSize, long group, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales, string tagstring);
-		Task<Forum.PostSearchResponse> GetTopicsPagedAsync(int page, int pageSize, long group, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales, string tagstring);
-
-		Forum.PostSearchResponse GetCoreTopicsPaged(int page, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales);
-		Task<Forum.PostSearchResponse> GetCoreTopicsPagedAsync(int page, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales);
-
-		Forum.PostSearchResponse GetPostsThreadedPaged(long parentPostId, int page, int pageSize, int replySize, bool getParentPost, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned);
-		Task<Forum.PostSearchResponse> GetPostsThreadedPagedAsync(long parentPostId, int page, int pageSize, int replySize, bool getParentPost, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned);
-
-		Forum.PostSearchResponse GetPostsThreadedPagedFromChild(long childPostId, int page, int pageSize, int replySize, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned);
-		Task<Forum.PostSearchResponse> GetPostsThreadedPagedFromChildAsync(long childPostId, int page, int pageSize, int replySize, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned);
-
-		Forum.PostSearchResponse GetPostAndParent(long childPostId, string showbanned);
-		Task<Forum.PostSearchResponse> GetPostAndParentAsync(long childPostId, string showbanned);
-
-		Forum.PostSearchResponse GetPostAndParentAwaitingApproval(long childPostId, string showbanned);
-		Task<Forum.PostSearchResponse> GetPostAndParentAwaitingApprovalAsync(long childPostId, string showbanned);
-
-		long GetTopicForContent(long contentId);
-		Task<long> GetTopicForContentAsync(long contentId);
-
-		Tags.Models.Contracts.TagResponse[] GetForumTagSuggestions(string partialtag);
-		Task<Tags.Models.Contracts.TagResponse[]> GetForumTagSuggestionsAsync(string partialtag);
-
-		Forum.PostSearchResponse GetPoll(long topicId);
-		Task<Forum.PostSearchResponse> GetPollAsync(long topicId);
-
-		Forum.ForumRecruitmentDetail[] GetRecruitmentThreadSummaries(long[] request);
-		Task<Forum.ForumRecruitmentDetail[]> GetRecruitmentThreadSummariesAsync(long[] request);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetTopicsPaged/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(pageSize),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(group),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(sort),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(quickDate),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(categoryFilter),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
+		{
+			global::BungieNet.Api.QueryStringItem.Create("locales", locales),
+			global::BungieNet.Api.QueryStringItem.Create("tagstring", tagstring)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.IForumClient.GetCoreTopicsPaged(string locales, global::BungieNet.Forum.ForumTopicsCategoryFiltersEnum categoryFilter, int page, global::BungieNet.Forum.ForumTopicsQuickDateEnum quickDate, global::BungieNet.Forum.ForumTopicsSortEnum sort, global::System.Threading.CancellationToken cancellationToken)
 	{
-		IForumClient Forum { get; }
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetCoreTopicsPaged/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(sort),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(quickDate),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(categoryFilter),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
+		{
+			global::BungieNet.Api.QueryStringItem.Create("locales", locales)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : IForumClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.IForumClient.GetPostsThreadedPaged(string showbanned, bool getParentPost, int page, int pageSize, long parentPostId, int replySize, bool rootThreadMode, global::BungieNet.Forum.ForumPostSortEnum sortMode, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public IForumClient Forum => this;
-
-
-		Forum.PostSearchResponse IForumClient.GetTopicsPaged(int page, int pageSize, long group, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales, string tagstring) => Forum.GetTopicsPagedAsync(page, pageSize, group, sort, quickDate, categoryFilter, locales, tagstring).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> IForumClient.GetTopicsPagedAsync(int page, int pageSize, long group, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales, string tagstring)
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetPostsThreadedPaged/"),
+			global::BungieNet.Api.PathPart.Parameter(parentPostId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(pageSize),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(replySize),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(getParentPost),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(rootThreadMode),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(sortMode),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Forum", "GetTopicsPaged", page.ToString(), pageSize.ToString(), group.ToString(), ((byte)sort).ToString(), ((int)quickDate).ToString(), ((int)categoryFilter).ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("locales", (locales ?? "")),
-				new QueryStringItem("tagstring", (tagstring ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("showbanned", showbanned)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Forum.PostSearchResponse IForumClient.GetCoreTopicsPaged(int page, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales) => Forum.GetCoreTopicsPagedAsync(page, sort, quickDate, categoryFilter, locales).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> IForumClient.GetCoreTopicsPagedAsync(int page, Forum.ForumTopicsSortEnum sort, Forum.ForumTopicsQuickDateEnum quickDate, Forum.ForumTopicsCategoryFiltersEnum categoryFilter, string locales)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.IForumClient.GetPostsThreadedPagedFromChild(string showbanned, long childPostId, int page, int pageSize, int replySize, bool rootThreadMode, global::BungieNet.Forum.ForumPostSortEnum sortMode, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetPostsThreadedPagedFromChild/"),
+			global::BungieNet.Api.PathPart.Parameter(childPostId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(pageSize),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(replySize),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(rootThreadMode),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(sortMode),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Forum", "GetCoreTopicsPaged", page.ToString(), ((byte)sort).ToString(), ((int)quickDate).ToString(), ((int)categoryFilter).ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("locales", (locales ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("showbanned", showbanned)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Forum.PostSearchResponse IForumClient.GetPostsThreadedPaged(long parentPostId, int page, int pageSize, int replySize, bool getParentPost, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned) => Forum.GetPostsThreadedPagedAsync(parentPostId, page, pageSize, replySize, getParentPost, rootThreadMode, sortMode, showbanned).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> IForumClient.GetPostsThreadedPagedAsync(long parentPostId, int page, int pageSize, int replySize, bool getParentPost, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.IForumClient.GetPostAndParent(string showbanned, long childPostId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetPostAndParent/"),
+			global::BungieNet.Api.PathPart.Parameter(childPostId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Forum", "GetPostsThreadedPaged", parentPostId.ToString(), page.ToString(), pageSize.ToString(), replySize.ToString(), getParentPost.ToString(), rootThreadMode.ToString(), ((int)sortMode).ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("showbanned", (showbanned ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("showbanned", showbanned)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Forum.PostSearchResponse IForumClient.GetPostsThreadedPagedFromChild(long childPostId, int page, int pageSize, int replySize, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned) => Forum.GetPostsThreadedPagedFromChildAsync(childPostId, page, pageSize, replySize, rootThreadMode, sortMode, showbanned).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> IForumClient.GetPostsThreadedPagedFromChildAsync(long childPostId, int page, int pageSize, int replySize, bool rootThreadMode, Forum.ForumPostSortEnum sortMode, string showbanned)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.IForumClient.GetPostAndParentAwaitingApproval(string showbanned, long childPostId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetPostAndParentAwaitingApproval/"),
+			global::BungieNet.Api.PathPart.Parameter(childPostId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Forum", "GetPostsThreadedPagedFromChild", childPostId.ToString(), page.ToString(), pageSize.ToString(), replySize.ToString(), rootThreadMode.ToString(), ((int)sortMode).ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("showbanned", (showbanned ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("showbanned", showbanned)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Forum.PostSearchResponse IForumClient.GetPostAndParent(long childPostId, string showbanned) => Forum.GetPostAndParentAsync(childPostId, showbanned).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> IForumClient.GetPostAndParentAsync(long childPostId, string showbanned)
-		{
-			string[] pathSegments = new string[] { "Forum", "GetPostAndParent", childPostId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("showbanned", (showbanned ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<long> global::BungieNet.Api.IForumClient.GetTopicForContent(long contentId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetTopicForContent/"),
+			global::BungieNet.Api.PathPart.Parameter(contentId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<long>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Forum.PostSearchResponse IForumClient.GetPostAndParentAwaitingApproval(long childPostId, string showbanned) => Forum.GetPostAndParentAwaitingApprovalAsync(childPostId, showbanned).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> IForumClient.GetPostAndParentAwaitingApprovalAsync(long childPostId, string showbanned)
+	async global::System.Threading.Tasks.Task<global::BungieNet.Tags.Models.Contracts.TagResponse[]> global::BungieNet.Api.IForumClient.GetForumTagSuggestions(string partialtag, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/GetForumTagSuggestions/")
+		];
+		global::System.Collections.Generic.List<global::BungieNet.Api.QueryStringItem> queryItems = new()
 		{
-			string[] pathSegments = new string[] { "Forum", "GetPostAndParentAwaitingApproval", childPostId.ToString() };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("showbanned", (showbanned ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
+			global::BungieNet.Api.QueryStringItem.Create("partialtag", partialtag)
+		};
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, queryItems);
+		return await SendAsync<global::BungieNet.Tags.Models.Contracts.TagResponse[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		long IForumClient.GetTopicForContent(long contentId) => Forum.GetTopicForContentAsync(contentId).GetAwaiter().GetResult();
-		Task<long> IForumClient.GetTopicForContentAsync(long contentId)
-		{
-			string[] pathSegments = new string[] { "Forum", "GetTopicForContent", contentId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<long>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.PostSearchResponse> global::BungieNet.Api.IForumClient.GetPoll(long topicId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/Poll/"),
+			global::BungieNet.Api.PathPart.Parameter(topicId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Forum.PostSearchResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Tags.Models.Contracts.TagResponse[] IForumClient.GetForumTagSuggestions(string partialtag) => Forum.GetForumTagSuggestionsAsync(partialtag).GetAwaiter().GetResult();
-		Task<Tags.Models.Contracts.TagResponse[]> IForumClient.GetForumTagSuggestionsAsync(string partialtag)
-		{
-			string[] pathSegments = new string[] { "Forum", "GetForumTagSuggestions" };
-			System.Collections.Generic.List<QueryStringItem> queryItems = new System.Collections.Generic.List<QueryStringItem>()
-			{
-				new QueryStringItem("partialtag", (partialtag ?? ""))
-			};
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, queryItems);
-			return GetEntityArrayAsync<Tags.Models.Contracts.TagResponse>(uri);
-		}
-
-		Forum.PostSearchResponse IForumClient.GetPoll(long topicId) => Forum.GetPollAsync(topicId).GetAwaiter().GetResult();
-		Task<Forum.PostSearchResponse> IForumClient.GetPollAsync(long topicId)
-		{
-			string[] pathSegments = new string[] { "Forum", "Poll", topicId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Forum.PostSearchResponse>(uri);
-		}
-
-		Forum.ForumRecruitmentDetail[] IForumClient.GetRecruitmentThreadSummaries(long[] request) => Forum.GetRecruitmentThreadSummariesAsync(request).GetAwaiter().GetResult();
-		Task<Forum.ForumRecruitmentDetail[]> IForumClient.GetRecruitmentThreadSummariesAsync(long[] request)
-		{
-			string[] pathSegments = new string[] { "Forum", "Recruit", "Summaries" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityArrayAsync<long[], Forum.ForumRecruitmentDetail>(uri, request);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Forum.ForumRecruitmentDetail[]> global::BungieNet.Api.IForumClient.GetRecruitmentThreadSummaries(long[] request, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Forum/Recruit/Summaries/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Forum.ForumRecruitmentDetail[]>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
 	}
 }

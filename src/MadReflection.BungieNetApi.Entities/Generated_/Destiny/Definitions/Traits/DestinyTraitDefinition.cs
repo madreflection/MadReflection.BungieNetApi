@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Traits;
 
-namespace BungieNet.Destiny.Definitions.Traits
+public partial class DestinyTraitDefinition : Destiny.Definitions.DestinyDefinition
 {
-	public partial class DestinyTraitDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("traitCategoryId")]
-		public string TraitCategoryId { get; set; }
-
-		[JsonProperty("traitCategoryHash")]
-		public uint TraitCategoryHash { get; set; }
-
-		[JsonProperty("displayHint")]
-		public string DisplayHint { get; set; }
-	}
+	/// <summary>
+	/// An identifier for how this trait can be displayed. For example: a 'keyword' hint to show an explanation for certain related terms.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayHint")]
+	public string DisplayHint { get; set; }
 }

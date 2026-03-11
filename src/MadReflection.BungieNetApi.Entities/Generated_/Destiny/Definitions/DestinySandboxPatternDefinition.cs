@@ -7,32 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinySandboxPatternDefinition : Destiny.Definitions.DestinyDefinition
 {
-	public partial class DestinySandboxPatternDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("patternHash")]
-		public uint PatternHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("patternHash")]
+	public uint? PatternHash { get; set; }
 
-		[JsonProperty("patternGlobalTagIdHash")]
-		public uint PatternGlobalTagIdHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("patternGlobalTagIdHash")]
+	public uint? PatternGlobalTagIdHash { get; set; }
 
-		[JsonProperty("weaponContentGroupHash")]
-		public uint WeaponContentGroupHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weaponContentGroupHash")]
+	public uint? WeaponContentGroupHash { get; set; }
 
-		[JsonProperty("weaponTranslationGroupHash")]
-		public uint WeaponTranslationGroupHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weaponTranslationGroupHash")]
+	public uint? WeaponTranslationGroupHash { get; set; }
 
-		[JsonProperty("weaponTypeHash")]
-		public uint? WeaponTypeHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weaponTypeHash")]
+	public uint? WeaponTypeHash { get; set; }
 
-		[JsonProperty("weaponType")]
-		public Destiny.DestinyItemSubType WeaponType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weaponType")]
+	public global::BungieNet.Destiny.DestinyItemSubType WeaponType { get; set; }
 
-		[JsonProperty("filters")]
-		public Destiny.Definitions.DestinyArrangementRegionFilterDefinition[] Filters { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("filters")]
+	public global::BungieNet.Destiny.Definitions.DestinyArrangementRegionFilterDefinition[] Filters { get; set; }
 }

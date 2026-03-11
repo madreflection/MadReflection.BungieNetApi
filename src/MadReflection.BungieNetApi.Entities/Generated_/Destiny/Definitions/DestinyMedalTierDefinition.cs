@@ -7,21 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// An artificial construct of our own creation, to try and put some order on top of Medals and keep them from being one giant, unmanageable and unsorted blob of stats.
+/// Unfortunately, we haven't had time to do this evaluation yet in Destiny 2, so we're short on Medal Tiers. This will hopefully be updated over time, if Medals continue to exist.
+/// </summary>
+public partial class DestinyMedalTierDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// An artificial construct of our own creation, to try and put some order on top of Medals and keep them from being one giant, unmanageable and unsorted blob of stats.
-	/// Unfortunately, we haven't had time to do this evaluation yet in Destiny 2, so we're short on Medal Tiers. This will hopefully be updated over time, if Medals continue to exist.
+	/// The name of the tier.
 	/// </summary>
-	public partial class DestinyMedalTierDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("tierName")]
-		public string TierName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tierName")]
+	public string TierName { get; set; }
 
-		[JsonProperty("order")]
-		public int Order { get; set; }
-	}
+	/// <summary>
+	/// If you're rendering medals by tier, render them in this order (ascending)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("order")]
+	public int? Order { get; set; }
 }

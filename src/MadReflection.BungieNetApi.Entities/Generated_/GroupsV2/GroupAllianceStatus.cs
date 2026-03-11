@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupAllianceStatus
 {
-	public enum GroupAllianceStatus
-	{
-		Unallied = 0,
+	Unallied = 0,
 
-		Parent = 1,
+	Parent = 1,
 
-		Child = 2
-	}
+	Child = 2
 }

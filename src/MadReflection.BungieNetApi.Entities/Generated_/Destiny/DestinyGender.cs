@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyGender
 {
-	public enum DestinyGender
-	{
-		Male = 0,
+	Male = 0,
 
-		Female = 1,
+	Female = 1,
 
-		Unknown = 2
-	}
+	Unknown = 2
 }

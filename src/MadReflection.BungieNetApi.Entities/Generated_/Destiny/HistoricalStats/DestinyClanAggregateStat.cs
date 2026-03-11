@@ -7,20 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyClanAggregateStat
 {
-	public partial class DestinyClanAggregateStat
-	{
-		[JsonProperty("mode")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType Mode { get; set; }
+	/// <summary>
+	/// The id of the mode of stats (allPvp, allPvE, etc)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("mode")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType Mode { get; set; }
 
-		[JsonProperty("statId")]
-		public string StatId { get; set; }
+	/// <summary>
+	/// The id of the stat
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("statId")]
+	public string StatId { get; set; }
 
-		[JsonProperty("value")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsValue Value { get; set; }
-	}
+	/// <summary>
+	/// Value of the stat for this player
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue Value { get; set; }
 }

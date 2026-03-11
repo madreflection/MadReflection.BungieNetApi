@@ -7,27 +7,24 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+[global::System.Flags]
+public enum Capabilities
 {
-	[Flags]
-	public enum Capabilities
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Leaderboards = 0x1,
+	Leaderboards = 0x1,
 
-		Callsign = 0x2,
+	Callsign = 0x2,
 
-		OptionalConversations = 0x4,
+	OptionalConversations = 0x4,
 
-		ClanBanner = 0x8,
+	ClanBanner = 0x8,
 
-		D2InvestmentData = 0x10,
+	D2InvestmentData = 0x10,
 
-		Tags = 0x20,
+	Tags = 0x20,
 
-		Alliances = 0x40
-	}
+	Alliances = 0x40
 }

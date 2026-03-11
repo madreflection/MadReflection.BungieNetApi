@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyObjectiveDisplayProperties
 {
-	public partial class DestinyObjectiveDisplayProperties
-	{
-		[JsonProperty("activityHash")]
-		public uint? ActivityHash { get; set; }
+	/// <summary>
+	/// The activity associated with this objective in the context of this item, if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("displayOnItemPreviewScreen")]
-		public bool DisplayOnItemPreviewScreen { get; set; }
-	}
+	/// <summary>
+	/// If true, the game shows this objective on item preview screens.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayOnItemPreviewScreen")]
+	public bool? DisplayOnItemPreviewScreen { get; set; }
 }

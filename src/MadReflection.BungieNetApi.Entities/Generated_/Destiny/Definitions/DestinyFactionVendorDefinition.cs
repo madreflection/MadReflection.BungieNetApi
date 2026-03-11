@@ -7,24 +7,29 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// These definitions represent faction vendors at different points in the game.
+/// A single faction may contain multiple vendors, or the same vendor available at two different locations.
+/// </summary>
+public partial class DestinyFactionVendorDefinition
 {
 	/// <summary>
-	/// These definitions represent faction vendors at different points in the game.
-	/// A single faction may contain multiple vendors, or the same vendor available at two different locations.
+	/// The faction vendor hash.
 	/// </summary>
-	public partial class DestinyFactionVendorDefinition
-	{
-		[JsonProperty("vendorHash")]
-		public uint VendorHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorHash")]
+	public uint? VendorHash { get; set; }
 
-		[JsonProperty("destinationHash")]
-		public uint DestinationHash { get; set; }
+	/// <summary>
+	/// The hash identifier for a Destination at which this vendor may be located. Each destination where a Vendor may exist will only ever have a single entry.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinationHash")]
+	public uint? DestinationHash { get; set; }
 
-		[JsonProperty("backgroundImagePath")]
-		public string BackgroundImagePath { get; set; }
-	}
+	/// <summary>
+	/// The relative path to the background image representing this Vendor at this location, for use in a banner.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("backgroundImagePath")]
+	public string BackgroundImagePath { get; set; }
 }

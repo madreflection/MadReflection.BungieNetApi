@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Entities.Profiles;
 
-namespace BungieNet.Destiny.Entities.Profiles
+/// <summary>
+/// For now, this isn't used for much: it's a record of the recent refundable purchases that the user has made. In the future, it could be used for providing refunds/buyback via the API. Wouldn't that be fun?
+/// </summary>
+public partial class DestinyVendorReceiptsComponent
 {
 	/// <summary>
-	/// For now, this isn't used for much: it's a record of the recent refundable purchases that the user has made. In the future, it could be used for providing refunds/buyback via the API. Wouldn't that be fun?
+	/// The receipts for refundable purchases made at a vendor.
 	/// </summary>
-	public partial class DestinyVendorReceiptsComponent
-	{
-		[JsonProperty("receipts")]
-		public Destiny.Vendors.DestinyVendorReceipt[] Receipts { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("receipts")]
+	public global::BungieNet.Destiny.Vendors.DestinyVendorReceipt[] Receipts { get; set; }
 }

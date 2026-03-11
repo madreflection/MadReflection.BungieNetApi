@@ -7,1701 +7,1826 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Exceptions;
 
-namespace BungieNet.Exceptions
+public enum PlatformErrorCodes
 {
-	public enum PlatformErrorCodes
-	{
-		None = 0,
+	None = 0,
 
-		Success = 1,
+	Success = 1,
 
-		TransportException = 2,
+	TransportException = 2,
 
-		UnhandledException = 3,
+	UnhandledException = 3,
 
-		NotImplemented = 4,
+	NotImplemented = 4,
 
-		SystemDisabled = 5,
+	SystemDisabled = 5,
 
-		FailedToLoadAvailableLocalesConfiguration = 6,
+	FailedToLoadAvailableLocalesConfiguration = 6,
 
-		ParameterParseFailure = 7,
+	ParameterParseFailure = 7,
 
-		ParameterInvalidRange = 8,
+	ParameterInvalidRange = 8,
 
-		BadRequest = 9,
+	BadRequest = 9,
 
-		AuthenticationInvalid = 10,
+	AuthenticationInvalid = 10,
 
-		DataNotFound = 11,
+	DataNotFound = 11,
 
-		InsufficientPrivileges = 12,
+	InsufficientPrivileges = 12,
 
-		Duplicate = 13,
+	Duplicate = 13,
 
-		UnknownSqlResult = 14,
+	UnknownSqlResult = 14,
 
-		ValidationError = 15,
+	ValidationError = 15,
 
-		ValidationMissingFieldError = 16,
+	ValidationMissingFieldError = 16,
 
-		ValidationInvalidInputError = 17,
+	ValidationInvalidInputError = 17,
 
-		InvalidParameters = 18,
+	InvalidParameters = 18,
 
-		ParameterNotFound = 19,
+	ParameterNotFound = 19,
 
-		UnhandledHttpException = 20,
+	UnhandledHttpException = 20,
 
-		NotFound = 21,
+	NotFound = 21,
 
-		WebAuthModuleAsyncFailed = 22,
+	WebAuthModuleAsyncFailed = 22,
 
-		InvalidReturnValue = 23,
+	InvalidReturnValue = 23,
 
-		UserBanned = 24,
+	UserBanned = 24,
 
-		InvalidPostBody = 25,
+	InvalidPostBody = 25,
 
-		MissingPostBody = 26,
+	MissingPostBody = 26,
 
-		ExternalServiceTimeout = 27,
+	ExternalServiceTimeout = 27,
 
-		ValidationLengthError = 28,
+	ValidationLengthError = 28,
 
-		ValidationRangeError = 29,
+	ValidationRangeError = 29,
 
-		JsonDeserializationError = 30,
+	JsonDeserializationError = 30,
 
-		ThrottleLimitExceeded = 31,
+	ThrottleLimitExceeded = 31,
 
-		ValidationTagError = 32,
+	ValidationTagError = 32,
 
-		ValidationProfanityError = 33,
+	ValidationProfanityError = 33,
 
-		ValidationUrlFormatError = 34,
+	ValidationUrlFormatError = 34,
 
-		ThrottleLimitExceededMinutes = 35,
+	ThrottleLimitExceededMinutes = 35,
 
-		ThrottleLimitExceededMomentarily = 36,
+	ThrottleLimitExceededMomentarily = 36,
 
-		ThrottleLimitExceededSeconds = 37,
+	ThrottleLimitExceededSeconds = 37,
 
-		ExternalServiceUnknown = 38,
+	ExternalServiceUnknown = 38,
 
-		ValidationWordLengthError = 39,
+	ValidationWordLengthError = 39,
 
-		ValidationInvisibleUnicode = 40,
+	ValidationInvisibleUnicode = 40,
 
-		ValidationBadNames = 41,
+	ValidationBadNames = 41,
 
-		ExternalServiceFailed = 42,
+	ExternalServiceFailed = 42,
 
-		ServiceRetired = 43,
+	ServiceRetired = 43,
 
-		UnknownSqlException = 44,
+	UnknownSqlException = 44,
 
-		UnsupportedLocale = 45,
+	UnsupportedLocale = 45,
 
-		InvalidPageNumber = 46,
+	InvalidPageNumber = 46,
 
-		MaximumPageSizeExceeded = 47,
+	MaximumPageSizeExceeded = 47,
 
-		ServiceUnsupported = 48,
+	ServiceUnsupported = 48,
 
-		ValidationMaximumUnicodeCombiningCharacters = 49,
+	ValidationMaximumUnicodeCombiningCharacters = 49,
 
-		ValidationMaximumSequentialCarriageReturns = 50,
+	ValidationMaximumSequentialCarriageReturns = 50,
 
-		PerEndpointRequestThrottleExceeded = 51,
+	PerEndpointRequestThrottleExceeded = 51,
 
-		AuthContextCacheAssertion = 52,
+	AuthContextCacheAssertion = 52,
 
-		ExPlatformStringValidationError = 53,
+	ExPlatformStringValidationError = 53,
 
-		PerApplicationThrottleExceeded = 54,
+	PerApplicationThrottleExceeded = 54,
 
-		PerApplicationAnonymousThrottleExceeded = 55,
+	PerApplicationAnonymousThrottleExceeded = 55,
 
-		PerApplicationAuthenticatedThrottleExceeded = 56,
+	PerApplicationAuthenticatedThrottleExceeded = 56,
 
-		PerUserThrottleExceeded = 57,
+	PerUserThrottleExceeded = 57,
 
-		PayloadSignatureVerificationFailure = 58,
+	PayloadSignatureVerificationFailure = 58,
 
-		InvalidServiceAuthContext = 59,
+	InvalidServiceAuthContext = 59,
 
-		ObsoleteCredentialType = 89,
+	FailedMinimumAgeCheck = 60,
 
-		UnableToUnPairMobileApp = 90,
+	ObsoleteCredentialType = 89,
 
-		UnableToPairMobileApp = 91,
+	UnableToUnPairMobileApp = 90,
 
-		CannotUseMobileAuthWithNonMobileProvider = 92,
+	UnableToPairMobileApp = 91,
 
-		MissingDeviceCookie = 93,
+	CannotUseMobileAuthWithNonMobileProvider = 92,
 
-		FacebookTokenExpired = 94,
+	MissingDeviceCookie = 93,
 
-		AuthTicketRequired = 95,
+	FacebookTokenExpired = 94,
 
-		CookieContextRequired = 96,
+	AuthTicketRequired = 95,
 
-		UnknownAuthenticationError = 97,
+	CookieContextRequired = 96,
 
-		BungieNetAccountCreationRequired = 98,
+	UnknownAuthenticationError = 97,
 
-		WebAuthRequired = 99,
+	BungieNetAccountCreationRequired = 98,
 
-		ContentUnknownSqlResult = 100,
+	WebAuthRequired = 99,
 
-		ContentNeedUniquePath = 101,
+	ContentUnknownSqlResult = 100,
 
-		ContentSqlException = 102,
+	ContentNeedUniquePath = 101,
 
-		ContentNotFound = 103,
+	ContentSqlException = 102,
 
-		ContentSuccessWithTagAddFail = 104,
+	ContentNotFound = 103,
 
-		ContentSearchMissingParameters = 105,
+	ContentSuccessWithTagAddFail = 104,
 
-		ContentInvalidId = 106,
+	ContentSearchMissingParameters = 105,
 
-		ContentPhysicalFileDeletionError = 107,
+	ContentInvalidId = 106,
 
-		ContentPhysicalFileCreationError = 108,
+	ContentPhysicalFileDeletionError = 107,
 
-		ContentPerforceSubmissionError = 109,
+	ContentPhysicalFileCreationError = 108,
 
-		ContentPerforceInitializationError = 110,
+	ContentPerforceSubmissionError = 109,
 
-		ContentDeploymentPackageNotReadyError = 111,
+	ContentPerforceInitializationError = 110,
 
-		ContentUploadFailed = 112,
+	ContentDeploymentPackageNotReadyError = 111,
 
-		ContentTooManyResults = 113,
+	ContentUploadFailed = 112,
 
-		ContentInvalidState = 115,
+	ContentTooManyResults = 113,
 
-		ContentNavigationParentNotFound = 116,
+	ContentInvalidState = 115,
 
-		ContentNavigationParentUpdateError = 117,
+	ContentNavigationParentNotFound = 116,
 
-		DeploymentPackageNotEditable = 118,
+	ContentNavigationParentUpdateError = 117,
 
-		ContentValidationError = 119,
+	DeploymentPackageNotEditable = 118,
 
-		ContentPropertiesValidationError = 120,
+	ContentValidationError = 119,
 
-		ContentTypeNotFound = 121,
+	ContentPropertiesValidationError = 120,
 
-		DeploymentPackageNotFound = 122,
+	ContentTypeNotFound = 121,
 
-		ContentSearchInvalidParameters = 123,
+	DeploymentPackageNotFound = 122,
 
-		ContentItemPropertyAggregationError = 124,
+	ContentSearchInvalidParameters = 123,
 
-		DeploymentPackageFileNotFound = 125,
+	ContentItemPropertyAggregationError = 124,
 
-		ContentPerforceFileHistoryNotFound = 126,
+	DeploymentPackageFileNotFound = 125,
 
-		ContentAssetZipCreationFailure = 127,
+	ContentPerforceFileHistoryNotFound = 126,
 
-		ContentAssetZipCreationBusy = 128,
+	ContentAssetZipCreationFailure = 127,
 
-		ContentProjectNotFound = 129,
+	ContentAssetZipCreationBusy = 128,
 
-		ContentFolderNotFound = 130,
+	ContentProjectNotFound = 129,
 
-		ContentPackagesInconsistent = 131,
+	ContentFolderNotFound = 130,
 
-		ContentPackagesInvalidState = 132,
+	ContentPackagesInconsistent = 131,
 
-		ContentPackagesInconsistentType = 133,
+	ContentPackagesInvalidState = 132,
 
-		ContentCannotDeletePackage = 134,
+	ContentPackagesInconsistentType = 133,
 
-		ContentLockedForChanges = 135,
+	ContentCannotDeletePackage = 134,
 
-		ContentFileUploadFailed = 136,
+	ContentLockedForChanges = 135,
 
-		ContentNotReviewed = 137,
+	ContentFileUploadFailed = 136,
 
-		ContentPermissionDenied = 138,
+	ContentNotReviewed = 137,
 
-		ContentInvalidExternalUrl = 139,
+	ContentPermissionDenied = 138,
 
-		ContentExternalFileCannotBeImportedLocally = 140,
+	ContentInvalidExternalUrl = 139,
 
-		ContentTagSaveFailure = 141,
+	ContentExternalFileCannotBeImportedLocally = 140,
 
-		ContentPerforceUnmatchedFileError = 142,
+	ContentTagSaveFailure = 141,
 
-		ContentPerforceChangelistResultNotFound = 143,
+	ContentPerforceUnmatchedFileError = 142,
 
-		ContentPerforceChangelistFileItemsNotFound = 144,
+	ContentPerforceChangelistResultNotFound = 143,
 
-		ContentPerforceInvalidRevisionError = 145,
+	ContentPerforceChangelistFileItemsNotFound = 144,
 
-		ContentUnloadedSaveResult = 146,
+	ContentPerforceInvalidRevisionError = 145,
 
-		ContentPropertyInvalidNumber = 147,
+	ContentUnloadedSaveResult = 146,
 
-		ContentPropertyInvalidUrl = 148,
+	ContentPropertyInvalidNumber = 147,
 
-		ContentPropertyInvalidDate = 149,
+	ContentPropertyInvalidUrl = 148,
 
-		ContentPropertyInvalidSet = 150,
+	ContentPropertyInvalidDate = 149,
 
-		ContentPropertyCannotDeserialize = 151,
+	ContentPropertyInvalidSet = 150,
 
-		ContentRegexValidationFailOnProperty = 152,
+	ContentPropertyCannotDeserialize = 151,
 
-		ContentMaxLengthFailOnProperty = 153,
+	ContentRegexValidationFailOnProperty = 152,
 
-		ContentPropertyUnexpectedDeserializationError = 154,
+	ContentMaxLengthFailOnProperty = 153,
 
-		ContentPropertyRequired = 155,
+	ContentPropertyUnexpectedDeserializationError = 154,
 
-		ContentCannotCreateFile = 156,
+	ContentPropertyRequired = 155,
 
-		ContentInvalidMigrationFile = 157,
+	ContentCannotCreateFile = 156,
 
-		ContentMigrationAlteringProcessedItem = 158,
+	ContentInvalidMigrationFile = 157,
 
-		ContentPropertyDefinitionNotFound = 159,
+	ContentMigrationAlteringProcessedItem = 158,
 
-		ContentReviewDataChanged = 160,
+	ContentPropertyDefinitionNotFound = 159,
 
-		ContentRollbackRevisionNotInPackage = 161,
+	ContentReviewDataChanged = 160,
 
-		ContentItemNotBasedOnLatestRevision = 162,
+	ContentRollbackRevisionNotInPackage = 161,
 
-		ContentUnauthorized = 163,
+	ContentItemNotBasedOnLatestRevision = 162,
 
-		ContentCannotCreateDeploymentPackage = 164,
+	ContentUnauthorized = 163,
 
-		ContentUserNotFound = 165,
+	ContentCannotCreateDeploymentPackage = 164,
 
-		ContentLocalePermissionDenied = 166,
+	ContentUserNotFound = 165,
 
-		ContentInvalidLinkToInternalEnvironment = 167,
+	ContentLocalePermissionDenied = 166,
 
-		ContentInvalidBlacklistedContent = 168,
+	ContentInvalidLinkToInternalEnvironment = 167,
 
-		ContentMacroMalformedNoContentId = 169,
+	ContentInvalidBlacklistedContent = 168,
 
-		ContentMacroMalformedNoTemplateType = 170,
+	ContentMacroMalformedNoContentId = 169,
 
-		ContentIllegalBNetMembershipId = 171,
+	ContentMacroMalformedNoTemplateType = 170,
 
-		ContentLocaleDidNotMatchExpected = 172,
+	ContentIllegalBNetMembershipId = 171,
 
-		ContentBabelCallFailed = 173,
+	ContentLocaleDidNotMatchExpected = 172,
 
-		ContentEnglishPostLiveForbidden = 174,
+	ContentBabelCallFailed = 173,
 
-		ContentLocaleEditPermissionDenied = 175,
+	ContentEnglishPostLiveForbidden = 174,
 
-		ContentStackUnknownError = 176,
+	ContentLocaleEditPermissionDenied = 175,
 
-		ContentStackNotFound = 177,
+	ContentStackUnknownError = 176,
 
-		ContentStackRateLimited = 178,
+	ContentStackNotFound = 177,
 
-		ContentStackTimeout = 179,
+	ContentStackRateLimited = 178,
 
-		ContentStackServiceError = 180,
+	ContentStackTimeout = 179,
 
-		ContentStackDeserializationFailure = 181,
+	ContentStackServiceError = 180,
 
-		UserNonUniqueName = 200,
+	ContentStackDeserializationFailure = 181,
 
-		UserManualLinkingStepRequired = 201,
+	UserNonUniqueName = 200,
 
-		UserCreateUnknownSqlResult = 202,
+	UserManualLinkingStepRequired = 201,
 
-		UserCreateUnknownSqlException = 203,
+	UserCreateUnknownSqlResult = 202,
 
-		UserMalformedMembershipId = 204,
+	UserCreateUnknownSqlException = 203,
 
-		UserCannotFindRequestedUser = 205,
+	UserMalformedMembershipId = 204,
 
-		UserCannotLoadAccountCredentialLinkInfo = 206,
+	UserCannotFindRequestedUser = 205,
 
-		UserInvalidMobileAppType = 207,
+	UserCannotLoadAccountCredentialLinkInfo = 206,
 
-		UserMissingMobilePairingInfo = 208,
+	UserInvalidMobileAppType = 207,
 
-		UserCannotGenerateMobileKeyWhileUsingMobileCredential = 209,
+	UserMissingMobilePairingInfo = 208,
 
-		UserGenerateMobileKeyExistingSlotCollision = 210,
+	UserCannotGenerateMobileKeyWhileUsingMobileCredential = 209,
 
-		UserDisplayNameMissingOrInvalid = 211,
+	UserGenerateMobileKeyExistingSlotCollision = 210,
 
-		UserCannotLoadAccountProfileData = 212,
+	UserDisplayNameMissingOrInvalid = 211,
 
-		UserCannotSaveUserProfileData = 213,
+	UserCannotLoadAccountProfileData = 212,
 
-		UserEmailMissingOrInvalid = 214,
+	UserCannotSaveUserProfileData = 213,
 
-		UserTermsOfUseRequired = 215,
+	UserEmailMissingOrInvalid = 214,
 
-		UserCannotCreateNewAccountWhileLoggedIn = 216,
+	UserTermsOfUseRequired = 215,
 
-		UserCannotResolveCentralAccount = 217,
+	UserCannotCreateNewAccountWhileLoggedIn = 216,
 
-		UserInvalidAvatar = 218,
+	UserCannotResolveCentralAccount = 217,
 
-		UserMissingCreatedUserResult = 219,
+	UserInvalidAvatar = 218,
 
-		UserCannotChangeUniqueNameYet = 220,
+	UserMissingCreatedUserResult = 219,
 
-		UserCannotChangeDisplayNameYet = 221,
+	UserCannotChangeUniqueNameYet = 220,
 
-		UserCannotChangeEmail = 222,
+	UserCannotChangeDisplayNameYet = 221,
 
-		UserUniqueNameMustStartWithLetter = 223,
+	UserCannotChangeEmail = 222,
 
-		UserNoLinkedAccountsSupportFriendListings = 224,
+	UserUniqueNameMustStartWithLetter = 223,
 
-		UserAcknowledgmentTableFull = 225,
+	UserNoLinkedAccountsSupportFriendListings = 224,
 
-		UserCreationDestinyMembershipRequired = 226,
+	UserAcknowledgmentTableFull = 225,
 
-		UserFriendsTokenNeedsRefresh = 227,
+	UserCreationDestinyMembershipRequired = 226,
 
-		UserEmailValidationUnknown = 228,
+	UserFriendsTokenNeedsRefresh = 227,
 
-		UserEmailValidationLimit = 229,
+	UserEmailValidationUnknown = 228,
 
-		TransactionEmailSendFailure = 230,
+	UserEmailValidationLimit = 229,
 
-		MailHookPermissionFailure = 231,
+	TransactionEmailSendFailure = 230,
 
-		MailServiceRateLimit = 232,
+	MailHookPermissionFailure = 231,
 
-		UserEmailMustBeVerified = 233,
+	MailServiceRateLimit = 232,
 
-		UserMustAllowCustomerServiceEmails = 234,
+	UserEmailMustBeVerified = 233,
 
-		NonTransactionalEmailSendFailure = 235,
+	UserMustAllowCustomerServiceEmails = 234,
 
-		UnknownErrorSettingGlobalDisplayName = 236,
+	NonTransactionalEmailSendFailure = 235,
 
-		DuplicateGlobalDisplayName = 237,
+	UnknownErrorSettingGlobalDisplayName = 236,
 
-		ErrorRunningNameValidationChecks = 238,
+	DuplicateGlobalDisplayName = 237,
 
-		ErrorDatabaseGlobalName = 239,
+	ErrorRunningNameValidationChecks = 238,
 
-		ErrorNoAvailableNameChanges = 240,
+	ErrorDatabaseGlobalName = 239,
 
-		ErrorNameAlreadySetToInput = 241,
+	ErrorNoAvailableNameChanges = 240,
 
-		UserDisplayNameLessThanMinLength = 242,
+	ErrorNameAlreadySetToInput = 241,
 
-		UserDisplayNameGreaterThanMaxLength = 243,
+	UserDisplayNameLessThanMinLength = 242,
 
-		UserDisplayNameContainsUnacceptableOrInvalidContent = 244,
+	UserDisplayNameGreaterThanMaxLength = 243,
 
-		MessagingUnknownError = 300,
+	UserDisplayNameContainsUnacceptableOrInvalidContent = 244,
 
-		MessagingSelfError = 301,
+	EmailValidationOffline = 245,
 
-		MessagingSendThrottle = 302,
+	EmailValidationFailOldCode = 246,
 
-		MessagingNoBody = 303,
+	EmailValidationFailBadLink = 247,
 
-		MessagingTooManyUsers = 304,
+	EmailUnsubscribeFail = 248,
 
-		MessagingCanNotLeaveConversation = 305,
+	EmailUnsubscribeFailNew = 249,
 
-		MessagingUnableToSend = 306,
+	MessagingUnknownError = 300,
 
-		MessagingDeletedUserForbidden = 307,
+	MessagingSelfError = 301,
 
-		MessagingCannotDeleteExternalConversation = 308,
+	MessagingSendThrottle = 302,
 
-		MessagingGroupChatDisabled = 309,
+	MessagingNoBody = 303,
 
-		MessagingMustIncludeSelfInPrivateMessage = 310,
+	MessagingTooManyUsers = 304,
 
-		MessagingSenderIsBanned = 311,
+	MessagingCanNotLeaveConversation = 305,
 
-		MessagingGroupOptionalChatExceededMaximum = 312,
+	MessagingUnableToSend = 306,
 
-		PrivateMessagingRequiresDestinyMembership = 313,
+	MessagingDeletedUserForbidden = 307,
 
-		AddSurveyAnswersUnknownSqlException = 400,
+	MessagingCannotDeleteExternalConversation = 308,
 
-		ForumBodyCannotBeEmpty = 500,
+	MessagingGroupChatDisabled = 309,
 
-		ForumSubjectCannotBeEmptyOnTopicPost = 501,
+	MessagingMustIncludeSelfInPrivateMessage = 310,
 
-		ForumCannotLocateParentPost = 502,
+	MessagingSenderIsBanned = 311,
 
-		ForumThreadLockedForReplies = 503,
+	MessagingGroupOptionalChatExceededMaximum = 312,
 
-		ForumUnknownSqlResultDuringCreatePost = 504,
+	PrivateMessagingRequiresDestinyMembership = 313,
 
-		ForumUnknownTagCreationError = 505,
+	MessagingSendDailyThrottle = 314,
 
-		ForumUnknownSqlResultDuringTagItem = 506,
+	AddSurveyAnswersUnknownSqlException = 400,
 
-		ForumUnknownExceptionCreatePost = 507,
+	ForumBodyCannotBeEmpty = 500,
 
-		ForumQuestionMustBeTopicPost = 508,
+	ForumSubjectCannotBeEmptyOnTopicPost = 501,
 
-		ForumExceptionDuringTagSearch = 509,
+	ForumCannotLocateParentPost = 502,
 
-		ForumExceptionDuringTopicRetrieval = 510,
+	ForumThreadLockedForReplies = 503,
 
-		ForumAliasedTagError = 511,
+	ForumUnknownSqlResultDuringCreatePost = 504,
 
-		ForumCannotLocateThread = 512,
+	ForumUnknownTagCreationError = 505,
 
-		ForumUnknownExceptionEditPost = 513,
+	ForumUnknownSqlResultDuringTagItem = 506,
 
-		ForumCannotLocatePost = 514,
+	ForumUnknownExceptionCreatePost = 507,
 
-		ForumUnknownExceptionGetOrCreateTags = 515,
+	ForumQuestionMustBeTopicPost = 508,
 
-		ForumEditPermissionDenied = 516,
+	ForumExceptionDuringTagSearch = 509,
 
-		ForumUnknownSqlResultDuringTagIdRetrieval = 517,
+	ForumExceptionDuringTopicRetrieval = 510,
 
-		ForumCannotGetRating = 518,
+	ForumAliasedTagError = 511,
 
-		ForumUnknownExceptionGetRating = 519,
+	ForumCannotLocateThread = 512,
 
-		ForumRatingsAccessError = 520,
+	ForumUnknownExceptionEditPost = 513,
 
-		ForumRelatedPostAccessError = 521,
+	ForumCannotLocatePost = 514,
 
-		ForumLatestReplyAccessError = 522,
+	ForumUnknownExceptionGetOrCreateTags = 515,
 
-		ForumUserStatusAccessError = 523,
+	ForumEditPermissionDenied = 516,
 
-		ForumAuthorAccessError = 524,
+	ForumUnknownSqlResultDuringTagIdRetrieval = 517,
 
-		ForumGroupAccessError = 525,
+	ForumCannotGetRating = 518,
 
-		ForumUrlExpectedButMissing = 526,
+	ForumUnknownExceptionGetRating = 519,
 
-		ForumRepliesCannotBeEmpty = 527,
+	ForumRatingsAccessError = 520,
 
-		ForumRepliesCannotBeInDifferentGroups = 528,
+	ForumRelatedPostAccessError = 521,
 
-		ForumSubTopicCannotBeCreatedAtThisThreadLevel = 529,
+	ForumLatestReplyAccessError = 522,
 
-		ForumCannotCreateContentTopic = 530,
+	ForumUserStatusAccessError = 523,
 
-		ForumTopicDoesNotExist = 531,
+	ForumAuthorAccessError = 524,
 
-		ForumContentCommentsNotAllowed = 532,
+	ForumGroupAccessError = 525,
 
-		ForumUnknownSqlResultDuringEditPost = 533,
+	ForumUrlExpectedButMissing = 526,
 
-		ForumUnknownSqlResultDuringGetPost = 534,
+	ForumRepliesCannotBeEmpty = 527,
 
-		ForumPostValidationBadUrl = 535,
+	ForumRepliesCannotBeInDifferentGroups = 528,
 
-		ForumBodyTooLong = 536,
+	ForumSubTopicCannotBeCreatedAtThisThreadLevel = 529,
 
-		ForumSubjectTooLong = 537,
+	ForumCannotCreateContentTopic = 530,
 
-		ForumAnnouncementNotAllowed = 538,
+	ForumTopicDoesNotExist = 531,
 
-		ForumCannotShareOwnPost = 539,
+	ForumContentCommentsNotAllowed = 532,
 
-		ForumEditNoOp = 540,
+	ForumUnknownSqlResultDuringEditPost = 533,
 
-		ForumUnknownDatabaseErrorDuringGetPost = 541,
+	ForumUnknownSqlResultDuringGetPost = 534,
 
-		ForumExceeedMaximumRowLimit = 542,
+	ForumPostValidationBadUrl = 535,
 
-		ForumCannotSharePrivatePost = 543,
+	ForumBodyTooLong = 536,
 
-		ForumCannotCrossPostBetweenGroups = 544,
+	ForumSubjectTooLong = 537,
 
-		ForumIncompatibleCategories = 555,
+	ForumAnnouncementNotAllowed = 538,
 
-		ForumCannotUseTheseCategoriesOnNonTopicPost = 556,
+	ForumCannotShareOwnPost = 539,
 
-		ForumCanOnlyDeleteTopics = 557,
+	ForumEditNoOp = 540,
 
-		ForumDeleteSqlException = 558,
+	ForumUnknownDatabaseErrorDuringGetPost = 541,
 
-		ForumDeleteSqlUnknownResult = 559,
+	ForumExceeedMaximumRowLimit = 542,
 
-		ForumTooManyTags = 560,
+	ForumCannotSharePrivatePost = 543,
 
-		ForumCanOnlyRateTopics = 561,
+	ForumCannotCrossPostBetweenGroups = 544,
 
-		ForumBannedPostsCannotBeEdited = 562,
+	ForumIncompatibleCategories = 555,
 
-		ForumThreadRootIsBanned = 563,
+	ForumCannotUseTheseCategoriesOnNonTopicPost = 556,
 
-		ForumCannotUseOfficialTagCategoryAsTag = 564,
+	ForumCanOnlyDeleteTopics = 557,
 
-		ForumAnswerCannotBeMadeOnCreatePost = 565,
+	ForumDeleteSqlException = 558,
 
-		ForumAnswerCannotBeMadeOnEditPost = 566,
+	ForumDeleteSqlUnknownResult = 559,
 
-		ForumAnswerPostIdIsNotADirectReplyOfQuestion = 567,
+	ForumTooManyTags = 560,
 
-		ForumAnswerTopicIdIsNotAQuestion = 568,
+	ForumCanOnlyRateTopics = 561,
 
-		ForumUnknownExceptionDuringMarkAnswer = 569,
+	ForumBannedPostsCannotBeEdited = 562,
 
-		ForumUnknownSqlResultDuringMarkAnswer = 570,
+	ForumThreadRootIsBanned = 563,
 
-		ForumCannotRateYourOwnPosts = 571,
+	ForumCannotUseOfficialTagCategoryAsTag = 564,
 
-		ForumPollsMustBeTheFirstPostInTopic = 572,
+	ForumAnswerCannotBeMadeOnCreatePost = 565,
 
-		ForumInvalidPollInput = 573,
+	ForumAnswerCannotBeMadeOnEditPost = 566,
 
-		ForumGroupAdminEditNonMember = 574,
+	ForumAnswerPostIdIsNotADirectReplyOfQuestion = 567,
 
-		ForumCannotEditModeratorEditedPost = 575,
+	ForumAnswerTopicIdIsNotAQuestion = 568,
 
-		ForumRequiresDestinyMembership = 576,
+	ForumUnknownExceptionDuringMarkAnswer = 569,
 
-		ForumUnexpectedError = 577,
+	ForumUnknownSqlResultDuringMarkAnswer = 570,
 
-		ForumAgeLock = 578,
+	ForumCannotRateYourOwnPosts = 571,
 
-		ForumMaxPages = 579,
+	ForumPollsMustBeTheFirstPostInTopic = 572,
 
-		ForumMaxPagesOldestFirst = 580,
+	ForumInvalidPollInput = 573,
 
-		ForumCannotApplyForumIdWithoutTags = 581,
+	ForumGroupAdminEditNonMember = 574,
 
-		ForumCannotApplyForumIdToNonTopics = 582,
+	ForumCannotEditModeratorEditedPost = 575,
 
-		ForumCannotDownvoteCommunityCreations = 583,
+	ForumRequiresDestinyMembership = 576,
 
-		ForumTopicsMustHaveOfficialCategory = 584,
+	ForumUnexpectedError = 577,
 
-		ForumRecruitmentTopicMalformed = 585,
+	ForumAgeLock = 578,
 
-		ForumRecruitmentTopicNotFound = 586,
+	ForumMaxPages = 579,
 
-		ForumRecruitmentTopicNoSlotsRemaining = 587,
+	ForumMaxPagesOldestFirst = 580,
 
-		ForumRecruitmentTopicKickBan = 588,
+	ForumCannotApplyForumIdWithoutTags = 581,
 
-		ForumRecruitmentTopicRequirementsNotMet = 589,
+	ForumCannotApplyForumIdToNonTopics = 582,
 
-		ForumRecruitmentTopicNoPlayers = 590,
+	ForumCannotDownvoteCommunityCreations = 583,
 
-		ForumRecruitmentApproveFailMessageBan = 591,
+	ForumTopicsMustHaveOfficialCategory = 584,
 
-		ForumRecruitmentGlobalBan = 592,
+	ForumRecruitmentTopicMalformed = 585,
 
-		ForumUserBannedFromThisTopic = 593,
+	ForumRecruitmentTopicNotFound = 586,
 
-		ForumRecruitmentFireteamMembersOnly = 594,
+	ForumRecruitmentTopicNoSlotsRemaining = 587,
 
-		ForumRequiresDestiny2Progress = 595,
+	ForumRecruitmentTopicKickBan = 588,
 
-		ForumRequiresDestiny2EntitlementPurchase = 596,
+	ForumRecruitmentTopicRequirementsNotMet = 589,
 
-		GroupMembershipApplicationAlreadyResolved = 601,
+	ForumRecruitmentTopicNoPlayers = 590,
 
-		GroupMembershipAlreadyApplied = 602,
+	ForumRecruitmentApproveFailMessageBan = 591,
 
-		GroupMembershipInsufficientPrivileges = 603,
+	ForumRecruitmentGlobalBan = 592,
 
-		GroupIdNotReturnedFromCreation = 604,
+	ForumUserBannedFromThisTopic = 593,
 
-		GroupSearchInvalidParameters = 605,
+	ForumRecruitmentFireteamMembersOnly = 594,
 
-		GroupMembershipPendingApplicationNotFound = 606,
+	ForumRequiresDestiny2Progress = 595,
 
-		GroupInvalidId = 607,
+	ForumRequiresDestiny2EntitlementPurchase = 596,
 
-		GroupInvalidMembershipId = 608,
+	GroupMembershipApplicationAlreadyResolved = 601,
 
-		GroupInvalidMembershipType = 609,
+	GroupMembershipAlreadyApplied = 602,
 
-		GroupMissingTags = 610,
+	GroupMembershipInsufficientPrivileges = 603,
 
-		GroupMembershipNotFound = 611,
+	GroupIdNotReturnedFromCreation = 604,
 
-		GroupInvalidRating = 612,
+	GroupSearchInvalidParameters = 605,
 
-		GroupUserFollowingAccessError = 613,
+	GroupMembershipPendingApplicationNotFound = 606,
 
-		GroupUserMembershipAccessError = 614,
+	GroupInvalidId = 607,
 
-		GroupCreatorAccessError = 615,
+	GroupInvalidMembershipId = 608,
 
-		GroupAdminAccessError = 616,
+	GroupInvalidMembershipType = 609,
 
-		GroupPrivatePostNotViewable = 617,
+	GroupMissingTags = 610,
 
-		GroupMembershipNotLoggedIn = 618,
+	GroupMembershipNotFound = 611,
 
-		GroupNotDeleted = 619,
+	GroupInvalidRating = 612,
 
-		GroupUnknownErrorUndeletingGroup = 620,
+	GroupUserFollowingAccessError = 613,
 
-		GroupDeleted = 621,
+	GroupUserMembershipAccessError = 614,
 
-		GroupNotFound = 622,
+	GroupCreatorAccessError = 615,
 
-		GroupMemberBanned = 623,
+	GroupAdminAccessError = 616,
 
-		GroupMembershipClosed = 624,
+	GroupPrivatePostNotViewable = 617,
 
-		GroupPrivatePostOverrideError = 625,
+	GroupMembershipNotLoggedIn = 618,
 
-		GroupNameTaken = 626,
+	GroupNotDeleted = 619,
 
-		GroupDeletionGracePeriodExpired = 627,
+	GroupUnknownErrorUndeletingGroup = 620,
 
-		GroupCannotCheckBanStatus = 628,
+	GroupDeleted = 621,
 
-		GroupMaximumMembershipCountReached = 629,
+	GroupNotFound = 622,
 
-		NoDestinyAccountForClanPlatform = 630,
+	GroupMemberBanned = 623,
 
-		AlreadyRequestingMembershipForClanPlatform = 631,
+	GroupMembershipClosed = 624,
 
-		AlreadyClanMemberOnPlatform = 632,
+	GroupPrivatePostOverrideError = 625,
 
-		GroupJoinedCannotSetClanName = 633,
+	GroupNameTaken = 626,
 
-		GroupLeftCannotClearClanName = 634,
+	GroupDeletionGracePeriodExpired = 627,
 
-		GroupRelationshipRequestPending = 635,
+	GroupCannotCheckBanStatus = 628,
 
-		GroupRelationshipRequestBlocked = 636,
+	GroupMaximumMembershipCountReached = 629,
 
-		GroupRelationshipRequestNotFound = 637,
+	NoDestinyAccountForClanPlatform = 630,
 
-		GroupRelationshipBlockNotFound = 638,
+	AlreadyRequestingMembershipForClanPlatform = 631,
 
-		GroupRelationshipNotFound = 639,
+	AlreadyClanMemberOnPlatform = 632,
 
-		GroupAlreadyAllied = 641,
+	GroupJoinedCannotSetClanName = 633,
 
-		GroupAlreadyMember = 642,
+	GroupLeftCannotClearClanName = 634,
 
-		GroupRelationshipAlreadyExists = 643,
+	GroupRelationshipRequestPending = 635,
 
-		InvalidGroupTypesForRelationshipRequest = 644,
+	GroupRelationshipRequestBlocked = 636,
 
-		GroupAtMaximumAlliances = 646,
+	GroupRelationshipRequestNotFound = 637,
 
-		GroupCannotSetClanOnlySettings = 647,
+	GroupRelationshipBlockNotFound = 638,
 
-		ClanCannotSetTwoDefaultPostTypes = 648,
+	GroupRelationshipNotFound = 639,
 
-		GroupMemberInvalidMemberType = 649,
+	GroupAlreadyAllied = 641,
 
-		GroupInvalidPlatformType = 650,
+	GroupAlreadyMember = 642,
 
-		GroupMemberInvalidSort = 651,
+	GroupRelationshipAlreadyExists = 643,
 
-		GroupInvalidResolveState = 652,
+	InvalidGroupTypesForRelationshipRequest = 644,
 
-		ClanAlreadyEnabledForPlatform = 653,
+	GroupAtMaximumAlliances = 646,
 
-		ClanNotEnabledForPlatform = 654,
+	GroupCannotSetClanOnlySettings = 647,
 
-		ClanEnabledButCouldNotJoinNoAccount = 655,
+	ClanCannotSetTwoDefaultPostTypes = 648,
 
-		ClanEnabledButCouldNotJoinAlreadyMember = 656,
+	GroupMemberInvalidMemberType = 649,
 
-		ClanCannotJoinNoCredential = 657,
+	GroupInvalidPlatformType = 650,
 
-		NoClanMembershipForPlatform = 658,
+	GroupMemberInvalidSort = 651,
 
-		GroupToGroupFollowLimitReached = 659,
+	GroupInvalidResolveState = 652,
 
-		ChildGroupAlreadyInAlliance = 660,
+	ClanAlreadyEnabledForPlatform = 653,
 
-		OwnerGroupAlreadyInAlliance = 661,
+	ClanNotEnabledForPlatform = 654,
 
-		AllianceOwnerCannotJoinAlliance = 662,
+	ClanEnabledButCouldNotJoinNoAccount = 655,
 
-		GroupNotInAlliance = 663,
+	ClanEnabledButCouldNotJoinAlreadyMember = 656,
 
-		ChildGroupCannotInviteToAlliance = 664,
+	ClanCannotJoinNoCredential = 657,
 
-		GroupToGroupAlreadyFollowed = 665,
+	NoClanMembershipForPlatform = 658,
 
-		GroupToGroupNotFollowing = 666,
+	GroupToGroupFollowLimitReached = 659,
 
-		ClanMaximumMembershipReached = 667,
+	ChildGroupAlreadyInAlliance = 660,
 
-		ClanNameNotValid = 668,
+	OwnerGroupAlreadyInAlliance = 661,
 
-		ClanNameNotValidError = 669,
+	AllianceOwnerCannotJoinAlliance = 662,
 
-		AllianceOwnerNotDefined = 670,
+	GroupNotInAlliance = 663,
 
-		AllianceChildNotDefined = 671,
+	ChildGroupCannotInviteToAlliance = 664,
 
-		ClanCultureIllegalCharacters = 672,
+	GroupToGroupAlreadyFollowed = 665,
 
-		ClanTagIllegalCharacters = 673,
+	GroupToGroupNotFollowing = 666,
 
-		ClanRequiresInvitation = 674,
+	ClanMaximumMembershipReached = 667,
 
-		ClanMembershipClosed = 675,
+	ClanNameNotValid = 668,
 
-		ClanInviteAlreadyMember = 676,
+	ClanNameNotValidError = 669,
 
-		GroupInviteAlreadyMember = 677,
+	AllianceOwnerNotDefined = 670,
 
-		GroupJoinApprovalRequired = 678,
+	AllianceChildNotDefined = 671,
 
-		ClanTagRequired = 679,
+	ClanCultureIllegalCharacters = 672,
 
-		GroupNameCannotStartOrEndWithWhiteSpace = 680,
+	ClanTagIllegalCharacters = 673,
 
-		ClanCallsignCannotStartOrEndWithWhiteSpace = 681,
+	ClanRequiresInvitation = 674,
 
-		ClanMigrationFailed = 682,
+	ClanMembershipClosed = 675,
 
-		ClanNotEnabledAlreadyMemberOfAnotherClan = 683,
+	ClanInviteAlreadyMember = 676,
 
-		GroupModerationNotPermittedOnNonMembers = 684,
+	GroupInviteAlreadyMember = 677,
 
-		ClanCreationInWorldServerFailed = 685,
+	GroupJoinApprovalRequired = 678,
 
-		ClanNotFound = 686,
+	ClanTagRequired = 679,
 
-		ClanMembershipLevelDoesNotPermitThatAction = 687,
+	GroupNameCannotStartOrEndWithWhiteSpace = 680,
 
-		ClanMemberNotFound = 688,
+	ClanCallsignCannotStartOrEndWithWhiteSpace = 681,
 
-		ClanMissingMembershipApprovers = 689,
+	ClanMigrationFailed = 682,
 
-		ClanInWrongStateForRequestedAction = 690,
+	ClanNotEnabledAlreadyMemberOfAnotherClan = 683,
 
-		ClanNameAlreadyUsed = 691,
+	GroupModerationNotPermittedOnNonMembers = 684,
 
-		ClanTooFewMembers = 692,
+	ClanCreationInWorldServerFailed = 685,
 
-		ClanInfoCannotBeWhitespace = 693,
+	ClanNotFound = 686,
 
-		GroupCultureThrottle = 694,
+	ClanMembershipLevelDoesNotPermitThatAction = 687,
 
-		ClanTargetDisallowsInvites = 695,
+	ClanMemberNotFound = 688,
 
-		ClanInvalidOperation = 696,
+	ClanMissingMembershipApprovers = 689,
 
-		ClanFounderCannotLeaveWithoutAbdication = 697,
+	ClanInWrongStateForRequestedAction = 690,
 
-		ClanNameReserved = 698,
+	ClanNameAlreadyUsed = 691,
 
-		ClanApplicantInClanSoNowInvited = 699,
+	ClanTooFewMembers = 692,
 
-		ActivitiesUnknownException = 701,
+	ClanInfoCannotBeWhitespace = 693,
 
-		ActivitiesParameterNull = 702,
+	GroupCultureThrottle = 694,
 
-		ActivityCountsDiabled = 703,
+	ClanTargetDisallowsInvites = 695,
 
-		ActivitySearchInvalidParameters = 704,
+	ClanInvalidOperation = 696,
 
-		ActivityPermissionDenied = 705,
+	ClanFounderCannotLeaveWithoutAbdication = 697,
 
-		ShareAlreadyShared = 706,
+	ClanNameReserved = 698,
 
-		ActivityLoggingDisabled = 707,
+	ClanApplicantInClanSoNowInvited = 699,
 
-		ClanRequiresExistingDestinyAccount = 750,
+	ActivitiesUnknownException = 701,
 
-		ClanNameRestricted = 751,
+	ActivitiesParameterNull = 702,
 
-		ClanCreationBan = 752,
+	ActivityCountsDiabled = 703,
 
-		ClanCreationTenureRequirementsNotMet = 753,
+	ActivitySearchInvalidParameters = 704,
 
-		ClanFieldContainsReservedTerms = 754,
+	ActivityPermissionDenied = 705,
 
-		ClanFieldContainsInappropriateContent = 755,
+	ShareAlreadyShared = 706,
 
-		ItemAlreadyFollowed = 801,
+	ActivityLoggingDisabled = 707,
 
-		ItemNotFollowed = 802,
+	ClanRequiresExistingDestinyAccount = 750,
 
-		CannotFollowSelf = 803,
+	ClanNameRestricted = 751,
 
-		GroupFollowLimitExceeded = 804,
+	ClanCreationBan = 752,
 
-		TagFollowLimitExceeded = 805,
+	ClanCreationTenureRequirementsNotMet = 753,
 
-		UserFollowLimitExceeded = 806,
+	ClanFieldContainsReservedTerms = 754,
 
-		FollowUnsupportedEntityType = 807,
+	ClanFieldContainsInappropriateContent = 755,
 
-		NoValidTagsInList = 900,
+	ItemAlreadyFollowed = 801,
 
-		BelowMinimumSuggestionLength = 901,
+	ItemNotFollowed = 802,
 
-		CannotGetSuggestionsOnMultipleTagsSimultaneously = 902,
+	CannotFollowSelf = 803,
 
-		NotAValidPartialTag = 903,
+	GroupFollowLimitExceeded = 804,
 
-		TagSuggestionsUnknownSqlResult = 904,
+	TagFollowLimitExceeded = 805,
 
-		TagsUnableToLoadPopularTagsFromDatabase = 905,
+	UserFollowLimitExceeded = 806,
 
-		TagInvalid = 906,
+	FollowUnsupportedEntityType = 807,
 
-		TagNotFound = 907,
+	NoValidTagsInList = 900,
 
-		SingleTagExpected = 908,
+	BelowMinimumSuggestionLength = 901,
 
-		TagsExceededMaximumPerItem = 909,
+	CannotGetSuggestionsOnMultipleTagsSimultaneously = 902,
 
-		IgnoreInvalidParameters = 1000,
+	NotAValidPartialTag = 903,
 
-		IgnoreSqlException = 1001,
+	TagSuggestionsUnknownSqlResult = 904,
 
-		IgnoreErrorRetrievingGroupPermissions = 1002,
+	TagsUnableToLoadPopularTagsFromDatabase = 905,
 
-		IgnoreErrorInsufficientPermission = 1003,
+	TagInvalid = 906,
 
-		IgnoreErrorRetrievingItem = 1004,
+	TagNotFound = 907,
 
-		IgnoreCannotIgnoreSelf = 1005,
+	SingleTagExpected = 908,
 
-		IgnoreIllegalType = 1006,
+	TagsExceededMaximumPerItem = 909,
 
-		IgnoreNotFound = 1007,
+	IgnoreInvalidParameters = 1000,
 
-		IgnoreUserGloballyIgnored = 1008,
+	IgnoreSqlException = 1001,
 
-		IgnoreUserIgnored = 1009,
+	IgnoreErrorRetrievingGroupPermissions = 1002,
 
-		TargetUserIgnored = 1010,
+	IgnoreErrorInsufficientPermission = 1003,
 
-		NotificationSettingInvalid = 1100,
+	IgnoreErrorRetrievingItem = 1004,
 
-		PsnApiExpiredAccessToken = 1204,
+	IgnoreCannotIgnoreSelf = 1005,
 
-		PSNExForbidden = 1205,
+	IgnoreIllegalType = 1006,
 
-		PSNExSystemDisabled = 1218,
+	IgnoreNotFound = 1007,
 
-		PsnApiErrorCodeUnknown = 1223,
+	IgnoreUserGloballyIgnored = 1008,
 
-		PsnApiErrorWebException = 1224,
+	IgnoreUserIgnored = 1009,
 
-		PsnApiBadRequest = 1225,
+	TargetUserIgnored = 1010,
 
-		PsnApiAccessTokenRequired = 1226,
+	NotificationSettingInvalid = 1100,
 
-		PsnApiInvalidAccessToken = 1227,
+	PsnApiExpiredAccessToken = 1204,
 
-		PsnApiBannedUser = 1229,
+	PSNExForbidden = 1205,
 
-		PsnApiAccountUpgradeRequired = 1230,
+	PSNExSystemDisabled = 1218,
 
-		PsnApiServiceTemporarilyUnavailable = 1231,
+	PsnApiErrorCodeUnknown = 1223,
 
-		PsnApiServerBusy = 1232,
+	PsnApiErrorWebException = 1224,
 
-		PsnApiUnderMaintenance = 1233,
+	PsnApiBadRequest = 1225,
 
-		PsnApiProfileUserNotFound = 1234,
+	PsnApiAccessTokenRequired = 1226,
 
-		PsnApiProfilePrivacyRestriction = 1235,
+	PsnApiInvalidAccessToken = 1227,
 
-		PsnApiProfileUnderMaintenance = 1236,
+	PsnApiBannedUser = 1229,
 
-		PsnApiAccountAttributeMissing = 1237,
+	PsnApiAccountUpgradeRequired = 1230,
 
-		PsnApiNoPermission = 1238,
+	PsnApiServiceTemporarilyUnavailable = 1231,
 
-		PsnApiTargetUserBlocked = 1239,
+	PsnApiServerBusy = 1232,
 
-		PsnApiJwksMissing = 1240,
+	PsnApiUnderMaintenance = 1233,
 
-		PsnApiJwtMalformedHeader = 1241,
+	PsnApiProfileUserNotFound = 1234,
 
-		PsnApiJwtMalformedPayload = 1242,
+	PsnApiProfilePrivacyRestriction = 1235,
 
-		XblExSystemDisabled = 1300,
+	PsnApiProfileUnderMaintenance = 1236,
 
-		XblExUnknownError = 1301,
+	PsnApiAccountAttributeMissing = 1237,
 
-		XblApiErrorWebException = 1302,
+	PsnApiNoPermission = 1238,
 
-		XblStsTokenInvalid = 1303,
+	PsnApiTargetUserBlocked = 1239,
 
-		XblStsMissingToken = 1304,
+	PsnApiJwksMissing = 1240,
 
-		XblStsExpiredToken = 1305,
+	PsnApiJwtMalformedHeader = 1241,
 
-		XblAccessToTheSandboxDenied = 1306,
+	PsnApiJwtMalformedPayload = 1242,
 
-		XblMsaResponseMissing = 1307,
+	XblExSystemDisabled = 1300,
 
-		XblMsaAccessTokenExpired = 1308,
+	XblExUnknownError = 1301,
 
-		XblMsaInvalidRequest = 1309,
+	XblApiErrorWebException = 1302,
 
-		XblMsaFriendsRequireSignIn = 1310,
+	XblStsTokenInvalid = 1303,
 
-		XblUserActionRequired = 1311,
+	XblStsMissingToken = 1304,
 
-		XblParentalControls = 1312,
+	XblStsExpiredToken = 1305,
 
-		XblDeveloperAccount = 1313,
+	XblAccessToTheSandboxDenied = 1306,
 
-		XblUserTokenExpired = 1314,
+	XblMsaResponseMissing = 1307,
 
-		XblUserTokenInvalid = 1315,
+	XblMsaAccessTokenExpired = 1308,
 
-		XblOffline = 1316,
+	XblMsaInvalidRequest = 1309,
 
-		XblUnknownErrorCode = 1317,
+	XblMsaFriendsRequireSignIn = 1310,
 
-		XblMsaInvalidGrant = 1318,
+	XblUserActionRequired = 1311,
 
-		ReportNotYetResolved = 1400,
+	XblParentalControls = 1312,
 
-		ReportOverturnDoesNotChangeDecision = 1401,
+	XblDeveloperAccount = 1313,
 
-		ReportNotFound = 1402,
+	XblUserTokenExpired = 1314,
 
-		ReportAlreadyReported = 1403,
+	XblUserTokenInvalid = 1315,
 
-		ReportInvalidResolution = 1404,
+	XblOffline = 1316,
 
-		ReportNotAssignedToYou = 1405,
+	XblUnknownErrorCode = 1317,
 
-		LegacyGameStatsSystemDisabled = 1500,
+	XblMsaInvalidGrant = 1318,
 
-		LegacyGameStatsUnknownError = 1501,
+	ReportNotYetResolved = 1400,
 
-		LegacyGameStatsMalformedSneakerNetCode = 1502,
+	ReportOverturnDoesNotChangeDecision = 1401,
 
-		DestinyAccountAcquisitionFailure = 1600,
+	ReportNotFound = 1402,
 
-		DestinyAccountNotFound = 1601,
+	ReportAlreadyReported = 1403,
 
-		DestinyBuildStatsDatabaseError = 1602,
+	ReportInvalidResolution = 1404,
 
-		DestinyCharacterStatsDatabaseError = 1603,
+	ReportNotAssignedToYou = 1405,
 
-		DestinyPvPStatsDatabaseError = 1604,
+	LegacyGameStatsSystemDisabled = 1500,
 
-		DestinyPvEStatsDatabaseError = 1605,
+	LegacyGameStatsUnknownError = 1501,
 
-		DestinyGrimoireStatsDatabaseError = 1606,
+	LegacyGameStatsMalformedSneakerNetCode = 1502,
 
-		DestinyStatsParameterMembershipTypeParseError = 1607,
+	DestinyAccountAcquisitionFailure = 1600,
 
-		DestinyStatsParameterMembershipIdParseError = 1608,
+	DestinyAccountNotFound = 1601,
 
-		DestinyStatsParameterRangeParseError = 1609,
+	DestinyBuildStatsDatabaseError = 1602,
 
-		DestinyStringItemHashNotFound = 1610,
+	DestinyCharacterStatsDatabaseError = 1603,
 
-		DestinyStringSetNotFound = 1611,
+	DestinyPvPStatsDatabaseError = 1604,
 
-		DestinyContentLookupNotFoundForKey = 1612,
+	DestinyPvEStatsDatabaseError = 1605,
 
-		DestinyContentItemNotFound = 1613,
+	DestinyGrimoireStatsDatabaseError = 1606,
 
-		DestinyContentSectionNotFound = 1614,
+	DestinyStatsParameterMembershipTypeParseError = 1607,
 
-		DestinyContentPropertyNotFound = 1615,
+	DestinyStatsParameterMembershipIdParseError = 1608,
 
-		DestinyContentConfigNotFound = 1616,
+	DestinyStatsParameterRangeParseError = 1609,
 
-		DestinyContentPropertyBucketValueNotFound = 1617,
+	DestinyStringItemHashNotFound = 1610,
 
-		DestinyUnexpectedError = 1618,
+	DestinyStringSetNotFound = 1611,
 
-		DestinyInvalidAction = 1619,
+	DestinyContentLookupNotFoundForKey = 1612,
 
-		DestinyCharacterNotFound = 1620,
+	DestinyContentItemNotFound = 1613,
 
-		DestinyInvalidFlag = 1621,
+	DestinyContentSectionNotFound = 1614,
 
-		DestinyInvalidRequest = 1622,
+	DestinyContentPropertyNotFound = 1615,
 
-		DestinyItemNotFound = 1623,
+	DestinyContentConfigNotFound = 1616,
 
-		DestinyInvalidCustomizationChoices = 1624,
+	DestinyContentPropertyBucketValueNotFound = 1617,
 
-		DestinyVendorItemNotFound = 1625,
+	DestinyUnexpectedError = 1618,
 
-		DestinyInternalError = 1626,
+	DestinyInvalidAction = 1619,
 
-		DestinyVendorNotFound = 1627,
+	DestinyCharacterNotFound = 1620,
 
-		DestinyRecentActivitiesDatabaseError = 1628,
+	DestinyInvalidFlag = 1621,
 
-		DestinyItemBucketNotFound = 1629,
+	DestinyInvalidRequest = 1622,
 
-		DestinyInvalidMembershipType = 1630,
+	DestinyItemNotFound = 1623,
 
-		DestinyVersionIncompatibility = 1631,
+	DestinyInvalidCustomizationChoices = 1624,
 
-		DestinyItemAlreadyInInventory = 1632,
+	DestinyVendorItemNotFound = 1625,
 
-		DestinyBucketNotFound = 1633,
+	DestinyInternalError = 1626,
 
-		/// <summary>
-		/// Note: This is one of those holdovers from Destiny 1. We didn't change the enum because I am lazy, but in Destiny 2 this would read "DestinyCharacterNotInSocialSpace"
-		/// </summary>
-		DestinyCharacterNotInTower = 1634,
+	DestinyVendorNotFound = 1627,
 
-		DestinyCharacterNotLoggedIn = 1635,
+	DestinyRecentActivitiesDatabaseError = 1628,
 
-		DestinyDefinitionsNotLoaded = 1636,
+	DestinyItemBucketNotFound = 1629,
 
-		DestinyInventoryFull = 1637,
+	DestinyInvalidMembershipType = 1630,
 
-		DestinyItemFailedLevelCheck = 1638,
+	DestinyVersionIncompatibility = 1631,
 
-		DestinyItemFailedUnlockCheck = 1639,
+	DestinyItemAlreadyInInventory = 1632,
 
-		DestinyItemUnequippable = 1640,
+	DestinyBucketNotFound = 1633,
 
-		DestinyItemUniqueEquipRestricted = 1641,
+	/// <summary>
+	/// Note: This is one of those holdovers from Destiny 1. We didn't change the enum because I am lazy, but in Destiny 2 this would read "DestinyCharacterNotInSocialSpace"
+	/// </summary>
+	DestinyCharacterNotInTower = 1634,
 
-		DestinyNoRoomInDestination = 1642,
+	DestinyCharacterNotLoggedIn = 1635,
 
-		DestinyServiceFailure = 1643,
+	DestinyDefinitionsNotLoaded = 1636,
 
-		DestinyServiceRetired = 1644,
+	DestinyInventoryFull = 1637,
 
-		DestinyTransferFailed = 1645,
+	DestinyItemFailedLevelCheck = 1638,
 
-		DestinyTransferNotFoundForSourceBucket = 1646,
+	DestinyItemFailedUnlockCheck = 1639,
 
-		DestinyUnexpectedResultInVendorTransferCheck = 1647,
+	DestinyItemUnequippable = 1640,
 
-		DestinyUniquenessViolation = 1648,
+	DestinyItemUniqueEquipRestricted = 1641,
 
-		DestinyErrorDeserializationFailure = 1649,
+	DestinyNoRoomInDestination = 1642,
 
-		DestinyValidAccountTicketRequired = 1650,
+	DestinyServiceFailure = 1643,
 
-		DestinyShardRelayClientTimeout = 1651,
+	DestinyServiceRetired = 1644,
 
-		DestinyShardRelayProxyTimeout = 1652,
+	DestinyTransferFailed = 1645,
 
-		DestinyPGCRNotFound = 1653,
+	DestinyTransferNotFoundForSourceBucket = 1646,
 
-		DestinyAccountMustBeOffline = 1654,
+	DestinyUnexpectedResultInVendorTransferCheck = 1647,
 
-		DestinyCanOnlyEquipInGame = 1655,
+	DestinyUniquenessViolation = 1648,
 
-		DestinyCannotPerformActionOnEquippedItem = 1656,
+	DestinyErrorDeserializationFailure = 1649,
 
-		DestinyQuestAlreadyCompleted = 1657,
+	DestinyValidAccountTicketRequired = 1650,
 
-		DestinyQuestAlreadyTracked = 1658,
+	DestinyShardRelayClientTimeout = 1651,
 
-		DestinyTrackableQuestsFull = 1659,
+	DestinyShardRelayProxyTimeout = 1652,
 
-		DestinyItemNotTransferrable = 1660,
+	DestinyPGCRNotFound = 1653,
 
-		DestinyVendorPurchaseNotAllowed = 1661,
+	DestinyAccountMustBeOffline = 1654,
 
-		DestinyContentVersionMismatch = 1662,
+	DestinyCanOnlyEquipInGame = 1655,
 
-		DestinyItemActionForbidden = 1663,
+	DestinyCannotPerformActionOnEquippedItem = 1656,
 
-		DestinyRefundInvalid = 1664,
+	DestinyQuestAlreadyCompleted = 1657,
 
-		DestinyPrivacyRestriction = 1665,
+	DestinyQuestAlreadyTracked = 1658,
 
-		DestinyActionInsufficientPrivileges = 1666,
+	DestinyTrackableQuestsFull = 1659,
 
-		DestinyInvalidClaimException = 1667,
+	DestinyItemNotTransferrable = 1660,
 
-		DestinyLegacyPlatformRestricted = 1668,
+	DestinyVendorPurchaseNotAllowed = 1661,
 
-		DestinyLegacyPlatformInUse = 1669,
+	DestinyContentVersionMismatch = 1662,
 
-		DestinyLegacyPlatformInaccessible = 1670,
+	DestinyItemActionForbidden = 1663,
 
-		DestinyCannotPerformActionAtThisLocation = 1671,
+	DestinyRefundInvalid = 1664,
 
-		DestinyThrottledByGameServer = 1672,
+	DestinyPrivacyRestriction = 1665,
 
-		DestinyItemNotTransferrableHasSideEffects = 1673,
+	DestinyActionInsufficientPrivileges = 1666,
 
-		DestinyItemLocked = 1674,
+	DestinyInvalidClaimException = 1667,
 
-		DestinyCannotAffordMaterialRequirements = 1675,
+	DestinyLegacyPlatformRestricted = 1668,
 
-		DestinyFailedPlugInsertionRules = 1676,
+	DestinyLegacyPlatformInUse = 1669,
 
-		DestinySocketNotFound = 1677,
+	DestinyLegacyPlatformInaccessible = 1670,
 
-		DestinySocketActionNotAllowed = 1678,
+	DestinyCannotPerformActionAtThisLocation = 1671,
 
-		DestinySocketAlreadyHasPlug = 1679,
+	DestinyThrottledByGameServer = 1672,
 
-		DestinyPlugItemNotAvailable = 1680,
+	DestinyItemNotTransferrableHasSideEffects = 1673,
 
-		DestinyCharacterLoggedInNotAllowed = 1681,
+	DestinyItemLocked = 1674,
 
-		DestinyPublicAccountNotAccessible = 1682,
+	DestinyCannotAffordMaterialRequirements = 1675,
 
-		DestinyClaimsItemAlreadyClaimed = 1683,
+	DestinyFailedPlugInsertionRules = 1676,
 
-		DestinyClaimsNoInventorySpace = 1684,
+	DestinySocketNotFound = 1677,
 
-		DestinyClaimsRequiredLevelNotMet = 1685,
+	DestinySocketActionNotAllowed = 1678,
 
-		DestinyClaimsInvalidState = 1686,
+	DestinySocketAlreadyHasPlug = 1679,
 
-		DestinyNotEnoughRoomForMultipleRewards = 1687,
+	DestinyPlugItemNotAvailable = 1680,
 
-		DestinyDirectBabelClientTimeout = 1688,
+	DestinyCharacterLoggedInNotAllowed = 1681,
 
-		FbInvalidRequest = 1800,
+	DestinyPublicAccountNotAccessible = 1682,
 
-		FbRedirectMismatch = 1801,
+	DestinyClaimsItemAlreadyClaimed = 1683,
 
-		FbAccessDenied = 1802,
+	DestinyClaimsNoInventorySpace = 1684,
 
-		FbUnsupportedResponseType = 1803,
+	DestinyClaimsRequiredLevelNotMet = 1685,
 
-		FbInvalidScope = 1804,
+	DestinyClaimsInvalidState = 1686,
 
-		FbUnsupportedGrantType = 1805,
+	DestinyNotEnoughRoomForMultipleRewards = 1687,
 
-		FbInvalidGrant = 1806,
+	DestinyDirectBabelClientTimeout = 1688,
 
-		InvitationExpired = 1900,
+	FbInvalidRequest = 1800,
 
-		InvitationUnknownType = 1901,
+	FbRedirectMismatch = 1801,
 
-		InvitationInvalidResponseStatus = 1902,
+	FbAccessDenied = 1802,
 
-		InvitationInvalidType = 1903,
+	FbUnsupportedResponseType = 1803,
 
-		InvitationAlreadyPending = 1904,
+	FbInvalidScope = 1804,
 
-		InvitationInsufficientPermission = 1905,
+	FbUnsupportedGrantType = 1805,
 
-		InvitationInvalidCode = 1906,
+	FbInvalidGrant = 1806,
 
-		InvitationInvalidTargetState = 1907,
+	InvitationExpired = 1900,
 
-		InvitationCannotBeReactivated = 1908,
+	InvitationUnknownType = 1901,
 
-		InvitationNoRecipients = 1910,
+	InvitationInvalidResponseStatus = 1902,
 
-		InvitationGroupCannotSendToSelf = 1911,
+	InvitationInvalidType = 1903,
 
-		InvitationTooManyRecipients = 1912,
+	InvitationAlreadyPending = 1904,
 
-		InvitationInvalid = 1913,
+	InvitationInsufficientPermission = 1905,
 
-		InvitationNotFound = 1914,
+	InvitationInvalidCode = 1906,
 
-		TokenInvalid = 2000,
+	InvitationInvalidTargetState = 1907,
 
-		TokenBadFormat = 2001,
+	InvitationCannotBeReactivated = 1908,
 
-		TokenAlreadyClaimed = 2002,
+	InvitationNoRecipients = 1910,
 
-		TokenAlreadyClaimedSelf = 2003,
+	InvitationGroupCannotSendToSelf = 1911,
 
-		TokenThrottling = 2004,
+	InvitationTooManyRecipients = 1912,
 
-		TokenUnknownRedemptionFailure = 2005,
+	InvitationInvalid = 1913,
 
-		TokenPurchaseClaimFailedAfterTokenClaimed = 2006,
+	InvitationNotFound = 1914,
 
-		TokenUserAlreadyOwnsOffer = 2007,
+	TokenInvalid = 2000,
 
-		TokenInvalidOfferKey = 2008,
+	TokenBadFormat = 2001,
 
-		TokenEmailNotValidated = 2009,
+	TokenAlreadyClaimed = 2002,
 
-		TokenProvisioningBadVendorOrOffer = 2010,
+	TokenAlreadyClaimedSelf = 2003,
 
-		TokenPurchaseHistoryUnknownError = 2011,
+	TokenThrottling = 2004,
 
-		TokenThrottleStateUnknownError = 2012,
+	TokenUnknownRedemptionFailure = 2005,
 
-		TokenUserAgeNotVerified = 2013,
+	TokenPurchaseClaimFailedAfterTokenClaimed = 2006,
 
-		TokenExceededOfferMaximum = 2014,
+	TokenUserAlreadyOwnsOffer = 2007,
 
-		TokenNoAvailableUnlocks = 2015,
+	TokenInvalidOfferKey = 2008,
 
-		TokenMarketplaceInvalidPlatform = 2016,
+	TokenEmailNotValidated = 2009,
 
-		TokenNoMarketplaceCodesFound = 2017,
+	TokenProvisioningBadVendorOrOffer = 2010,
 
-		TokenOfferNotAvailableForRedemption = 2018,
+	TokenPurchaseHistoryUnknownError = 2011,
 
-		TokenUnlockPartialFailure = 2019,
+	TokenThrottleStateUnknownError = 2012,
 
-		TokenMarketplaceInvalidRegion = 2020,
+	TokenUserAgeNotVerified = 2013,
 
-		TokenOfferExpired = 2021,
+	TokenExceededOfferMaximum = 2014,
 
-		RAFExceededMaximumReferrals = 2022,
+	TokenNoAvailableUnlocks = 2015,
 
-		RAFDuplicateBond = 2023,
+	TokenMarketplaceInvalidPlatform = 2016,
 
-		RAFNoValidVeteranDestinyMembershipsFound = 2024,
+	TokenNoMarketplaceCodesFound = 2017,
 
-		RAFNotAValidVeteranUser = 2025,
+	TokenOfferNotAvailableForRedemption = 2018,
 
-		RAFCodeAlreadyClaimedOrNotFound = 2026,
+	TokenUnlockPartialFailure = 2019,
 
-		RAFMismatchedDestinyMembershipType = 2027,
+	TokenMarketplaceInvalidRegion = 2020,
 
-		RAFUnableToAccessPurchaseHistory = 2028,
+	TokenOfferExpired = 2021,
 
-		RAFUnableToCreateBond = 2029,
+	RAFExceededMaximumReferrals = 2022,
 
-		RAFUnableToFindBond = 2030,
+	RAFDuplicateBond = 2023,
 
-		RAFUnableToRemoveBond = 2031,
+	RAFNoValidVeteranDestinyMembershipsFound = 2024,
 
-		RAFCannotBondToSelf = 2032,
+	RAFNotAValidVeteranUser = 2025,
 
-		RAFInvalidPlatform = 2033,
+	RAFCodeAlreadyClaimedOrNotFound = 2026,
 
-		RAFGenerateThrottled = 2034,
+	RAFMismatchedDestinyMembershipType = 2027,
 
-		RAFUnableToCreateBondVersionMismatch = 2035,
+	RAFUnableToAccessPurchaseHistory = 2028,
 
-		RAFUnableToRemoveBondVersionMismatch = 2036,
+	RAFUnableToCreateBond = 2029,
 
-		RAFRedeemThrottled = 2037,
+	RAFUnableToFindBond = 2030,
 
-		NoAvailableDiscountCode = 2038,
+	RAFUnableToRemoveBond = 2031,
 
-		DiscountAlreadyClaimed = 2039,
+	RAFCannotBondToSelf = 2032,
 
-		DiscountClaimFailure = 2040,
+	RAFInvalidPlatform = 2033,
 
-		DiscountConfigurationFailure = 2041,
+	RAFGenerateThrottled = 2034,
 
-		DiscountGenerationFailure = 2042,
+	RAFUnableToCreateBondVersionMismatch = 2035,
 
-		DiscountAlreadyExists = 2043,
+	RAFUnableToRemoveBondVersionMismatch = 2036,
 
-		TokenRequiresCredentialXuid = 2044,
+	RAFRedeemThrottled = 2037,
 
-		TokenRequiresCredentialPsnid = 2045,
+	NoAvailableDiscountCode = 2038,
 
-		OfferRequired = 2046,
+	DiscountAlreadyClaimed = 2039,
 
-		UnknownEververseHistoryError = 2047,
+	DiscountClaimFailure = 2040,
 
-		MissingEververseHistoryError = 2048,
+	DiscountConfigurationFailure = 2041,
 
-		BungieRewardEmailStateInvalid = 2049,
+	DiscountGenerationFailure = 2042,
 
-		BungieRewardNotYetClaimable = 2050,
+	DiscountAlreadyExists = 2043,
 
-		MissingOfferConfig = 2051,
+	TokenRequiresCredentialXuid = 2044,
 
-		RAFQuestEntitlementRequiresBnet = 2052,
+	TokenRequiresCredentialPsnid = 2045,
 
-		RAFQuestEntitlementTransportFailure = 2053,
+	OfferRequired = 2046,
 
-		RAFQuestEntitlementUnknownFailure = 2054,
+	UnknownEververseHistoryError = 2047,
 
-		RAFVeteranRewardUnknownFailure = 2055,
+	MissingEververseHistoryError = 2048,
 
-		RAFTooEarlyToCancelBond = 2056,
+	BungieRewardEmailStateInvalid = 2049,
 
-		LoyaltyRewardAlreadyRedeemed = 2057,
+	BungieRewardNotYetClaimable = 2050,
 
-		UnclaimedLoyaltyRewardEntryNotFound = 2058,
+	MissingOfferConfig = 2051,
 
-		PartnerOfferPartialFailure = 2059,
+	RAFQuestEntitlementRequiresBnet = 2052,
 
-		PartnerOfferAlreadyClaimed = 2060,
+	RAFQuestEntitlementTransportFailure = 2053,
 
-		PartnerOfferSkuNotFound = 2061,
+	RAFQuestEntitlementUnknownFailure = 2054,
 
-		PartnerOfferSkuExpired = 2062,
+	RAFVeteranRewardUnknownFailure = 2055,
 
-		PartnerOfferPermissionFailure = 2063,
+	RAFTooEarlyToCancelBond = 2056,
 
-		PartnerOfferNoDestinyAccount = 2064,
+	LoyaltyRewardAlreadyRedeemed = 2057,
 
-		PartnerOfferApplyDataNotFound = 2065,
+	UnclaimedLoyaltyRewardEntryNotFound = 2058,
 
-		ApiExceededMaxKeys = 2100,
+	PartnerOfferPartialFailure = 2059,
 
-		ApiInvalidOrExpiredKey = 2101,
+	PartnerOfferAlreadyClaimed = 2060,
 
-		ApiKeyMissingFromRequest = 2102,
+	PartnerOfferSkuNotFound = 2061,
 
-		ApplicationDisabled = 2103,
+	PartnerOfferSkuExpired = 2062,
 
-		ApplicationExceededMax = 2104,
+	PartnerOfferPermissionFailure = 2063,
 
-		ApplicationDisallowedByScope = 2105,
+	PartnerOfferNoDestinyAccount = 2064,
 
-		AuthorizationCodeInvalid = 2106,
+	PartnerOfferApplyDataNotFound = 2065,
 
-		OriginHeaderDoesNotMatchKey = 2107,
+	ApiExceededMaxKeys = 2100,
 
-		AccessNotPermittedByApplicationScope = 2108,
+	ApiInvalidOrExpiredKey = 2101,
 
-		ApplicationNameIsTaken = 2109,
+	ApiKeyMissingFromRequest = 2102,
 
-		RefreshTokenNotYetValid = 2110,
+	ApplicationDisabled = 2103,
 
-		AccessTokenHasExpired = 2111,
+	ApplicationExceededMax = 2104,
 
-		ApplicationTokenFormatNotValid = 2112,
+	ApplicationDisallowedByScope = 2105,
 
-		ApplicationNotConfiguredForBungieAuth = 2113,
+	AuthorizationCodeInvalid = 2106,
 
-		ApplicationNotConfiguredForOAuth = 2114,
+	OriginHeaderDoesNotMatchKey = 2107,
 
-		OAuthAccessTokenExpired = 2115,
+	AccessNotPermittedByApplicationScope = 2108,
 
-		ApplicationTokenKeyIdDoesNotExist = 2116,
+	ApplicationNameIsTaken = 2109,
 
-		ProvidedTokenNotValidRefreshToken = 2117,
+	RefreshTokenNotYetValid = 2110,
 
-		RefreshTokenExpired = 2118,
+	AccessTokenHasExpired = 2111,
 
-		AuthorizationRecordInvalid = 2119,
+	ApplicationTokenFormatNotValid = 2112,
 
-		TokenPreviouslyRevoked = 2120,
+	ApplicationNotConfiguredForBungieAuth = 2113,
 
-		TokenInvalidMembership = 2121,
+	ApplicationNotConfiguredForOAuth = 2114,
 
-		AuthorizationCodeStale = 2122,
+	OAuthAccessTokenExpired = 2115,
 
-		AuthorizationRecordExpired = 2123,
+	ApplicationTokenKeyIdDoesNotExist = 2116,
 
-		AuthorizationRecordRevoked = 2124,
+	ProvidedTokenNotValidRefreshToken = 2117,
 
-		AuthorizationRecordInactiveApiKey = 2125,
+	RefreshTokenExpired = 2118,
 
-		AuthorizationRecordApiKeyMatching = 2126,
+	AuthorizationRecordInvalid = 2119,
 
-		PartnershipInvalidType = 2200,
+	TokenPreviouslyRevoked = 2120,
 
-		PartnershipValidationError = 2201,
+	TokenInvalidMembership = 2121,
 
-		PartnershipValidationTimeout = 2202,
+	AuthorizationCodeStale = 2122,
 
-		PartnershipAccessFailure = 2203,
+	AuthorizationRecordExpired = 2123,
 
-		PartnershipAccountInvalid = 2204,
+	AuthorizationRecordRevoked = 2124,
 
-		PartnershipGetAccountInfoFailure = 2205,
+	AuthorizationRecordInactiveApiKey = 2125,
 
-		PartnershipDisabled = 2206,
+	AuthorizationRecordApiKeyMatching = 2126,
 
-		PartnershipAlreadyExists = 2207,
+	PartnershipInvalidType = 2200,
 
-		CommunityStreamingUnavailable = 2300,
+	PartnershipValidationError = 2201,
 
-		TwitchNotLinked = 2500,
+	PartnershipValidationTimeout = 2202,
 
-		TwitchAccountNotFound = 2501,
+	PartnershipAccessFailure = 2203,
 
-		TwitchCouldNotLoadDestinyInfo = 2502,
+	PartnershipAccountInvalid = 2204,
 
-		TwitchCouldNotRegisterUser = 2503,
+	PartnershipGetAccountInfoFailure = 2205,
 
-		TwitchCouldNotUnregisterUser = 2504,
+	PartnershipDisabled = 2206,
 
-		TwitchRequiresRelinking = 2505,
+	PartnershipAlreadyExists = 2207,
 
-		TwitchNoPlatformChosen = 2506,
+	CommunityStreamingUnavailable = 2300,
 
-		TwitchDropHistoryPermissionFailure = 2507,
+	TwitchNotLinked = 2500,
 
-		TwitchDropsRepairPartialFailure = 2508,
+	TwitchAccountNotFound = 2501,
 
-		TwitchNotAuthorized = 2509,
+	TwitchCouldNotLoadDestinyInfo = 2502,
 
-		TwitchUnknownAuthorizationFailure = 2510,
+	TwitchCouldNotRegisterUser = 2503,
 
-		TrendingCategoryNotFound = 2600,
+	TwitchCouldNotUnregisterUser = 2504,
 
-		TrendingEntryTypeNotSupported = 2601,
+	TwitchRequiresRelinking = 2505,
 
-		ReportOffenderNotInPgcr = 2700,
+	TwitchNoPlatformChosen = 2506,
 
-		ReportRequestorNotInPgcr = 2701,
+	TwitchDropHistoryPermissionFailure = 2507,
 
-		ReportSubmissionFailed = 2702,
+	TwitchDropsRepairPartialFailure = 2508,
 
-		ReportCannotReportSelf = 2703,
+	TwitchNotAuthorized = 2509,
 
-		AwaTypeDisabled = 2800,
+	TwitchUnknownAuthorizationFailure = 2510,
 
-		AwaTooManyPendingRequests = 2801,
+	TrendingCategoryNotFound = 2600,
 
-		AwaTheFeatureRequiresARegisteredDevice = 2802,
+	TrendingEntryTypeNotSupported = 2601,
 
-		AwaRequestWasUnansweredForTooLong = 2803,
+	ReportOffenderNotInPgcr = 2700,
 
-		AwaWriteRequestMissingOrInvalidToken = 2804,
+	ReportRequestorNotInPgcr = 2701,
 
-		AwaWriteRequestTokenExpired = 2805,
+	ReportSubmissionFailed = 2702,
 
-		AwaWriteRequestTokenUsageLimitReached = 2806,
+	ReportCannotReportSelf = 2703,
 
-		SteamWebApiError = 2900,
+	AwaTypeDisabled = 2800,
 
-		SteamWebNullResponseError = 2901,
+	AwaTooManyPendingRequests = 2801,
 
-		SteamAccountRequired = 2902,
+	AwaTheFeatureRequiresARegisteredDevice = 2802,
 
-		SteamNotAuthorized = 2903,
+	AwaRequestWasUnansweredForTooLong = 2803,
 
-		ClanFireteamNotFound = 3000,
+	AwaWriteRequestMissingOrInvalidToken = 2804,
 
-		ClanFireteamAddNoAlternatesForImmediate = 3001,
+	AwaWriteRequestTokenExpired = 2805,
 
-		ClanFireteamFull = 3002,
+	AwaWriteRequestTokenUsageLimitReached = 2806,
 
-		ClanFireteamAltFull = 3003,
+	SteamWebApiError = 2900,
 
-		ClanFireteamBlocked = 3004,
+	SteamWebNullResponseError = 2901,
 
-		ClanFireteamPlayerEntryNotFound = 3005,
+	SteamAccountRequired = 2902,
 
-		ClanFireteamPermissions = 3006,
+	SteamNotAuthorized = 2903,
 
-		ClanFireteamInvalidPlatform = 3007,
+	ClanFireteamNotFound = 3000,
 
-		ClanFireteamCannotAdjustSlotCount = 3008,
+	ClanFireteamAddNoAlternatesForImmediate = 3001,
 
-		ClanFireteamInvalidPlayerPlatform = 3009,
+	ClanFireteamFull = 3002,
 
-		ClanFireteamNotReadyForInvitesNotEnoughPlayers = 3010,
+	ClanFireteamAltFull = 3003,
 
-		ClanFireteamGameInvitesNotSupportForPlatform = 3011,
+	ClanFireteamBlocked = 3004,
 
-		ClanFireteamPlatformInvitePreqFailure = 3012,
+	ClanFireteamPlayerEntryNotFound = 3005,
 
-		ClanFireteamInvalidAuthContext = 3013,
+	ClanFireteamPermissions = 3006,
 
-		ClanFireteamInvalidAuthProviderPsn = 3014,
+	ClanFireteamInvalidPlatform = 3007,
 
-		ClanFireteamPs4SessionFull = 3015,
+	ClanFireteamCannotAdjustSlotCount = 3008,
 
-		ClanFireteamInvalidAuthToken = 3016,
+	ClanFireteamInvalidPlayerPlatform = 3009,
 
-		ClanFireteamScheduledFireteamsDisabled = 3017,
+	ClanFireteamNotReadyForInvitesNotEnoughPlayers = 3010,
 
-		ClanFireteamNotReadyForInvitesNotScheduledYet = 3018,
+	ClanFireteamGameInvitesNotSupportForPlatform = 3011,
 
-		ClanFireteamNotReadyForInvitesClosed = 3019,
+	ClanFireteamPlatformInvitePreqFailure = 3012,
 
-		ClanFireteamScheduledFireteamsRequireAdminPermissions = 3020,
+	ClanFireteamInvalidAuthContext = 3013,
 
-		ClanFireteamNonPublicMustHaveClan = 3021,
+	ClanFireteamInvalidAuthProviderPsn = 3014,
 
-		ClanFireteamPublicCreationRestriction = 3022,
+	ClanFireteamPs4SessionFull = 3015,
 
-		ClanFireteamAlreadyJoined = 3023,
+	ClanFireteamInvalidAuthToken = 3016,
 
-		ClanFireteamScheduledFireteamsRange = 3024,
+	ClanFireteamScheduledFireteamsDisabled = 3017,
 
-		ClanFireteamPublicCreationRestrictionExtended = 3025,
+	ClanFireteamNotReadyForInvitesNotScheduledYet = 3018,
 
-		ClanFireteamExpired = 3026,
+	ClanFireteamNotReadyForInvitesClosed = 3019,
 
-		ClanFireteamInvalidAuthProvider = 3027,
+	ClanFireteamScheduledFireteamsRequireAdminPermissions = 3020,
 
-		ClanFireteamInvalidAuthProviderXuid = 3028,
+	ClanFireteamNonPublicMustHaveClan = 3021,
 
-		ClanFireteamThrottle = 3029,
+	ClanFireteamPublicCreationRestriction = 3022,
 
-		ClanFireteamTooManyOpenScheduledFireteams = 3030,
+	ClanFireteamAlreadyJoined = 3023,
 
-		ClanFireteamCannotReopenScheduledFireteams = 3031,
+	ClanFireteamScheduledFireteamsRange = 3024,
 
-		ClanFireteamJoinNoAccountSpecified = 3032,
+	ClanFireteamPublicCreationRestrictionExtended = 3025,
 
-		ClanFireteamMinDestiny2ProgressForCreation = 3033,
+	ClanFireteamExpired = 3026,
 
-		ClanFireteamMinDestiny2ProgressForJoin = 3034,
+	ClanFireteamInvalidAuthProvider = 3027,
 
-		ClanFireteamSMSOrPurchaseRequiredCreate = 3035,
+	ClanFireteamInvalidAuthProviderXuid = 3028,
 
-		ClanFireteamPurchaseRequiredCreate = 3036,
+	ClanFireteamThrottle = 3029,
 
-		ClanFireteamSMSOrPurchaseRequiredJoin = 3037,
+	ClanFireteamTooManyOpenScheduledFireteams = 3030,
 
-		ClanFireteamPurchaseRequiredJoin = 3038,
+	ClanFireteamCannotReopenScheduledFireteams = 3031,
 
-		CrossSaveOverriddenAccountNotFound = 3200,
+	ClanFireteamJoinNoAccountSpecified = 3032,
 
-		CrossSaveTooManyOverriddenPlatforms = 3201,
+	ClanFireteamMinDestiny2ProgressForCreation = 3033,
 
-		CrossSaveNoOverriddenPlatforms = 3202,
+	ClanFireteamMinDestiny2ProgressForJoin = 3034,
 
-		CrossSavePrimaryAccountNotFound = 3203,
+	ClanFireteamSMSOrPurchaseRequiredCreate = 3035,
 
-		CrossSaveRequestInvalid = 3204,
+	ClanFireteamPurchaseRequiredCreate = 3036,
 
-		CrossSaveBungieAccountValidationFailure = 3206,
+	ClanFireteamSMSOrPurchaseRequiredJoin = 3037,
 
-		CrossSaveOverriddenPlatformNotAllowed = 3207,
+	ClanFireteamPurchaseRequiredJoin = 3038,
 
-		CrossSaveThresholdExceeded = 3208,
+	FireteamFinderInvalidMembershipType = 3100,
 
-		CrossSaveIncompatibleMembershipType = 3209,
+	FireteamFinderInvalidMembershipId = 3101,
 
-		CrossSaveCouldNotFindLinkedAccountForMembershipType = 3210,
+	FireteamFinderInvalidCharacterId = 3102,
 
-		CrossSaveCouldNotCreateDestinyProfileForMembershipType = 3211,
+	FireteamFinderInvalidListingOptions = 3103,
 
-		CrossSaveErrorCreatingDestinyProfileForMembershipType = 3212,
+	FireteamFinderInvalidRequestData = 3104,
 
-		CrossSaveCannotOverrideSelf = 3213,
+	FireteamFinderListingApplicationFailed = 3105,
 
-		CrossSaveRecentSilverPurchase = 3214,
+	FireteamFinderListingAutoJoinFailed = 3106,
 
-		CrossSaveSilverBalanceNegative = 3215,
+	FireteamFinderPlayerApplicationsParsingFailed = 3107,
 
-		CrossSaveAccountNotAuthenticated = 3216,
+	FireteamFinderJoinLobbyHostFailed = 3108,
 
-		ErrorOneAccountAlreadyActive = 3217,
+	FireteamFinderPlayerNotInGame = 3109,
 
-		ErrorOneAccountDestinyRestriction = 3218,
+	FireteamFinderActivationFailed = 3110,
 
-		CrossSaveMustMigrateToSteam = 3219,
+	FireteamFinderApplicationNotFound = 3111,
 
-		CrossSaveSteamAlreadyPaired = 3220,
+	FireteamFinderUserAlreadyAppliedToListing = 3112,
 
-		CrossSaveCannotPairJustSteamAndBlizzard = 3221,
+	FireteamFinderApplicationClosedForUpdates = 3113,
 
-		CrossSaveCannotPairSteamAloneBeforeShadowkeep = 3222,
+	FireteamFinderListingAtMaxOpenApplicationsLimit = 3114,
 
-		AuthVerificationNotLinkedToAccount = 3300,
+	FireteamFinderUserNotInApplication = 3115,
 
-		PCMigrationMissingBlizzard = 3400,
+	FireteamFinderApplicationUserAlreadyListingOwner = 3116,
 
-		PCMigrationMissingSteam = 3401,
+	FireteamFinderOfferNotFound = 3117,
 
-		PCMigrationInvalidBlizzard = 3402,
+	FireteamFinderOfferClosedForUpdates = 3118,
 
-		PCMigrationInvalidSteam = 3403,
+	FireteamFinderOfferUserNotTarget = 3119,
 
-		PCMigrationUnknownFailure = 3404,
+	FireteamFinderLobbyNotFound = 3120,
 
-		PCMigrationUnknownException = 3405,
+	FireteamFinderListingNotFound = 3121,
 
-		PCMigrationNotLinked = 3406,
+	FireteamFinderLobbyFull = 3122,
 
-		PCMigrationAccountsAlreadyUsed = 3407,
+	FireteamFinderUserNotListingOwner = 3123,
 
-		PCMigrationStepFailed = 3408,
+	FireteamFinderUserNotLobbyOwner = 3124,
 
-		PCMigrationInvalidBlizzardCrossSaveState = 3409,
+	FireteamFinderLobbyClosedForUpdates = 3125,
 
-		PCMigrationDestinationBanned = 3410,
+	FireteamFinderUserNotInLobby = 3126,
 
-		PCMigrationDestinyFailure = 3411,
+	FireteamFinderDisabledSettingsValue = 3127,
 
-		PCMigrationSilverTransferFailed = 3412,
+	FireteamFinderOwnerInActiveLobby = 3128,
 
-		PCMigrationEntitlementTransferFailed = 3413,
+	FireteamFinderApplicationClosedToOfflinePlayers = 3129,
 
-		PCMigrationCannotStompClanFounder = 3414,
+	FireteamFinderUserNotApplicationOwner = 3130,
 
-		UnsupportedBrowser = 3500,
+	FireteamFinderInviteValidationFailed = 3131,
 
-		StadiaAccountRequired = 3600,
+	FireteamFinderOwnerNotInGame = 3132,
 
-		ErrorPhoneValidationTooManyUses = 3702,
+	FireteamFinderPlayerAtMaxLobbyLimit = 3133,
 
-		ErrorPhoneValidationNoAssociatedPhone = 3703,
+	FireteamFinderLobbyTooFarInTheFuture = 3134,
 
-		ErrorPhoneValidationCodeInvalid = 3705,
+	FireteamFinderApplicantNotInGame = 3135,
 
-		ErrorPhoneValidationBanned = 3706,
+	FireteamFinderResponseUndefined = 3150,
 
-		ErrorPhoneValidationCodeTooRecentlySent = 3707,
+	FireteamFinderResponseMoved = 3151,
 
-		ErrorPhoneValidationCodeExpired = 3708,
+	FireteamFinderResponseLoggingIn = 3152,
 
-		ErrorPhoneValidationInvalidNumberType = 3709,
+	FireteamFinderResponseBadRequest = 3153,
 
-		ErrorPhoneValidationCodeTooRecentlyChecked = 3710,
+	FireteamFinderResponseUnauthorized = 3154,
 
-		ApplePushErrorUnknown = 3800,
+	FireteamFinderResponseForbidden = 3155,
 
-		ApplePushErrorNull = 3801,
+	FireteamFinderResponseNotFound = 3156,
 
-		ApplePushErrorTimeout = 3802,
+	FireteamFinderInternalServerError = 3157,
 
-		ApplePushBadRequest = 3803,
+	FireteamFinderServiceUnavailable = 3158,
 
-		ApplePushFailedAuth = 3804,
+	FireteamFinderInternalServerErrorNonFatal = 3159,
 
-		ApplePushThrottled = 3805,
+	CrossSaveOverriddenAccountNotFound = 3200,
 
-		ApplePushServiceUnavailable = 3806,
+	CrossSaveTooManyOverriddenPlatforms = 3201,
 
-		NotAnImageOrVideo = 3807,
+	CrossSaveNoOverriddenPlatforms = 3202,
 
-		ErrorBungieFriendsBlockFailed = 3900,
+	CrossSavePrimaryAccountNotFound = 3203,
 
-		ErrorBungieFriendsAutoReject = 3901,
+	CrossSaveRequestInvalid = 3204,
 
-		ErrorBungieFriendsNoRequestFound = 3902,
+	CrossSaveBungieAccountValidationFailure = 3206,
 
-		ErrorBungieFriendsAlreadyFriends = 3903,
+	CrossSaveOverriddenPlatformNotAllowed = 3207,
 
-		ErrorBungieFriendsUnableToRemoveRequest = 3904,
+	CrossSaveThresholdExceeded = 3208,
 
-		ErrorBungieFriendsUnableToRemove = 3905,
+	CrossSaveIncompatibleMembershipType = 3209,
 
-		ErrorBungieFriendsIdenticalSourceTarget = 3906,
+	CrossSaveCouldNotFindLinkedAccountForMembershipType = 3210,
 
-		ErrorBungieFriendsSelf = 3907,
+	CrossSaveCouldNotCreateDestinyProfileForMembershipType = 3211,
 
-		ErrorBungieBlockSelf = 3908,
+	CrossSaveErrorCreatingDestinyProfileForMembershipType = 3212,
 
-		ErrorBungieFriendsListFull = 3910,
+	CrossSaveCannotOverrideSelf = 3213,
 
-		ErrorBungieBlockListFull = 3911,
+	CrossSaveRecentSilverPurchase = 3214,
 
-		ErrorEgsUnknown = 4000,
+	CrossSaveSilverBalanceNegative = 3215,
 
-		ErrorEgsBadRequest = 4001,
+	CrossSaveAccountNotAuthenticated = 3216,
 
-		ErrorEgsNotAuthorized = 4002,
+	ErrorOneAccountAlreadyActive = 3217,
 
-		ErrorEgsForbidden = 4003,
+	ErrorOneAccountDestinyRestriction = 3218,
 
-		ErrorEgsAccountNotFound = 4004,
+	CrossSaveMustMigrateToSteam = 3219,
 
-		ErrorEgsWebException = 4005,
+	CrossSaveSteamAlreadyPaired = 3220,
 
-		ErrorEgsUnavailable = 4006,
+	CrossSaveCannotPairJustSteamAndBlizzard = 3221,
 
-		ErrorEgsJwksMissing = 4007,
+	CrossSaveCannotPairSteamAloneBeforeShadowkeep = 3222,
 
-		ErrorEgsJwtMalformedHeader = 4008,
+	AuthVerificationNotLinkedToAccount = 3300,
 
-		ErrorEgsJwtMalformedPayload = 4009
-	}
+	PCMigrationMissingBlizzard = 3400,
+
+	PCMigrationMissingSteam = 3401,
+
+	PCMigrationInvalidBlizzard = 3402,
+
+	PCMigrationInvalidSteam = 3403,
+
+	PCMigrationUnknownFailure = 3404,
+
+	PCMigrationUnknownException = 3405,
+
+	PCMigrationNotLinked = 3406,
+
+	PCMigrationAccountsAlreadyUsed = 3407,
+
+	PCMigrationStepFailed = 3408,
+
+	PCMigrationInvalidBlizzardCrossSaveState = 3409,
+
+	PCMigrationDestinationBanned = 3410,
+
+	PCMigrationDestinyFailure = 3411,
+
+	PCMigrationSilverTransferFailed = 3412,
+
+	PCMigrationEntitlementTransferFailed = 3413,
+
+	PCMigrationCannotStompClanFounder = 3414,
+
+	UnsupportedBrowser = 3500,
+
+	StadiaAccountRequired = 3600,
+
+	ErrorPhoneValidationTooManyUses = 3702,
+
+	ErrorPhoneValidationNoAssociatedPhone = 3703,
+
+	ErrorPhoneValidationCodeInvalid = 3705,
+
+	ErrorPhoneValidationBanned = 3706,
+
+	ErrorPhoneValidationCodeTooRecentlySent = 3707,
+
+	ErrorPhoneValidationCodeExpired = 3708,
+
+	ErrorPhoneValidationInvalidNumberType = 3709,
+
+	ErrorPhoneValidationCodeTooRecentlyChecked = 3710,
+
+	ErrorPhoneValidationRecentlyPlayedDestiny2AccountRequired = 3711,
+
+	ApplePushErrorUnknown = 3800,
+
+	ApplePushErrorNull = 3801,
+
+	ApplePushErrorTimeout = 3802,
+
+	ApplePushBadRequest = 3803,
+
+	ApplePushFailedAuth = 3804,
+
+	ApplePushThrottled = 3805,
+
+	ApplePushServiceUnavailable = 3806,
+
+	NotAnImageOrVideo = 3807,
+
+	ErrorBungieFriendsBlockFailed = 3900,
+
+	ErrorBungieFriendsAutoReject = 3901,
+
+	ErrorBungieFriendsNoRequestFound = 3902,
+
+	ErrorBungieFriendsAlreadyFriends = 3903,
+
+	ErrorBungieFriendsUnableToRemoveRequest = 3904,
+
+	ErrorBungieFriendsUnableToRemove = 3905,
+
+	ErrorBungieFriendsIdenticalSourceTarget = 3906,
+
+	ErrorBungieFriendsSelf = 3907,
+
+	ErrorBungieBlockSelf = 3908,
+
+	ErrorBungieFriendsListFull = 3910,
+
+	ErrorBungieBlockListFull = 3911,
+
+	ErrorBungieFriendNotFound = 3912,
+
+	ErrorBungieFriendInvalidMembershipType = 3913,
+
+	ErrorEgsUnknown = 4000,
+
+	ErrorEgsBadRequest = 4001,
+
+	ErrorEgsNotAuthorized = 4002,
+
+	ErrorEgsForbidden = 4003,
+
+	ErrorEgsAccountNotFound = 4004,
+
+	ErrorEgsWebException = 4005,
+
+	ErrorEgsUnavailable = 4006,
+
+	ErrorEgsJwksMissing = 4007,
+
+	ErrorEgsJwtMalformedHeader = 4008,
+
+	ErrorEgsJwtMalformedPayload = 4009,
+
+	MarathonInternalError = 5000,
+
+	MarathonBabelConnectionTimeout = 5001,
+
+	MarathonServiceFailure = 5002,
+
+	MarathonInvalidRequest = 5003,
+
+	MarathonUnexpectedError = 5004,
+
+	MarathonAccountNotFound = 5005,
+
+	MarathonThrottledByGameServer = 5006,
+
+	MarathonErrorDeserializationFailure = 5007
 }

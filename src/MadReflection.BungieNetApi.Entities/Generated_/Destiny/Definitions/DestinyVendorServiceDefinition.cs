@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// When a vendor provides services, this is the localized name of those services.
+/// </summary>
+public partial class DestinyVendorServiceDefinition
 {
 	/// <summary>
-	/// When a vendor provides services, this is the localized name of those services.
+	/// The localized name of a service provided.
 	/// </summary>
-	public partial class DestinyVendorServiceDefinition
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 }

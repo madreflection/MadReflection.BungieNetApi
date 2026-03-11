@@ -7,20 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyPlugItemCraftingRequirements
 {
-	public partial class DestinyPlugItemCraftingRequirements
-	{
-		[JsonProperty("unlockRequirements")]
-		public Destiny.Definitions.DestinyPlugItemCraftingUnlockRequirement[] UnlockRequirements { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("unlockRequirements")]
+	public global::BungieNet.Destiny.Definitions.DestinyPlugItemCraftingUnlockRequirement[] UnlockRequirements { get; set; }
 
-		[JsonProperty("requiredLevel")]
-		public int? RequiredLevel { get; set; }
+	/// <summary>
+	/// If the plug has a known level requirement, it'll be available here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requiredLevel")]
+	public int? RequiredLevel { get; set; }
 
-		[JsonProperty("materialRequirementHashes")]
-		public uint[] MaterialRequirementHashes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("materialRequirementHashes")]
+	public uint[] MaterialRequirementHashes { get; set; }
 }

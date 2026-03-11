@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyAggregateActivityStats
 {
-	public partial class DestinyAggregateActivityStats
-	{
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	/// <summary>
+	/// Hash ID that can be looked up in the DestinyActivityTable.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("values")]
-		public System.Collections.Generic.Dictionary<string, Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
-	}
+	/// <summary>
+	/// Collection of stats for the player in this activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("values")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsValue> Values { get; set; }
 }

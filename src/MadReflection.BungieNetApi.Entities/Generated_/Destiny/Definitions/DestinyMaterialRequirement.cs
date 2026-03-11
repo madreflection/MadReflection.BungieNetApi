@@ -7,29 +7,46 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Many actions relating to items require you to expend materials: - Activating a talent node - Inserting a plug into a socket The items will refer to material requirements by a materialRequirementsHash in these cases, and this is the definition for those requirements in terms of the item required, how much of it is required and other interesting info. This is one of the rare/strange times where a single contract class is used both in definitions *and* in live data response contracts. I'm not sure yet whether I regret that.
+/// </summary>
+public partial class DestinyMaterialRequirement
 {
 	/// <summary>
-	/// Many actions relating to items require you to expend materials: - Activating a talent node - Inserting a plug into a socket The items will refer to material requirements by a materialRequirementsHash in these cases, and this is the definition for those requirements in terms of the item required, how much of it is required and other interesting info. This is one of the rare/strange times where a single contract class is used both in definitions *and* in live data response contracts. I'm not sure yet whether I regret that.
+	/// The hash identifier of the material required. Use it to look up the material's DestinyInventoryItemDefinition.
 	/// </summary>
-	public partial class DestinyMaterialRequirement
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("deleteOnAction")]
-		public bool DeleteOnAction { get; set; }
+	/// <summary>
+	/// If True, the material will be removed from the character's inventory when the action is performed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("deleteOnAction")]
+	public bool? DeleteOnAction { get; set; }
 
-		[JsonProperty("count")]
-		public int Count { get; set; }
+	/// <summary>
+	/// The amount of the material required.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("count")]
+	public int? Count { get; set; }
 
-		[JsonProperty("countIsConstant")]
-		public bool CountIsConstant { get; set; }
+	/// <summary>
+	/// If true, the material requirement count value is constant. Since The Witch Queen expansion, some material requirement counts can be dynamic and will need to be returned with an API call.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("countIsConstant")]
+	public bool? CountIsConstant { get; set; }
 
-		[JsonProperty("omitFromRequirements")]
-		public bool OmitFromRequirements { get; set; }
-	}
+	/// <summary>
+	/// If True, this requirement is "silent": don't bother showing it in a material requirements display. I mean, I'm not your mom: I'm not going to tell you you *can't* show it. But we won't show it in our UI.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("omitFromRequirements")]
+	public bool? OmitFromRequirements { get; set; }
+
+	/// <summary>
+	/// If true, this material requirement references a virtual item stack size value. You can get that value from a corresponding DestinyMaterialRequirementSetState.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasVirtualStackSize")]
+	public bool? HasVirtualStackSize { get; set; }
 }

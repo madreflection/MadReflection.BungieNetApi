@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Applications;
 
-namespace BungieNet.Applications
+public partial class Datapoint
 {
-	public partial class Datapoint
-	{
-		[JsonProperty("time")]
-		public DateTime Time { get; set; }
+	/// <summary>
+	/// Timestamp for the related count.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("time")]
+	public global::System.DateTime? Time { get; set; }
 
-		[JsonProperty("count")]
-		public decimal? Count { get; set; }
-	}
+	/// <summary>
+	/// Count associated with timestamp
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("count")]
+	public double? Count { get; set; }
 }

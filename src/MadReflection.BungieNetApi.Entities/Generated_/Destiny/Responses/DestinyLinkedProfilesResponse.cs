@@ -7,24 +7,30 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Responses;
 
-namespace BungieNet.Destiny.Responses
+/// <summary>
+/// I know what you seek. You seek linked accounts. Found them, you have.
+/// This contract returns a minimal amount of data about Destiny Accounts that are linked through your Bungie.Net account. We will not return accounts in this response whose
+/// </summary>
+public partial class DestinyLinkedProfilesResponse
 {
 	/// <summary>
-	/// I know what you seek. You seek linked accounts. Found them, you have.
-	/// This contract returns a minimal amount of data about Destiny Accounts that are linked through your Bungie.Net account. We will not return accounts in this response whose
+	/// Any Destiny account for whom we could successfully pull characters will be returned here, as the Platform-level summary of user data. (no character data, no Destiny account data other than the Membership ID and Type so you can make further queries)
 	/// </summary>
-	public partial class DestinyLinkedProfilesResponse
-	{
-		[JsonProperty("profiles")]
-		public Destiny.Responses.DestinyProfileUserInfoCard[] Profiles { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("profiles")]
+	public global::BungieNet.Destiny.Responses.DestinyProfileUserInfoCard[] Profiles { get; set; }
 
-		[JsonProperty("bnetMembership")]
-		public User.UserInfoCard BnetMembership { get; set; }
+	/// <summary>
+	/// If the requested membership had a linked Bungie.Net membership ID, this is the basic information about that BNet account.
+	/// I know, Tetron; I know this is mixing UserServices concerns with DestinyServices concerns. But it's so damn convenient! https://www.youtube.com/watch?v=X5R-bB-gKVI
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bnetMembership")]
+	public global::BungieNet.User.UserInfoCard BnetMembership { get; set; }
 
-		[JsonProperty("profilesWithErrors")]
-		public Destiny.Responses.DestinyErrorProfile[] ProfilesWithErrors { get; set; }
-	}
+	/// <summary>
+	/// This is brief summary info for profiles that we believe have valid Destiny info, but who failed to return data for some other reason and thus we know that subsequent calls for their info will also fail.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("profilesWithErrors")]
+	public global::BungieNet.Destiny.Responses.DestinyErrorProfile[] ProfilesWithErrors { get; set; }
 }

@@ -7,23 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.ActivityModifiers;
 
-namespace BungieNet.Destiny.Definitions.ActivityModifiers
+/// <summary>
+/// Modifiers - in Destiny 1, these were referred to as "Skulls" - are changes that can be applied to an Activity.
+/// </summary>
+public partial class DestinyActivityModifierDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Modifiers - in Destiny 1, these were referred to as "Skulls" - are changes that can be applied to an Activity.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyActivityModifierDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("displayInNavMode")]
-		public bool DisplayInNavMode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayInNavMode")]
+	public bool? DisplayInNavMode { get; set; }
 
-		[JsonProperty("displayInActivitySelection")]
-		public bool DisplayInActivitySelection { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayInActivitySelection")]
+	public bool? DisplayInActivitySelection { get; set; }
 }

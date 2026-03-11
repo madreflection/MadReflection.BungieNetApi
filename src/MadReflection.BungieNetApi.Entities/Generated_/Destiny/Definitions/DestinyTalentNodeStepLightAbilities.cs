@@ -7,27 +7,24 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+[global::System.Flags]
+public enum DestinyTalentNodeStepLightAbilities
 {
-	[Flags]
-	public enum DestinyTalentNodeStepLightAbilities
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Grenades = 0x1,
+	Grenades = 0x1,
 
-		Melee = 0x2,
+	Melee = 0x2,
 
-		MovementModes = 0x4,
+	MovementModes = 0x4,
 
-		Orbs = 0x8,
+	Orbs = 0x8,
 
-		SuperEnergy = 0x10,
+	SuperEnergy = 0x10,
 
-		SuperMods = 0x20,
+	SuperMods = 0x20,
 
-		All = 0x3F
-	}
+	All = 0x3F
 }

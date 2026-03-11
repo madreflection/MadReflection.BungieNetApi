@@ -7,53 +7,85 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// If the item can exist in an inventory - the overwhelming majority of them can and do - then this is the basic properties regarding the item's relationship with the inventory.
+/// </summary>
+public partial class DestinyItemInventoryBlockDefinition
 {
 	/// <summary>
-	/// If the item can exist in an inventory - the overwhelming majority of them can and do - then this is the basic properties regarding the item's relationship with the inventory.
+	/// If this string is populated, you can't have more than one stack with this label in a given inventory. Note that this is different from the equipping block's unique label, which is used for equipping uniqueness.
 	/// </summary>
-	public partial class DestinyItemInventoryBlockDefinition
-	{
-		[JsonProperty("stackUniqueLabel")]
-		public string StackUniqueLabel { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("stackUniqueLabel")]
+	public string StackUniqueLabel { get; set; }
 
-		[JsonProperty("maxStackSize")]
-		public int MaxStackSize { get; set; }
+	/// <summary>
+	/// The maximum quantity of this item that can exist in a stack.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("maxStackSize")]
+	public int? MaxStackSize { get; set; }
 
-		[JsonProperty("bucketTypeHash")]
-		public uint BucketTypeHash { get; set; }
+	/// <summary>
+	/// The hash identifier for the DestinyInventoryBucketDefinition to which this item belongs. I should have named this "bucketHash", but too many things refer to it now. Sigh.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bucketTypeHash")]
+	public uint? BucketTypeHash { get; set; }
 
-		[JsonProperty("recoveryBucketTypeHash")]
-		public uint RecoveryBucketTypeHash { get; set; }
+	/// <summary>
+	/// If the item is picked up by the lost loot queue, this is the hash identifier for the DestinyInventoryBucketDefinition into which it will be placed. Again, I should have named this recoveryBucketHash instead.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recoveryBucketTypeHash")]
+	public uint? RecoveryBucketTypeHash { get; set; }
 
-		[JsonProperty("tierTypeHash")]
-		public uint TierTypeHash { get; set; }
+	/// <summary>
+	/// The hash identifier for the Tier Type of the item, use to look up its DestinyItemTierTypeDefinition if you need to show localized data for the item's tier.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tierTypeHash")]
+	public uint? TierTypeHash { get; set; }
 
-		[JsonProperty("isInstanceItem")]
-		public bool IsInstanceItem { get; set; }
+	/// <summary>
+	/// If TRUE, this item is instanced. Otherwise, it is a generic item that merely has a quantity in a stack (like Glimmer).
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isInstanceItem")]
+	public bool? IsInstanceItem { get; set; }
 
-		[JsonProperty("tierTypeName")]
-		public string TierTypeName { get; set; }
+	/// <summary>
+	/// The localized name of the tier type, which is a useful shortcut so you don't have to look up the definition every time. However, it's mostly a holdover from days before we had a DestinyItemTierTypeDefinition to refer to.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tierTypeName")]
+	public string TierTypeName { get; set; }
 
-		[JsonProperty("tierType")]
-		public Destiny.TierType TierType { get; set; }
+	/// <summary>
+	/// The enumeration matching the tier type of the item to known values, again for convenience sake.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tierType")]
+	public global::BungieNet.Destiny.TierType TierType { get; set; }
 
-		[JsonProperty("expirationTooltip")]
-		public string ExpirationTooltip { get; set; }
+	/// <summary>
+	/// The tooltip message to show, if any, when the item expires.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("expirationTooltip")]
+	public string ExpirationTooltip { get; set; }
 
-		[JsonProperty("expiredInActivityMessage")]
-		public string ExpiredInActivityMessage { get; set; }
+	/// <summary>
+	/// If the item expires while playing in an activity, we show a different message.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("expiredInActivityMessage")]
+	public string ExpiredInActivityMessage { get; set; }
 
-		[JsonProperty("expiredInOrbitMessage")]
-		public string ExpiredInOrbitMessage { get; set; }
+	/// <summary>
+	/// If the item expires in orbit, we show a... more different message. ("Consummate V's, consummate!")
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("expiredInOrbitMessage")]
+	public string ExpiredInOrbitMessage { get; set; }
 
-		[JsonProperty("suppressExpirationWhenObjectivesComplete")]
-		public bool SuppressExpirationWhenObjectivesComplete { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("suppressExpirationWhenObjectivesComplete")]
+	public bool? SuppressExpirationWhenObjectivesComplete { get; set; }
 
-		[JsonProperty("recipeItemHash")]
-		public uint? RecipeItemHash { get; set; }
-	}
+	/// <summary>
+	/// A reference to the associated crafting 'recipe' item definition, if this item can be crafted.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recipeItemHash")]
+	public uint? RecipeItemHash { get; set; }
 }

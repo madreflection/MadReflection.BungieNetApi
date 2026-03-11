@@ -7,20 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum ItemLocation
 {
-	public enum ItemLocation
-	{
-		Unknown = 0,
+	Unknown = 0,
 
-		Inventory = 1,
+	Inventory = 1,
 
-		Vault = 2,
+	Vault = 2,
 
-		Vendor = 3,
+	Vendor = 3,
 
-		Postmaster = 4
-	}
+	Postmaster = 4
 }

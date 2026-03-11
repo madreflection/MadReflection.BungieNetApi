@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Animations;
 
-namespace BungieNet.Destiny.Definitions.Animations
+public partial class DestinyAnimationReference
 {
-	public partial class DestinyAnimationReference
-	{
-		[JsonProperty("animName")]
-		public string AnimName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("animName")]
+	public string AnimName { get; set; }
 
-		[JsonProperty("animIdentifier")]
-		public string AnimIdentifier { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("animIdentifier")]
+	public string AnimIdentifier { get; set; }
 
-		[JsonProperty("path")]
-		public string Path { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("path")]
+	public string Path { get; set; }
 }

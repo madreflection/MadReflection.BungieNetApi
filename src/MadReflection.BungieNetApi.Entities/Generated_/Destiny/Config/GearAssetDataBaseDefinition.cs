@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Config;
 
-namespace BungieNet.Destiny.Config
+public partial class GearAssetDataBaseDefinition
 {
-	public partial class GearAssetDataBaseDefinition
-	{
-		[JsonProperty("version")]
-		public int Version { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("version")]
+	public int? Version { get; set; }
 
-		[JsonProperty("path")]
-		public string Path { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("path")]
+	public string Path { get; set; }
 }

@@ -7,23 +7,29 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+public partial class DestinyMilestoneChallengeActivityDefinition
 {
-	public partial class DestinyMilestoneChallengeActivityDefinition
-	{
-		[JsonProperty("activityHash")]
-		public uint ActivityHash { get; set; }
+	/// <summary>
+	/// The activity for which this challenge is active.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 
-		[JsonProperty("challenges")]
-		public Destiny.Definitions.Milestones.DestinyMilestoneChallengeDefinition[] Challenges { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("challenges")]
+	public global::BungieNet.Destiny.Definitions.Milestones.DestinyMilestoneChallengeDefinition[] Challenges { get; set; }
 
-		[JsonProperty("activityGraphNodes")]
-		public Destiny.Definitions.Milestones.DestinyMilestoneChallengeActivityGraphNodeEntry[] ActivityGraphNodes { get; set; }
+	/// <summary>
+	/// If the activity and its challenge is visible on any of these nodes, it will be returned.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphNodes")]
+	public global::BungieNet.Destiny.Definitions.Milestones.DestinyMilestoneChallengeActivityGraphNodeEntry[] ActivityGraphNodes { get; set; }
 
-		[JsonProperty("phases")]
-		public Destiny.Definitions.Milestones.DestinyMilestoneChallengeActivityPhase[] Phases { get; set; }
-	}
+	/// <summary>
+	/// Phases related to this activity, if there are any.
+	/// These will be listed in the order in which they will appear in the actual activity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("phases")]
+	public global::BungieNet.Destiny.Definitions.Milestones.DestinyMilestoneChallengeActivityPhase[] Phases { get; set; }
 }

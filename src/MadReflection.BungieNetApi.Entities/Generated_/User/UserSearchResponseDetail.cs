@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class UserSearchResponseDetail
 {
-	public partial class UserSearchResponseDetail
-	{
-		[JsonProperty("bungieGlobalDisplayName")]
-		public string BungieGlobalDisplayName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayName")]
+	public string BungieGlobalDisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayNameCode")]
-		public short? BungieGlobalDisplayNameCode { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayNameCode")]
+	public short? BungieGlobalDisplayNameCode { get; set; }
 
-		[JsonProperty("bungieNetMembershipId")]
-		public long? BungieNetMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetMembershipId")]
+	public long? BungieNetMembershipId { get; set; }
 
-		[JsonProperty("destinyMemberships")]
-		public User.UserInfoCard[] DestinyMemberships { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyMemberships")]
+	public global::BungieNet.User.UserInfoCard[] DestinyMemberships { get; set; }
 }

@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public enum FriendRelationshipState
 {
-	public enum FriendRelationshipState
-	{
-		Unknown = 0,
+	Unknown = 0,
 
-		Friend = 1,
+	Friend = 1,
 
-		IncomingRequest = 2,
+	IncomingRequest = 2,
 
-		OutgoingRequest = 3
-	}
+	OutgoingRequest = 3
 }

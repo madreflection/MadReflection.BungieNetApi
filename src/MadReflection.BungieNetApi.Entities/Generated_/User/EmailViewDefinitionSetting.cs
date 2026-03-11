@@ -7,26 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+public partial class EmailViewDefinitionSetting
 {
-	public partial class EmailViewDefinitionSetting
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	/// <summary>
+	/// The identifier for this UI Setting, which can be used to relate it to custom strings or other data as desired.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("localization")]
-		public System.Collections.Generic.Dictionary<string, User.EMailSettingLocalization> Localization { get; set; }
+	/// <summary>
+	/// A dictionary of localized text for the EMail setting, keyed by the locale.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("localization")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.User.EMailSettingLocalization> Localization { get; set; }
 
-		[JsonProperty("setByDefault")]
-		public bool SetByDefault { get; set; }
+	/// <summary>
+	/// If true, this setting should be set by default if the user hasn't chosen whether it's set or cleared yet.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("setByDefault")]
+	public bool? SetByDefault { get; set; }
 
-		[JsonProperty("optInAggregateValue")]
-		public User.OptInFlags OptInAggregateValue { get; set; }
+	/// <summary>
+	/// The OptInFlags value to set or clear if this setting is set or cleared in the UI. It is the aggregate of all underlying opt-in flags related to this setting.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("optInAggregateValue")]
+	public global::BungieNet.User.OptInFlags OptInAggregateValue { get; set; }
 
-		[JsonProperty("subscriptions")]
-		public User.EmailSubscriptionDefinition[] Subscriptions { get; set; }
-	}
+	/// <summary>
+	/// The subscriptions to show as children of this setting, if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("subscriptions")]
+	public global::BungieNet.User.EmailSubscriptionDefinition[] Subscriptions { get; set; }
 }

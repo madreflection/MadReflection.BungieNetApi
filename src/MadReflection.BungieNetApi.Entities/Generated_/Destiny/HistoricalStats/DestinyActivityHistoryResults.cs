@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyActivityHistoryResults
 {
-	public partial class DestinyActivityHistoryResults
-	{
-		[JsonProperty("activities")]
-		public Destiny.HistoricalStats.DestinyHistoricalStatsPeriodGroup[] Activities { get; set; }
-	}
+	/// <summary>
+	/// List of activities, the most recent activity first.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activities")]
+	public global::BungieNet.Destiny.HistoricalStats.DestinyHistoricalStatsPeriodGroup[] Activities { get; set; }
 }

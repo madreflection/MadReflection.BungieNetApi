@@ -7,26 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Constants;
 
-namespace BungieNet.Destiny.Constants
+public partial class DestinyEnvironmentLocationMapping
 {
-	public partial class DestinyEnvironmentLocationMapping
-	{
-		[JsonProperty("locationHash")]
-		public uint LocationHash { get; set; }
+	/// <summary>
+	/// The location that is revealed on the director by this mapping.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("locationHash")]
+	public uint? LocationHash { get; set; }
 
-		[JsonProperty("activationSource")]
-		public string ActivationSource { get; set; }
+	/// <summary>
+	/// A hint that the UI uses to figure out how this location is activated by the player.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activationSource")]
+	public string ActivationSource { get; set; }
 
-		[JsonProperty("itemHash")]
-		public uint? ItemHash { get; set; }
+	/// <summary>
+	/// If this is populated, it is the item that you must possess for this location to be active because of this mapping. (theoretically, a location can have multiple mappings, and some might require an item while others don't)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 
-		[JsonProperty("objectiveHash")]
-		public uint? ObjectiveHash { get; set; }
+	/// <summary>
+	/// If this is populated, this is an objective related to the location.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveHash")]
+	public uint? ObjectiveHash { get; set; }
 
-		[JsonProperty("activityHash")]
-		public uint? ActivityHash { get; set; }
-	}
+	/// <summary>
+	/// If this is populated, this is the activity you have to be playing in order to see this location appear because of this mapping. (theoretically, a location can have multiple mappings, and some might require you to be in a specific activity when others don't)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityHash")]
+	public uint? ActivityHash { get; set; }
 }

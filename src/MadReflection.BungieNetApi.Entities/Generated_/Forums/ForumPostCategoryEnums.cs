@@ -7,35 +7,32 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forums;
 
-namespace BungieNet.Forums
+[global::System.Flags]
+public enum ForumPostCategoryEnums
 {
-	[Flags]
-	public enum ForumPostCategoryEnums
-	{
-		None = 0x0,
+	None = 0x0,
 
-		TextOnly = 0x1,
+	TextOnly = 0x1,
 
-		Media = 0x2,
+	Media = 0x2,
 
-		Link = 0x4,
+	Link = 0x4,
 
-		Poll = 0x8,
+	Poll = 0x8,
 
-		Question = 0x10,
+	Question = 0x10,
 
-		Answered = 0x20,
+	Answered = 0x20,
 
-		Announcement = 0x40,
+	Announcement = 0x40,
 
-		ContentComment = 0x80,
+	ContentComment = 0x80,
 
-		BungieOfficial = 0x100,
+	BungieOfficial = 0x100,
 
-		NinjaOfficial = 0x200,
+	NinjaOfficial = 0x200,
 
-		Recruitment = 0x400
-	}
+	Recruitment = 0x400
 }

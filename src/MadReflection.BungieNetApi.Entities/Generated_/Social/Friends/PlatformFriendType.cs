@@ -7,20 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public enum PlatformFriendType
 {
-	public enum PlatformFriendType
-	{
-		Unknown = 0,
+	Unknown = 0,
 
-		Xbox = 1,
+	Xbox = 1,
 
-		PSN = 2,
+	PSN = 2,
 
-		Steam = 3,
+	Steam = 3,
 
-		Egs = 4
-	}
+	Egs = 4
 }

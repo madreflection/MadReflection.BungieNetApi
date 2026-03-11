@@ -7,23 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Artifacts;
 
-namespace BungieNet.Destiny.Artifacts
+public partial class DestinyArtifactTier
 {
-	public partial class DestinyArtifactTier
-	{
-		[JsonProperty("tierHash")]
-		public uint TierHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("tierHash")]
+	public uint? TierHash { get; set; }
 
-		[JsonProperty("isUnlocked")]
-		public bool IsUnlocked { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isUnlocked")]
+	public bool? IsUnlocked { get; set; }
 
-		[JsonProperty("pointsToUnlock")]
-		public int PointsToUnlock { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("pointsToUnlock")]
+	public int? PointsToUnlock { get; set; }
 
-		[JsonProperty("items")]
-		public Destiny.Artifacts.DestinyArtifactTierItem[] Items { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("items")]
+	public global::BungieNet.Destiny.Artifacts.DestinyArtifactTierItem[] Items { get; set; }
 }

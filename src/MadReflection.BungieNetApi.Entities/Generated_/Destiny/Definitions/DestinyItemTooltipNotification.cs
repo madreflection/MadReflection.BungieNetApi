@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyItemTooltipNotification
 {
-	public partial class DestinyItemTooltipNotification
-	{
-		[JsonProperty("displayString")]
-		public string DisplayString { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayString")]
+	public string DisplayString { get; set; }
 
-		[JsonProperty("displayStyle")]
-		public string DisplayStyle { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayStyle")]
+	public string DisplayStyle { get; set; }
 }

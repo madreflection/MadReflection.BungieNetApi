@@ -7,21 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Items;
 
-namespace BungieNet.Destiny.Definitions.Items
+/// <summary>
+/// Defines the tier type of an item. Mostly this provides human readable properties for types like Common, Rare, etc...
+/// It also provides some base data for infusion that could be useful.
+/// </summary>
+public partial class DestinyItemTierTypeDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Defines the tier type of an item. Mostly this provides human readable properties for types like Common, Rare, etc...
-	/// It also provides some base data for infusion that could be useful.
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
 	/// </summary>
-	public partial class DestinyItemTierTypeDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("infusionProcess")]
-		public Destiny.Definitions.Items.DestinyItemTierTypeInfusionBlock InfusionProcess { get; set; }
-	}
+	/// <summary>
+	/// If this tier defines infusion properties, they will be contained here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("infusionProcess")]
+	public global::BungieNet.Destiny.Definitions.Items.DestinyItemTierTypeInfusionBlock InfusionProcess { get; set; }
 }

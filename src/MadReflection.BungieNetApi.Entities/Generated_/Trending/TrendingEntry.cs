@@ -7,59 +7,85 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+/// <summary>
+/// The list entry view for trending items. Returns just enough to show the item on the trending page.
+/// </summary>
+public partial class TrendingEntry
 {
 	/// <summary>
-	/// The list entry view for trending items. Returns just enough to show the item on the trending page.
+	/// The weighted score of this trending item.
 	/// </summary>
-	public partial class TrendingEntry
-	{
-		[JsonProperty("weight")]
-		public decimal Weight { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weight")]
+	public double? Weight { get; set; }
 
-		[JsonProperty("isFeatured")]
-		public bool IsFeatured { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isFeatured")]
+	public bool? IsFeatured { get; set; }
 
-		[JsonProperty("identifier")]
-		public string Identifier { get; set; }
+	/// <summary>
+	/// We don't know whether the identifier will be a string, a uint, or a long... so we're going to cast it all to a string. But either way, we need any trending item created to have a single unique identifier for its type.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("identifier")]
+	public string Identifier { get; set; }
 
-		[JsonProperty("entityType")]
-		public Trending.TrendingEntryType EntityType { get; set; }
+	/// <summary>
+	/// An enum - unfortunately - dictating all of the possible kinds of trending items that you might get in your result set, in case you want to do custom rendering or call to get the details of the item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("entityType")]
+	public global::BungieNet.Trending.TrendingEntryType EntityType { get; set; }
 
-		[JsonProperty("displayName")]
-		public string DisplayName { get; set; }
+	/// <summary>
+	/// The localized "display name/article title/'primary localized identifier'" of the entity.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
+	public string DisplayName { get; set; }
 
-		[JsonProperty("tagline")]
-		public string Tagline { get; set; }
+	/// <summary>
+	/// If the entity has a localized tagline/subtitle/motto/whatever, that is found here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tagline")]
+	public string Tagline { get; set; }
 
-		[JsonProperty("image")]
-		public string Image { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("image")]
+	public string Image { get; set; }
 
-		[JsonProperty("startDate")]
-		public DateTime? StartDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("startDate")]
+	public global::System.DateTime? StartDate { get; set; }
 
-		[JsonProperty("endDate")]
-		public DateTime? EndDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("endDate")]
+	public global::System.DateTime? EndDate { get; set; }
 
-		[JsonProperty("link")]
-		public string Link { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("link")]
+	public string Link { get; set; }
 
-		[JsonProperty("webmVideo")]
-		public string WebmVideo { get; set; }
+	/// <summary>
+	/// If this is populated, the entry has a related WebM video to show. I am 100% certain I am going to regret putting this directly on TrendingEntry, but it will work so yolo
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("webmVideo")]
+	public string WebmVideo { get; set; }
 
-		[JsonProperty("mp4Video")]
-		public string Mp4Video { get; set; }
+	/// <summary>
+	/// If this is populated, the entry has a related MP4 video to show. I am 100% certain I am going to regret putting this directly on TrendingEntry, but it will work so yolo
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("mp4Video")]
+	public string Mp4Video { get; set; }
 
-		[JsonProperty("featureImage")]
-		public string FeatureImage { get; set; }
+	/// <summary>
+	/// If isFeatured, this image will be populated with whatever the featured image is. Note that this will likely be a very large image, so don't use it all the time.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("featureImage")]
+	public string FeatureImage { get; set; }
 
-		[JsonProperty("items")]
-		public Trending.TrendingEntry[] Items { get; set; }
+	/// <summary>
+	/// If the item is of entityType TrendingEntryType.Container, it may have items - also Trending Entries - contained within it. This is the ordered list of those to display under the Container's header.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("items")]
+	public global::BungieNet.Trending.TrendingEntry[] Items { get; set; }
 
-		[JsonProperty("creationDate")]
-		public DateTime? CreationDate { get; set; }
-	}
+	/// <summary>
+	/// If the entry has a date at which it was created, this is that date.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("creationDate")]
+	public global::System.DateTime? CreationDate { get; set; }
 }

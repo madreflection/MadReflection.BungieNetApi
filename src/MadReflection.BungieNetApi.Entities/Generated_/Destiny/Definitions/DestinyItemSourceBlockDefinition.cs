@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Data about an item's "sources": ways that the item can be obtained.
+/// </summary>
+public partial class DestinyItemSourceBlockDefinition
 {
 	/// <summary>
-	/// Data about an item's "sources": ways that the item can be obtained.
+	/// The list of hash identifiers for Reward Sources that hint where the item can be found (DestinyRewardSourceDefinition).
 	/// </summary>
-	public partial class DestinyItemSourceBlockDefinition
-	{
-		[JsonProperty("sourceHashes")]
-		public uint[] SourceHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("sourceHashes")]
+	public uint[] SourceHashes { get; set; }
 
-		[JsonProperty("sources")]
-		public Destiny.Definitions.Sources.DestinyItemSourceDefinition[] Sources { get; set; }
+	/// <summary>
+	/// A collection of details about the stats that were computed for the ways we found that the item could be spawned.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sources")]
+	public global::BungieNet.Destiny.Definitions.Sources.DestinyItemSourceDefinition[] Sources { get; set; }
 
-		[JsonProperty("exclusive")]
-		public BungieMembershipType Exclusive { get; set; }
+	/// <summary>
+	/// If we found that this item is exclusive to a specific platform, this will be set to the BungieMembershipType enumeration that matches that platform.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("exclusive")]
+	public global::BungieNet.BungieMembershipType Exclusive { get; set; }
 
-		[JsonProperty("vendorSources")]
-		public Destiny.Definitions.DestinyItemVendorSourceReference[] VendorSources { get; set; }
-	}
+	/// <summary>
+	/// A denormalized reference back to vendors that potentially sell this item.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorSources")]
+	public global::BungieNet.Destiny.Definitions.DestinyItemVendorSourceReference[] VendorSources { get; set; }
 }

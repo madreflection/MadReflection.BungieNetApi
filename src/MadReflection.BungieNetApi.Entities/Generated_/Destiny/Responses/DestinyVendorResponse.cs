@@ -7,32 +7,52 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Responses;
 
-namespace BungieNet.Destiny.Responses
+/// <summary>
+/// A response containing all of the components for a vendor.
+/// </summary>
+public partial class DestinyVendorResponse
 {
 	/// <summary>
-	/// A response containing all of the components for a vendor.
+	/// The base properties of the vendor.
+	/// COMPONENT TYPE: Vendors
 	/// </summary>
-	public partial class DestinyVendorResponse
-	{
-		[JsonProperty("vendor")]
-		public SingleComponentResponseOfDestinyVendorComponent Vendor { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendor")]
+	public global::BungieNet.SingleComponentResponseOfDestinyVendorComponent Vendor { get; set; }
 
-		[JsonProperty("categories")]
-		public SingleComponentResponseOfDestinyVendorCategoriesComponent Categories { get; set; }
+	/// <summary>
+	/// Categories that the vendor has available, and references to the sales therein.
+	/// COMPONENT TYPE: VendorCategories
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("categories")]
+	public global::BungieNet.SingleComponentResponseOfDestinyVendorCategoriesComponent Categories { get; set; }
 
-		[JsonProperty("sales")]
-		public DictionaryComponentResponseOfint32AndDestinyVendorSaleItemComponent Sales { get; set; }
+	/// <summary>
+	/// Sales, keyed by the vendorItemIndex of the item being sold.
+	/// COMPONENT TYPE: VendorSales
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("sales")]
+	public global::BungieNet.DictionaryComponentResponseOfint32AndDestinyVendorSaleItemComponent Sales { get; set; }
 
-		[JsonProperty("itemComponents")]
-		public DestinyItemComponentSetOfint32 ItemComponents { get; set; }
+	/// <summary>
+	/// Item components, keyed by the vendorItemIndex of the active sale items.
+	/// COMPONENT TYPE: [See inside the DestinyVendorItemComponentSet contract for component types.]
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemComponents")]
+	public global::BungieNet.DestinyVendorItemComponentSetOfint32 ItemComponents { get; set; }
 
-		[JsonProperty("currencyLookups")]
-		public SingleComponentResponseOfDestinyCurrenciesComponent CurrencyLookups { get; set; }
+	/// <summary>
+	/// A "lookup" convenience component that can be used to quickly check if the character has access to items that can be used for purchasing.
+	/// COMPONENT TYPE: CurrencyLookups
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currencyLookups")]
+	public global::BungieNet.SingleComponentResponseOfDestinyCurrenciesComponent CurrencyLookups { get; set; }
 
-		[JsonProperty("stringVariables")]
-		public SingleComponentResponseOfDestinyStringVariablesComponent StringVariables { get; set; }
-	}
+	/// <summary>
+	/// A map of string variable values by hash for this character context.
+	/// COMPONENT TYPE: StringVariables
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("stringVariables")]
+	public global::BungieNet.SingleComponentResponseOfDestinyStringVariablesComponent StringVariables { get; set; }
 }

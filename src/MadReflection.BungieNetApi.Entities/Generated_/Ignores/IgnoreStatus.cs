@@ -7,25 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Ignores;
 
-namespace BungieNet.Ignores
+[global::System.Flags]
+public enum IgnoreStatus
 {
-	[Flags]
-	public enum IgnoreStatus
-	{
-		NotIgnored = 0x0,
+	NotIgnored = 0x0,
 
-		IgnoredUser = 0x1,
+	IgnoredUser = 0x1,
 
-		IgnoredGroup = 0x2,
+	IgnoredGroup = 0x2,
 
-		IgnoredByGroup = 0x4,
+	IgnoredByGroup = 0x4,
 
-		IgnoredPost = 0x8,
+	IgnoredPost = 0x8,
 
-		IgnoredTag = 0x10,
+	IgnoredTag = 0x10,
 
-		IgnoredGlobal = 0x20
-	}
+	IgnoredGlobal = 0x20
 }

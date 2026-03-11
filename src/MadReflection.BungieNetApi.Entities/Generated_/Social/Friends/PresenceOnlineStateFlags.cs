@@ -7,17 +7,14 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+[global::System.Flags]
+public enum PresenceOnlineStateFlags
 {
-	[Flags]
-	public enum PresenceOnlineStateFlags
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Destiny1 = 0x1,
+	Destiny1 = 0x1,
 
-		Destiny2 = 0x2
-	}
+	Destiny2 = 0x2
 }

@@ -7,27 +7,24 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+[global::System.Flags]
+public enum DestinyTalentNodeStepImpactEffects
 {
-	[Flags]
-	public enum DestinyTalentNodeStepImpactEffects
-	{
-		None = 0x0,
+	None = 0x0,
 
-		ArmorPiercing = 0x1,
+	ArmorPiercing = 0x1,
 
-		Ricochet = 0x2,
+	Ricochet = 0x2,
 
-		Flinch = 0x4,
+	Flinch = 0x4,
 
-		CollateralDamage = 0x8,
+	CollateralDamage = 0x8,
 
-		Disorient = 0x10,
+	Disorient = 0x10,
 
-		HighlightTarget = 0x20,
+	HighlightTarget = 0x20,
 
-		All = 0x3F
-	}
+	All = 0x3F
 }

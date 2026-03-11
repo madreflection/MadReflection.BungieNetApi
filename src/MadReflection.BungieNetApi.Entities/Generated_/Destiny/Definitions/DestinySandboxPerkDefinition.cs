@@ -7,37 +7,47 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Perks are modifiers to a character or item that can be applied situationally.
+/// - Perks determine a weapon's damage type.
+/// - Perks put the Mods in Modifiers (they are literally the entity that bestows the Sandbox benefit for whatever fluff text about the modifier in the Socket, Plug or Talent Node)
+/// - Perks are applied for unique alterations of state in Objectives
+/// Anyways, I'm sure you can see why perks are so interesting.
+/// What Perks often don't have is human readable information, so we attempt to reverse engineer that by pulling that data from places that uniquely refer to these perks: namely, Talent Nodes and Plugs. That only gives us a subset of perks that are human readable, but those perks are the ones people generally care about anyways. The others are left as a mystery, their true purpose mostly unknown and undocumented.
+/// </summary>
+public partial class DestinySandboxPerkDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Perks are modifiers to a character or item that can be applied situationally.
-	/// - Perks determine a weapons' damage type.
-	/// - Perks put the Mods in Modifiers (they are literally the entity that bestows the Sandbox benefit for whatever fluff text about the modifier in the Socket, Plug or Talent Node)
-	/// - Perks are applied for unique alterations of state in Objectives
-	/// Anyways, I'm sure you can see why perks are so interesting.
-	/// What Perks often don't have is human readable information, so we attempt to reverse engineer that by pulling that data from places that uniquely refer to these perks: namely, Talent Nodes and Plugs. That only gives us a subset of perks that are human readable, but those perks are the ones people generally care about anyways. The others are left as a mystery, their true purpose mostly unknown and undocumented.
+	/// These display properties are by no means guaranteed to be populated. Usually when it is, it's only because we back-filled them with the displayProperties of some Talent Node or Plug item that happened to be uniquely providing that perk.
 	/// </summary>
-	public partial class DestinySandboxPerkDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("perkIdentifier")]
-		public string PerkIdentifier { get; set; }
+	/// <summary>
+	/// The string identifier for the perk.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("perkIdentifier")]
+	public string PerkIdentifier { get; set; }
 
-		[JsonProperty("isDisplayable")]
-		public bool IsDisplayable { get; set; }
+	/// <summary>
+	/// If true, you can actually show the perk in the UI. Otherwise, it doesn't have useful player-facing information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isDisplayable")]
+	public bool? IsDisplayable { get; set; }
 
-		[JsonProperty("damageType")]
-		public Destiny.DamageType DamageType { get; set; }
+	/// <summary>
+	/// If this perk grants a damage type to a weapon, the damage type will be defined here.
+	/// Unless you have a compelling reason to use this enum value, use the damageTypeHash instead to look up the actual DestinyDamageTypeDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("damageType")]
+	public global::BungieNet.Destiny.DamageType DamageType { get; set; }
 
-		[JsonProperty("damageTypeHash")]
-		public uint? DamageTypeHash { get; set; }
-
-		[JsonProperty("perkGroups")]
-		public Destiny.Definitions.DestinyTalentNodeStepGroups PerkGroups { get; set; }
-	}
+	/// <summary>
+	/// The hash identifier for looking up the DestinyDamageTypeDefinition, if this perk has a damage type.
+	/// This is preferred over using the damageType enumeration value, which has been left purely because it is occasionally convenient.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("damageTypeHash")]
+	public uint? DamageTypeHash { get; set; }
 }

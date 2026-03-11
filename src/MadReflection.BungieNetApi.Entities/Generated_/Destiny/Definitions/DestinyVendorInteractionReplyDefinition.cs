@@ -7,24 +7,29 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// When the interaction is replied to, Reward sites will fire and items potentially selected based on whether the given unlock expression is TRUE.
+/// You can potentially choose one from multiple replies when replying to an interaction: this is how you get either/or rewards from vendors.
+/// </summary>
+public partial class DestinyVendorInteractionReplyDefinition
 {
 	/// <summary>
-	/// When the interaction is replied to, Reward sites will fire and items potentially selected based on whether the given unlock expression is TRUE.
-	/// You can potentially choose one from multiple replies when replying to an interaction: this is how you get either/or rewards from vendors.
+	/// The rewards granted upon responding to the vendor.
 	/// </summary>
-	public partial class DestinyVendorInteractionReplyDefinition
-	{
-		[JsonProperty("itemRewardsSelection")]
-		public Destiny.DestinyVendorInteractionRewardSelection ItemRewardsSelection { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemRewardsSelection")]
+	public global::BungieNet.Destiny.DestinyVendorInteractionRewardSelection ItemRewardsSelection { get; set; }
 
-		[JsonProperty("reply")]
-		public string Reply { get; set; }
+	/// <summary>
+	/// The localized text for the reply.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("reply")]
+	public string Reply { get; set; }
 
-		[JsonProperty("replyType")]
-		public Destiny.DestinyVendorReplyType ReplyType { get; set; }
-	}
+	/// <summary>
+	/// An enum indicating the type of reply being made.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("replyType")]
+	public global::BungieNet.Destiny.DestinyVendorReplyType ReplyType { get; set; }
 }

@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class RewardDisplayProperties
 {
-	public partial class RewardDisplayProperties
-	{
-		[JsonProperty("Name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Name")]
+	public string Name { get; set; }
 
-		[JsonProperty("Description")]
-		public string Description { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("Description")]
+	public string Description { get; set; }
 
-		[JsonProperty("ImagePath")]
-		public string ImagePath { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("ImagePath")]
+	public string ImagePath { get; set; }
 }

@@ -7,29 +7,40 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// This defines a single Step in a progression (which roughly equates to a level. See DestinyProgressionDefinition for caveats).
+/// </summary>
+public partial class DestinyProgressionStepDefinition
 {
 	/// <summary>
-	/// This defines a single Step in a progression (which roughly equates to a level. See DestinyProgressionDefinition for caveats).
+	/// Very rarely, Progressions will have localized text describing the Level of the progression. This will be that localized text, if it exists. Otherwise, the standard appears to be to simply show the level numerically.
 	/// </summary>
-	public partial class DestinyProgressionStepDefinition
-	{
-		[JsonProperty("stepName")]
-		public string StepName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("stepName")]
+	public string StepName { get; set; }
 
-		[JsonProperty("displayEffectType")]
-		public Destiny.DestinyProgressionStepDisplayEffect DisplayEffectType { get; set; }
+	/// <summary>
+	/// This appears to be, when you "level up", whether a visual effect will display and on what entity. See DestinyProgressionStepDisplayEffect for slightly more info.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayEffectType")]
+	public global::BungieNet.Destiny.DestinyProgressionStepDisplayEffect DisplayEffectType { get; set; }
 
-		[JsonProperty("progressTotal")]
-		public int ProgressTotal { get; set; }
+	/// <summary>
+	/// The total amount of progression points/"experience" you will need to initially reach this step. If this is the last step and the progression is repeating indefinitely (DestinyProgressionDefinition.repeatLastStep), this will also be the progress needed to level it up further by repeating this step again.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressTotal")]
+	public int? ProgressTotal { get; set; }
 
-		[JsonProperty("rewardItems")]
-		public Destiny.DestinyItemQuantity[] RewardItems { get; set; }
+	/// <summary>
+	/// A listing of items rewarded as a result of reaching this level.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardItems")]
+	public global::BungieNet.Destiny.DestinyItemQuantity[] RewardItems { get; set; }
 
-		[JsonProperty("icon")]
-		public string Icon { get; set; }
-	}
+	/// <summary>
+	/// If this progression step has a specific icon related to it, this is the icon to show.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("icon")]
+	public string Icon { get; set; }
 }

@@ -7,18 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum GroupMemberCountFilter
 {
-	public enum GroupMemberCountFilter
-	{
-		All = 0,
+	All = 0,
 
-		OneToTen = 1,
+	OneToTen = 1,
 
-		ElevenToOneHundred = 2,
+	ElevenToOneHundred = 2,
 
-		GreaterThanOneHundred = 3
-	}
+	GreaterThanOneHundred = 3
 }

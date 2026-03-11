@@ -1,18 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyInventoryItemDefinition
 {
-	partial class DestinyInventoryItemDefinition
-	{
-		[Undocumented]
-		[JsonProperty("acquireRewardSiteHash")]
-		public uint AcquireRewardSiteHash { get; set; }
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("acquireRewardSiteHash")]
+	public uint AcquireRewardSiteHash { get; set; }
 
-		[Undocumented]
-		[JsonProperty("acquireUnlockHash")]
-		public uint AcquireUnlockHash { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("acquireUnlockHash")]
+	public uint AcquireUnlockHash { get; set; }
 }

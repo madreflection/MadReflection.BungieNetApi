@@ -7,32 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Tokens;
 
-namespace BungieNet.Tokens
+public partial class PartnerOfferSkuHistoryResponse
 {
-	public partial class PartnerOfferSkuHistoryResponse
-	{
-		[JsonProperty("SkuIdentifier")]
-		public string SkuIdentifier { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("SkuIdentifier")]
+	public string SkuIdentifier { get; set; }
 
-		[JsonProperty("LocalizedName")]
-		public string LocalizedName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("LocalizedName")]
+	public string LocalizedName { get; set; }
 
-		[JsonProperty("LocalizedDescription")]
-		public string LocalizedDescription { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("LocalizedDescription")]
+	public string LocalizedDescription { get; set; }
 
-		[JsonProperty("ClaimDate")]
-		public DateTime ClaimDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ClaimDate")]
+	public global::System.DateTime? ClaimDate { get; set; }
 
-		[JsonProperty("AllOffersApplied")]
-		public bool AllOffersApplied { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AllOffersApplied")]
+	public bool? AllOffersApplied { get; set; }
 
-		[JsonProperty("TransactionId")]
-		public string TransactionId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("TransactionId")]
+	public string TransactionId { get; set; }
 
-		[JsonProperty("SkuOffers")]
-		public Tokens.PartnerOfferHistoryResponse[] SkuOffers { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("SkuOffers")]
+	public global::BungieNet.Tokens.PartnerOfferHistoryResponse[] SkuOffers { get; set; }
 }

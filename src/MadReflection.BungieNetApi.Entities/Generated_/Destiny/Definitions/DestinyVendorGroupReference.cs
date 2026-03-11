@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyVendorGroupReference
 {
-	public partial class DestinyVendorGroupReference
-	{
-		[JsonProperty("vendorGroupHash")]
-		public uint VendorGroupHash { get; set; }
-	}
+	/// <summary>
+	/// The DestinyVendorGroupDefinition to which this Vendor can belong.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorGroupHash")]
+	public uint? VendorGroupHash { get; set; }
 }

@@ -1,11 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions.Director;
 
-namespace BungieNet.Destiny.Definitions.Director
+partial	class DestinyActivityGraphDefinition
 {
-	partial	class DestinyActivityGraphDefinition
-	{
-		[Undocumented]
-		[JsonProperty("uiScreen")]
-		public int UIScreen { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("uiScreen")]
+	public int UIScreen { get; set; }
 }

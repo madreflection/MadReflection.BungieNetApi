@@ -1,11 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyItemInventoryBlockDefinition
 {
-	partial class DestinyItemInventoryBlockDefinition
-	{
-		[Undocumented]
-		[JsonProperty("nonTransferrableOriginal")]
-		public bool NonTransferrableOriginal { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("nonTransferrableOriginal")]
+	public bool NonTransferrableOriginal { get; set; }
 }

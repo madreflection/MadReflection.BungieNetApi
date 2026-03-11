@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Artifacts;
 
-namespace BungieNet.Destiny.Definitions.Artifacts
+public partial class DestinyArtifactTierItemDefinition
 {
-	public partial class DestinyArtifactTierItemDefinition
-	{
-		[JsonProperty("itemHash")]
-		public uint ItemHash { get; set; }
-	}
+	/// <summary>
+	/// The identifier of the Plug Item unlocked by activating this item in the Artifact.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemHash")]
+	public uint? ItemHash { get; set; }
 }

@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// The version definition currently just holds a reference to the power cap.
+/// </summary>
+public partial class DestinyItemVersionDefinition
 {
 	/// <summary>
-	/// The version definition currently just holds a reference to the power cap.
+	/// A reference to the power cap for this item version.
 	/// </summary>
-	public partial class DestinyItemVersionDefinition
-	{
-		[JsonProperty("powerCapHash")]
-		public uint PowerCapHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("powerCapHash")]
+	public uint? PowerCapHash { get; set; }
 }

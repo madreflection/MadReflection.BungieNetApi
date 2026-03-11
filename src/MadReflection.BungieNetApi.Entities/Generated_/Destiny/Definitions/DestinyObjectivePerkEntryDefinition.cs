@@ -7,21 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Defines the conditions under which an intrinsic perk is applied while participating in an Objective.
+/// These perks will generally not be benefit-granting perks, but rather a perk that modifies gameplay in some interesting way.
+/// </summary>
+public partial class DestinyObjectivePerkEntryDefinition
 {
 	/// <summary>
-	/// Defines the conditions under which an intrinsic perk is applied while participating in an Objective.
-	/// These perks will generally not be benefit-granting perks, but rather a perk that modifies gameplay in some interesting way.
+	/// The hash identifier of the DestinySandboxPerkDefinition that will be applied to the character.
 	/// </summary>
-	public partial class DestinyObjectivePerkEntryDefinition
-	{
-		[JsonProperty("perkHash")]
-		public uint PerkHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("perkHash")]
+	public uint? PerkHash { get; set; }
 
-		[JsonProperty("style")]
-		public Destiny.DestinyObjectiveGrantStyle Style { get; set; }
-	}
+	/// <summary>
+	/// An enumeration indicating whether it will be applied as long as the Objective is active, when it's completed, or until it's completed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("style")]
+	public global::BungieNet.Destiny.DestinyObjectiveGrantStyle Style { get; set; }
 }

@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+/// <summary>
+/// Defines a single opt-in category: a wide-scoped permission to send emails for the subject related to the opt-in.
+/// </summary>
+public partial class EmailOptInDefinition
 {
 	/// <summary>
-	/// Defines a single opt-in category: a wide-scoped permission to send emails for the subject related to the opt-in.
+	/// The unique identifier for this opt-in category.
 	/// </summary>
-	public partial class EmailOptInDefinition
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("value")]
-		public User.OptInFlags Value { get; set; }
+	/// <summary>
+	/// The flag value for this opt-in category. For historical reasons, this is defined as a flags enum.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("value")]
+	public global::BungieNet.User.OptInFlags Value { get; set; }
 
-		[JsonProperty("setByDefault")]
-		public bool SetByDefault { get; set; }
+	/// <summary>
+	/// If true, this opt-in setting should be set by default in situations where accounts are created without explicit choices about what they're opting into.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("setByDefault")]
+	public bool? SetByDefault { get; set; }
 
-		[JsonProperty("dependentSubscriptions")]
-		public User.EmailSubscriptionDefinition[] DependentSubscriptions { get; set; }
-	}
+	/// <summary>
+	/// Information about the dependent subscriptions for this opt-in.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("dependentSubscriptions")]
+	public global::BungieNet.User.EmailSubscriptionDefinition[] DependentSubscriptions { get; set; }
 }

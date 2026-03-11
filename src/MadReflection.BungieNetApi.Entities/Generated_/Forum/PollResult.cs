@@ -7,26 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public partial class PollResult
 {
-	public partial class PollResult
-	{
-		[JsonProperty("answerText")]
-		public string AnswerText { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("answerText")]
+	public string AnswerText { get; set; }
 
-		[JsonProperty("answerSlot")]
-		public int AnswerSlot { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("answerSlot")]
+	public int? AnswerSlot { get; set; }
 
-		[JsonProperty("lastVoteDate")]
-		public DateTime LastVoteDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastVoteDate")]
+	public global::System.DateTime? LastVoteDate { get; set; }
 
-		[JsonProperty("votes")]
-		public int Votes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("votes")]
+	public int? Votes { get; set; }
 
-		[JsonProperty("requestingUserVoted")]
-		public bool RequestingUserVoted { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("requestingUserVoted")]
+	public bool? RequestingUserVoted { get; set; }
 }

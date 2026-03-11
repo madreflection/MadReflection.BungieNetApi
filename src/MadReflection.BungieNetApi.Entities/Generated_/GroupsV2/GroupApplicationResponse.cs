@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupApplicationResponse
 {
-	public partial class GroupApplicationResponse
-	{
-		[JsonProperty("resolution")]
-		public GroupsV2.GroupApplicationResolveState Resolution { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("resolution")]
+	public global::BungieNet.GroupsV2.GroupApplicationResolveState Resolution { get; set; }
 }

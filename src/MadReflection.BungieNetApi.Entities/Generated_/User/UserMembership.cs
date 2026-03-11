@@ -7,29 +7,40 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+/// <summary>
+/// Very basic info about a user as returned by the Account server.
+/// </summary>
+public partial class UserMembership
 {
 	/// <summary>
-	/// Very basic info about a user as returned by the Account server.
+	/// Type of the membership. Not necessarily the native type.
 	/// </summary>
-	public partial class UserMembership
-	{
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 
-		[JsonProperty("membershipId")]
-		public long MembershipId { get; set; }
+	/// <summary>
+	/// Membership ID as they user is known in the Accounts service
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipId")]
+	public long? MembershipId { get; set; }
 
-		[JsonProperty("displayName")]
-		public string DisplayName { get; set; }
+	/// <summary>
+	/// Display Name the player has chosen for themselves. The display name is optional when the data type is used as input to a platform API.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
+	public string DisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayName")]
-		public string BungieGlobalDisplayName { get; set; }
+	/// <summary>
+	/// The bungie global display name, if set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayName")]
+	public string BungieGlobalDisplayName { get; set; }
 
-		[JsonProperty("bungieGlobalDisplayNameCode")]
-		public short? BungieGlobalDisplayNameCode { get; set; }
-	}
+	/// <summary>
+	/// The bungie global display name code, if set.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieGlobalDisplayNameCode")]
+	public short? BungieGlobalDisplayNameCode { get; set; }
 }

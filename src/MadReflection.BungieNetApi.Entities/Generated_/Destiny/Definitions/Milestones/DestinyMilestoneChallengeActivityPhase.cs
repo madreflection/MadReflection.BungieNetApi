@@ -7,14 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+public partial class DestinyMilestoneChallengeActivityPhase
 {
-	public partial class DestinyMilestoneChallengeActivityPhase
-	{
-		[JsonProperty("phaseHash")]
-		public uint PhaseHash { get; set; }
-	}
+	/// <summary>
+	/// The hash identifier of the activity's phase.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("phaseHash")]
+	public uint? PhaseHash { get; set; }
 }

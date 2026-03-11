@@ -7,23 +7,29 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Provides common properties for destiny definitions.
+/// </summary>
+public partial class DestinyDefinition
 {
 	/// <summary>
-	/// Provides common properties for destiny definitions.
+	/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
+	/// When entities refer to each other in Destiny content, it is this hash that they are referring to.
 	/// </summary>
-	public partial class DestinyDefinition
-	{
-		[JsonProperty("hash")]
-		public uint Hash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("hash")]
+	public uint? Hash { get; set; }
 
-		[JsonProperty("index")]
-		public int Index { get; set; }
+	/// <summary>
+	/// The index of the entity as it was found in the investment tables.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("index")]
+	public int? Index { get; set; }
 
-		[JsonProperty("redacted")]
-		public bool Redacted { get; set; }
-	}
+	/// <summary>
+	/// If this is true, then there is an entity with this identifier/type combination, but BNet is not yet allowed to show it. Sorry!
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("redacted")]
+	public bool? Redacted { get; set; }
 }

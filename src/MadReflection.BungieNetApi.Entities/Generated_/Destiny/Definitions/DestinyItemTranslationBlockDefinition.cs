@@ -7,35 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// This Block defines the rendering data associated with the item, if any.
+/// </summary>
+public partial class DestinyItemTranslationBlockDefinition
 {
-	/// <summary>
-	/// This Block defines the rendering data associated with the item, if any.
-	/// </summary>
-	public partial class DestinyItemTranslationBlockDefinition
-	{
-		[JsonProperty("weaponPatternIdentifier")]
-		public string WeaponPatternIdentifier { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weaponPatternIdentifier")]
+	public string WeaponPatternIdentifier { get; set; }
 
-		[JsonProperty("weaponPatternHash")]
-		public uint WeaponPatternHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("weaponPatternHash")]
+	public uint? WeaponPatternHash { get; set; }
 
-		[JsonProperty("defaultDyes")]
-		public Destiny.DyeReference[] DefaultDyes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("defaultDyes")]
+	public global::BungieNet.Destiny.DyeReference[] DefaultDyes { get; set; }
 
-		[JsonProperty("lockedDyes")]
-		public Destiny.DyeReference[] LockedDyes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lockedDyes")]
+	public global::BungieNet.Destiny.DyeReference[] LockedDyes { get; set; }
 
-		[JsonProperty("customDyes")]
-		public Destiny.DyeReference[] CustomDyes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("customDyes")]
+	public global::BungieNet.Destiny.DyeReference[] CustomDyes { get; set; }
 
-		[JsonProperty("arrangements")]
-		public Destiny.Definitions.DestinyGearArtArrangementReference[] Arrangements { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("arrangements")]
+	public global::BungieNet.Destiny.Definitions.DestinyGearArtArrangementReference[] Arrangements { get; set; }
 
-		[JsonProperty("hasGeometry")]
-		public bool HasGeometry { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("hasGeometry")]
+	public bool? HasGeometry { get; set; }
 }

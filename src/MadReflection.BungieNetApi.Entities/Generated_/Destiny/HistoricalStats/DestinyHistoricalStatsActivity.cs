@@ -7,35 +7,53 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+/// <summary>
+/// Summary information about the activity that was played.
+/// </summary>
+public partial class DestinyHistoricalStatsActivity
 {
 	/// <summary>
-	/// Summary information about the activity that was played.
+	/// The unique hash identifier of the DestinyActivityDefinition that was played. If I had this to do over, it'd be named activityHash. Too late now.
 	/// </summary>
-	public partial class DestinyHistoricalStatsActivity
-	{
-		[JsonProperty("referenceId")]
-		public uint ReferenceId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("referenceId")]
+	public uint? ReferenceId { get; set; }
 
-		[JsonProperty("directorActivityHash")]
-		public uint DirectorActivityHash { get; set; }
+	/// <summary>
+	/// The unique hash identifier of the DestinyActivityDefinition that was played.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("directorActivityHash")]
+	public uint? DirectorActivityHash { get; set; }
 
-		[JsonProperty("instanceId")]
-		public long InstanceId { get; set; }
+	/// <summary>
+	/// The unique identifier for this *specific* match that was played.
+	/// This value can be used to get additional data about this activity such as who else was playing via the GetPostGameCarnageReport endpoint.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("instanceId")]
+	public long? InstanceId { get; set; }
 
-		[JsonProperty("mode")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType Mode { get; set; }
+	/// <summary>
+	/// Indicates the most specific game mode of the activity that we could find.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("mode")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType Mode { get; set; }
 
-		[JsonProperty("modes")]
-		public Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] Modes { get; set; }
+	/// <summary>
+	/// The list of all Activity Modes to which this activity applies, including aggregates. This will let you see, for example, whether the activity was both Clash and part of the Trials of the Nine event.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("modes")]
+	public global::BungieNet.Destiny.HistoricalStats.Definitions.DestinyActivityModeType[] Modes { get; set; }
 
-		[JsonProperty("isPrivate")]
-		public bool IsPrivate { get; set; }
+	/// <summary>
+	/// Whether or not the match was a private match.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
+	public bool? IsPrivate { get; set; }
 
-		[JsonProperty("membershipType")]
-		public BungieMembershipType MembershipType { get; set; }
-	}
+	/// <summary>
+	/// The Membership Type indicating the platform on which this match was played.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("membershipType")]
+	public global::BungieNet.BungieMembershipType MembershipType { get; set; }
 }

@@ -7,14 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Social.Friends;
 
-namespace BungieNet.Social.Friends
+public enum PresenceStatus
 {
-	public enum PresenceStatus
-	{
-		OfflineOrUnknown = 0,
+	OfflineOrUnknown = 0,
 
-		Online = 1
-	}
+	Online = 1
 }

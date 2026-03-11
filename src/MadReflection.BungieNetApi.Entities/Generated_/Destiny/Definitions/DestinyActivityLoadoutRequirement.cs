@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyActivityLoadoutRequirement
 {
-	public partial class DestinyActivityLoadoutRequirement
-	{
-		[JsonProperty("equipmentSlotHash")]
-		public uint EquipmentSlotHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("equipmentSlotHash")]
+	public uint? EquipmentSlotHash { get; set; }
 
-		[JsonProperty("allowedEquippedItemHashes")]
-		public uint[] AllowedEquippedItemHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowedEquippedItemHashes")]
+	public uint[] AllowedEquippedItemHashes { get; set; }
 
-		[JsonProperty("allowedWeaponSubTypes")]
-		public Destiny.DestinyItemSubType[] AllowedWeaponSubTypes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("allowedWeaponSubTypes")]
+	public global::BungieNet.Destiny.DestinyItemSubType[] AllowedWeaponSubTypes { get; set; }
 }

@@ -1,11 +1,9 @@
 ﻿using BungieNet.Destiny.Definitions.Common;
-using Newtonsoft.Json;
 
-namespace BungieNet.Destiny.Definitions
+namespace BungieNet.Destiny.Definitions;
+
+public class DestinyEnemyRaceDefinition : DestinyDefinition
 {
-	public class DestinyEnemyRaceDefinition : DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public required DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 }

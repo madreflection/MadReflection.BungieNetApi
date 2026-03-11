@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.User;
 
-namespace BungieNet.User
+/// <summary>
+/// Represents a data-driven view for Email settings. Web/Mobile UI can use this data to show new EMail settings consistently without further manual work.
+/// </summary>
+public partial class EmailViewDefinition
 {
 	/// <summary>
-	/// Represents a data-driven view for Email settings. Web/Mobile UI can use this data to show new EMail settings consistently without further manual work.
+	/// The identifier for this view.
 	/// </summary>
-	public partial class EmailViewDefinition
-	{
-		[JsonProperty("name")]
-		public string Name { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("name")]
+	public string Name { get; set; }
 
-		[JsonProperty("viewSettings")]
-		public User.EmailViewDefinitionSetting[] ViewSettings { get; set; }
-	}
+	/// <summary>
+	/// The ordered list of settings to show in this view.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("viewSettings")]
+	public global::BungieNet.User.EmailViewDefinitionSetting[] ViewSettings { get; set; }
 }

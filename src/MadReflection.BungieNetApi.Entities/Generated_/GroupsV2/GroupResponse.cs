@@ -7,38 +7,43 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupResponse
 {
-	public partial class GroupResponse
-	{
-		[JsonProperty("detail")]
-		public GroupsV2.GroupV2 Detail { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("detail")]
+	public global::BungieNet.GroupsV2.GroupV2 Detail { get; set; }
 
-		[JsonProperty("founder")]
-		public GroupsV2.GroupMember Founder { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("founder")]
+	public global::BungieNet.GroupsV2.GroupMember Founder { get; set; }
 
-		[JsonProperty("alliedIds")]
-		public long[] AlliedIds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("alliedIds")]
+	public long[] AlliedIds { get; set; }
 
-		[JsonProperty("parentGroup")]
-		public GroupsV2.GroupV2 ParentGroup { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentGroup")]
+	public global::BungieNet.GroupsV2.GroupV2 ParentGroup { get; set; }
 
-		[JsonProperty("allianceStatus")]
-		public GroupsV2.GroupAllianceStatus AllianceStatus { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("allianceStatus")]
+	public global::BungieNet.GroupsV2.GroupAllianceStatus AllianceStatus { get; set; }
 
-		[JsonProperty("groupJoinInviteCount")]
-		public int GroupJoinInviteCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupJoinInviteCount")]
+	public int? GroupJoinInviteCount { get; set; }
 
-		[JsonProperty("currentUserMembershipsInactiveForDestiny")]
-		public bool CurrentUserMembershipsInactiveForDestiny { get; set; }
+	/// <summary>
+	/// A convenience property that indicates if every membership you (the current user) have that is a part of this group are part of an account that is considered inactive - for example, overridden accounts in Cross Save.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentUserMembershipsInactiveForDestiny")]
+	public bool? CurrentUserMembershipsInactiveForDestiny { get; set; }
 
-		[JsonProperty("currentUserMemberMap")]
-		public System.Collections.Generic.Dictionary<BungieMembershipType, GroupsV2.GroupMember> CurrentUserMemberMap { get; set; }
+	/// <summary>
+	/// This property will be populated if the authenticated user is a member of the group. Note that because of account linking, a user can sometimes be part of a clan more than once. As such, this returns the highest member type available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentUserMemberMap")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.GroupsV2.GroupMember> CurrentUserMemberMap { get; set; }
 
-		[JsonProperty("currentUserPotentialMemberMap")]
-		public System.Collections.Generic.Dictionary<BungieMembershipType, GroupsV2.GroupPotentialMember> CurrentUserPotentialMemberMap { get; set; }
-	}
+	/// <summary>
+	/// This property will be populated if the authenticated user is an applicant or has an outstanding invitation to join. Note that because of account linking, a user can sometimes be part of a clan more than once.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("currentUserPotentialMemberMap")]
+	public global::System.Collections.Generic.Dictionary<string, global::BungieNet.GroupsV2.GroupPotentialMember> CurrentUserPotentialMemberMap { get; set; }
 }

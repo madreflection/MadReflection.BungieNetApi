@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Ignores;
 
-namespace BungieNet.Ignores
+public partial class IgnoreResponse
 {
-	public partial class IgnoreResponse
-	{
-		[JsonProperty("isIgnored")]
-		public bool IsIgnored { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isIgnored")]
+	public bool? IsIgnored { get; set; }
 
-		[JsonProperty("ignoreFlags")]
-		public Ignores.IgnoreStatus IgnoreFlags { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("ignoreFlags")]
+	public global::BungieNet.Ignores.IgnoreStatus IgnoreFlags { get; set; }
 }

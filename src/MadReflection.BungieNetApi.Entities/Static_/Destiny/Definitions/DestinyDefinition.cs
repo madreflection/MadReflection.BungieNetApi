@@ -1,11 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyDefinition
 {
-	partial class DestinyDefinition
-	{
-		[Undocumented]
-		[JsonProperty("blacklisted")]
-		public bool Blacklisted { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("blacklisted")]
+	public bool Blacklisted { get; set; }
 }

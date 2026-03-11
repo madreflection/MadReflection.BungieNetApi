@@ -7,21 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// A "Location" is a sort of shortcut for referring to a specific combination of Activity, Destination, Place, and even Bubble or NavPoint within a space.
+/// Most of this data isn't intrinsically useful to us, but Objectives refer to locations, and through that we can at least infer the Activity, Destination, and Place being referred to by the Objective.
+/// </summary>
+public partial class DestinyLocationDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// A "Location" is a sort of shortcut for referring to a specific combination of Activity, Destination, Place, and even Bubble or NavPoint within a space.
-	/// Most of this data isn't intrinsically useful to us, but Objectives refer to locations, and through that we can at least infer the Activity, Destination, and Place being referred to by the Objective.
+	/// If the location has a Vendor on it, this is the hash identifier for that Vendor. Look them up with DestinyVendorDefinition.
 	/// </summary>
-	public partial class DestinyLocationDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("vendorHash")]
-		public uint VendorHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorHash")]
+	public uint? VendorHash { get; set; }
 
-		[JsonProperty("locationReleases")]
-		public Destiny.Definitions.DestinyLocationReleaseDefinition[] LocationReleases { get; set; }
-	}
+	/// <summary>
+	/// A Location may refer to different specific spots in the world based on the world's current state. This is a list of those potential spots, and the data we can use at runtime to determine which one of the spots is the currently valid one.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("locationReleases")]
+	public global::BungieNet.Destiny.Definitions.DestinyLocationReleaseDefinition[] LocationReleases { get; set; }
 }

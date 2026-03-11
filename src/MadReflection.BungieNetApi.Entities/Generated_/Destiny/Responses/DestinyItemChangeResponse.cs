@@ -7,20 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Responses;
 
-namespace BungieNet.Destiny.Responses
+public partial class DestinyItemChangeResponse
 {
-	public partial class DestinyItemChangeResponse
-	{
-		[JsonProperty("item")]
-		public Destiny.Responses.DestinyItemResponse Item { get; set; }
+	/// <summary>
+	/// The response object for retrieving an individual instanced item. None of these components are relevant for an item that doesn't have an "itemInstanceId": for those, get your information from the DestinyInventoryDefinition.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("item")]
+	public global::BungieNet.Destiny.Responses.DestinyItemResponse Item { get; set; }
 
-		[JsonProperty("addedInventoryItems")]
-		public Destiny.Entities.Items.DestinyItemComponent[] AddedInventoryItems { get; set; }
+	/// <summary>
+	/// Items that appeared in the inventory possibly as a result of an action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("addedInventoryItems")]
+	public global::BungieNet.Destiny.Entities.Items.DestinyItemComponent[] AddedInventoryItems { get; set; }
 
-		[JsonProperty("removedInventoryItems")]
-		public Destiny.Entities.Items.DestinyItemComponent[] RemovedInventoryItems { get; set; }
-	}
+	/// <summary>
+	/// Items that disappeared from the inventory possibly as a result of an action.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("removedInventoryItems")]
+	public global::BungieNet.Destiny.Entities.Items.DestinyItemComponent[] RemovedInventoryItems { get; set; }
 }

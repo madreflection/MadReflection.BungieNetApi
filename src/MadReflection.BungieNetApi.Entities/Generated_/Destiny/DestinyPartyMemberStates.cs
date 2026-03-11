@@ -7,37 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+[global::System.Flags]
+public enum DestinyPartyMemberStates
 {
+	None = 0x0,
+
 	/// <summary>
-	/// A flags enumeration that represents a Fireteam Member's status.
+	/// This one's pretty obvious - they're on your Fireteam.
 	/// </summary>
-	[Flags]
-	public enum DestinyPartyMemberStates
-	{
-		None = 0x0,
+	FireteamMember = 0x1,
 
-		/// <summary>
-		/// This one's pretty obvious - they're on your Fireteam.
-		/// </summary>
-		FireteamMember = 0x1,
+	/// <summary>
+	/// I don't know what it means to be in a 'Posse', but apparently this is it.
+	/// </summary>
+	PosseMember = 0x2,
 
-		/// <summary>
-		/// I don't know what it means to be in a 'Posse', but apparently this is it.
-		/// </summary>
-		PosseMember = 0x2,
+	/// <summary>
+	/// Nor do I understand the difference between them being in a 'Group' vs. a 'Fireteam'.
+	/// I'll update these docs once I get more info. If I get more info. If you're reading this, I never got more info. You're on your own, kid.
+	/// </summary>
+	GroupMember = 0x4,
 
-		/// <summary>
-		/// Nor do I understand the difference between them being in a 'Group' vs. a 'Fireteam'.
-		/// I'll update these docs once I get more info. If I get more info. If you're reading this, I never got more info. You're on your own, kid.
-		/// </summary>
-		GroupMember = 0x4,
-
-		/// <summary>
-		/// This person is the party leader.
-		/// </summary>
-		PartyLeader = 0x8
-	}
+	/// <summary>
+	/// This person is the party leader.
+	/// </summary>
+	PartyLeader = 0x8
 }

@@ -7,23 +7,20 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+[global::System.Flags]
+public enum DestinyTalentNodeStepDamageTypes
 {
-	[Flags]
-	public enum DestinyTalentNodeStepDamageTypes
-	{
-		None = 0x0,
+	None = 0x0,
 
-		Kinetic = 0x1,
+	Kinetic = 0x1,
 
-		Arc = 0x2,
+	Arc = 0x2,
 
-		Solar = 0x4,
+	Solar = 0x4,
 
-		Void = 0x8,
+	Void = 0x8,
 
-		All = 0xF
-	}
+	All = 0xF
 }

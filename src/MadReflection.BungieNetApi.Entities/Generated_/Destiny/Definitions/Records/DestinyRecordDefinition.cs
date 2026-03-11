@@ -7,68 +7,95 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Records;
 
-namespace BungieNet.Destiny.Definitions.Records
+public partial class DestinyRecordDefinition : Destiny.Definitions.DestinyDefinition
 {
-	public partial class DestinyRecordDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("scope")]
-		public Destiny.DestinyScope Scope { get; set; }
+	/// <summary>
+	/// Indicates whether this Record's state is determined on a per-character or on an account-wide basis.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("scope")]
+	public global::BungieNet.Destiny.DestinyScope Scope { get; set; }
 
-		[JsonProperty("presentationInfo")]
-		public Destiny.Definitions.Presentation.DestinyPresentationChildBlock PresentationInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationInfo")]
+	public global::BungieNet.Destiny.Definitions.Presentation.DestinyPresentationChildBlock PresentationInfo { get; set; }
 
-		[JsonProperty("loreHash")]
-		public uint? LoreHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("loreHash")]
+	public uint? LoreHash { get; set; }
 
-		[JsonProperty("objectiveHashes")]
-		public uint[] ObjectiveHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveHashes")]
+	public uint[] ObjectiveHashes { get; set; }
 
-		[JsonProperty("recordValueStyle")]
-		public Destiny.DestinyRecordValueStyle RecordValueStyle { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("recordValueStyle")]
+	public global::BungieNet.Destiny.DestinyRecordValueStyle RecordValueStyle { get; set; }
 
-		[JsonProperty("forTitleGilding")]
-		public bool ForTitleGilding { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("forTitleGilding")]
+	public bool? ForTitleGilding { get; set; }
 
-		[JsonProperty("shouldShowLargeIcons")]
-		public bool ShouldShowLargeIcons { get; set; }
+	/// <summary>
+	/// A hint to show a large icon for a reward
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("shouldShowLargeIcons")]
+	public bool? ShouldShowLargeIcons { get; set; }
 
-		[JsonProperty("titleInfo")]
-		public Destiny.Definitions.Records.DestinyRecordTitleBlock TitleInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("titleInfo")]
+	public global::BungieNet.Destiny.Definitions.Records.DestinyRecordTitleBlock TitleInfo { get; set; }
 
-		[JsonProperty("completionInfo")]
-		public Destiny.Definitions.Records.DestinyRecordCompletionBlock CompletionInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("completionInfo")]
+	public global::BungieNet.Destiny.Definitions.Records.DestinyRecordCompletionBlock CompletionInfo { get; set; }
 
-		[JsonProperty("stateInfo")]
-		public Destiny.Definitions.Records.SchemaRecordStateBlock StateInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("stateInfo")]
+	public global::BungieNet.Destiny.Definitions.Records.SchemaRecordStateBlock StateInfo { get; set; }
 
-		[JsonProperty("requirements")]
-		public Destiny.Definitions.Presentation.DestinyPresentationNodeRequirementsBlock Requirements { get; set; }
+	/// <summary>
+	/// Presentation nodes can be restricted by various requirements. This defines the rules of those requirements, and the message(s) to be shown if these requirements aren't met.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requirements")]
+	public global::BungieNet.Destiny.Definitions.Presentation.DestinyPresentationNodeRequirementsBlock Requirements { get; set; }
 
-		[JsonProperty("expirationInfo")]
-		public Destiny.Definitions.Records.DestinyRecordExpirationBlock ExpirationInfo { get; set; }
+	/// <summary>
+	/// If this record has an expiration after which it cannot be earned, this is some information about that expiration.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("expirationInfo")]
+	public global::BungieNet.Destiny.Definitions.Records.DestinyRecordExpirationBlock ExpirationInfo { get; set; }
 
-		[JsonProperty("intervalInfo")]
-		public Destiny.Definitions.Records.DestinyRecordIntervalBlock IntervalInfo { get; set; }
+	/// <summary>
+	/// Some records have multiple 'interval' objectives, and the record may be claimed at each completed interval
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("intervalInfo")]
+	public global::BungieNet.Destiny.Definitions.Records.DestinyRecordIntervalBlock IntervalInfo { get; set; }
 
-		[JsonProperty("rewardItems")]
-		public Destiny.DestinyItemQuantity[] RewardItems { get; set; }
+	/// <summary>
+	/// If there is any publicly available information about rewards earned for achieving this record, this is the list of those items.
+	///  However, note that some records intentionally have "hidden" rewards. These will not be returned in this list.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardItems")]
+	public global::BungieNet.Destiny.DestinyItemQuantity[] RewardItems { get; set; }
 
-		[JsonProperty("presentationNodeType")]
-		public Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
+	/// <summary>
+	/// A display name for the type of record this is (Triumphs, Lore, Medals, Seasonal Challenge, etc.).
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("recordTypeName")]
+	public string RecordTypeName { get; set; }
 
-		[JsonProperty("traitIds")]
-		public string[] TraitIds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("presentationNodeType")]
+	public global::BungieNet.Destiny.DestinyPresentationNodeType PresentationNodeType { get; set; }
 
-		[JsonProperty("traitHashes")]
-		public uint[] TraitHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitIds")]
+	public string[] TraitIds { get; set; }
 
-		[JsonProperty("parentNodeHashes")]
-		public uint[] ParentNodeHashes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("traitHashes")]
+	public uint[] TraitHashes { get; set; }
+
+	/// <summary>
+	/// A quick reference to presentation nodes that have this node as a child. Presentation nodes can be parented under multiple parents.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("parentNodeHashes")]
+	public uint[] ParentNodeHashes { get; set; }
 }

@@ -7,44 +7,64 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.HistoricalStats;
 
-namespace BungieNet.Destiny.HistoricalStats
+public partial class DestinyPlayer
 {
-	public partial class DestinyPlayer
-	{
-		[JsonProperty("destinyUserInfo")]
-		public User.UserInfoCard DestinyUserInfo { get; set; }
+	/// <summary>
+	/// Details about the player as they are known in game (platform display name, Destiny emblem)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyUserInfo")]
+	public global::BungieNet.User.UserInfoCard DestinyUserInfo { get; set; }
 
-		[JsonProperty("characterClass")]
-		public string CharacterClass { get; set; }
+	/// <summary>
+	/// Class of the character if applicable and available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterClass")]
+	public string CharacterClass { get; set; }
 
-		[JsonProperty("classHash")]
-		public uint ClassHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("classHash")]
+	public uint? ClassHash { get; set; }
 
-		[JsonProperty("raceHash")]
-		public uint RaceHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("raceHash")]
+	public uint? RaceHash { get; set; }
 
-		[JsonProperty("genderHash")]
-		public uint GenderHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderHash")]
+	public uint? GenderHash { get; set; }
 
-		[JsonProperty("characterLevel")]
-		public int CharacterLevel { get; set; }
+	/// <summary>
+	/// Level of the character if available. Zero if it is not available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("characterLevel")]
+	public int? CharacterLevel { get; set; }
 
-		[JsonProperty("lightLevel")]
-		public int LightLevel { get; set; }
+	/// <summary>
+	/// Light Level of the character if available. Zero if it is not available.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("lightLevel")]
+	public int? LightLevel { get; set; }
 
-		[JsonProperty("bungieNetUserInfo")]
-		public User.UserInfoCard BungieNetUserInfo { get; set; }
+	/// <summary>
+	/// Details about the player as they are known on BungieNet. This will be undefined if the player has marked their credential private, or does not have a BungieNet account.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetUserInfo")]
+	public global::BungieNet.User.UserInfoCard BungieNetUserInfo { get; set; }
 
-		[JsonProperty("clanName")]
-		public string ClanName { get; set; }
+	/// <summary>
+	/// Current clan name for the player. This value may be null or an empty string if the user does not have a clan.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanName")]
+	public string ClanName { get; set; }
 
-		[JsonProperty("clanTag")]
-		public string ClanTag { get; set; }
+	/// <summary>
+	/// Current clan tag for the player. This value may be null or an empty string if the user does not have a clan.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanTag")]
+	public string ClanTag { get; set; }
 
-		[JsonProperty("emblemHash")]
-		public uint EmblemHash { get; set; }
-	}
+	/// <summary>
+	/// If we know the emblem's hash, this can be used to look up the player's emblem at the time of a match when receiving PGCR data, or otherwise their currently equipped emblem (if we are able to obtain it).
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("emblemHash")]
+	public uint? EmblemHash { get; set; }
 }

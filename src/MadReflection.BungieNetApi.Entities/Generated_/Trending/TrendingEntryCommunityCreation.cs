@@ -7,32 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingEntryCommunityCreation
 {
-	public partial class TrendingEntryCommunityCreation
-	{
-		[JsonProperty("media")]
-		public string Media { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("media")]
+	public string Media { get; set; }
 
-		[JsonProperty("title")]
-		public string Title { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("title")]
+	public string Title { get; set; }
 
-		[JsonProperty("author")]
-		public string Author { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("author")]
+	public string Author { get; set; }
 
-		[JsonProperty("authorMembershipId")]
-		public long AuthorMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("authorMembershipId")]
+	public long? AuthorMembershipId { get; set; }
 
-		[JsonProperty("postId")]
-		public long PostId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("postId")]
+	public long? PostId { get; set; }
 
-		[JsonProperty("body")]
-		public string Body { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("body")]
+	public string Body { get; set; }
 
-		[JsonProperty("upvotes")]
-		public int Upvotes { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("upvotes")]
+	public int? Upvotes { get; set; }
 }

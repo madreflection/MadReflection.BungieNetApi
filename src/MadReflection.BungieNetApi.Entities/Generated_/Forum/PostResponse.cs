@@ -7,53 +7,49 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public partial class PostResponse
 {
-	public partial class PostResponse
-	{
-		[JsonProperty("lastReplyTimestamp")]
-		public DateTime LastReplyTimestamp { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("lastReplyTimestamp")]
+	public global::System.DateTime? LastReplyTimestamp { get; set; }
 
-		[JsonProperty("IsPinned")]
-		public bool IsPinned { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("IsPinned")]
+	public bool? IsPinned { get; set; }
 
-		[JsonProperty("urlMediaType")]
-		public Forum.ForumMediaType UrlMediaType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("urlMediaType")]
+	public global::BungieNet.Forum.ForumMediaType UrlMediaType { get; set; }
 
-		[JsonProperty("thumbnail")]
-		public string Thumbnail { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("thumbnail")]
+	public string Thumbnail { get; set; }
 
-		[JsonProperty("popularity")]
-		public Forum.ForumPostPopularity Popularity { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("popularity")]
+	public global::BungieNet.Forum.ForumPostPopularity Popularity { get; set; }
 
-		[JsonProperty("isActive")]
-		public bool IsActive { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isActive")]
+	public bool? IsActive { get; set; }
 
-		[JsonProperty("isAnnouncement")]
-		public bool IsAnnouncement { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("isAnnouncement")]
+	public bool? IsAnnouncement { get; set; }
 
-		[JsonProperty("userRating")]
-		public int UserRating { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userRating")]
+	public int? UserRating { get; set; }
 
-		[JsonProperty("userHasRated")]
-		public bool UserHasRated { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userHasRated")]
+	public bool? UserHasRated { get; set; }
 
-		[JsonProperty("userHasMutedPost")]
-		public bool UserHasMutedPost { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("userHasMutedPost")]
+	public bool? UserHasMutedPost { get; set; }
 
-		[JsonProperty("latestReplyPostId")]
-		public long LatestReplyPostId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("latestReplyPostId")]
+	public long? LatestReplyPostId { get; set; }
 
-		[JsonProperty("latestReplyAuthorId")]
-		public long LatestReplyAuthorId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("latestReplyAuthorId")]
+	public long? LatestReplyAuthorId { get; set; }
 
-		[JsonProperty("ignoreStatus")]
-		public Ignores.IgnoreResponse IgnoreStatus { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("ignoreStatus")]
+	public global::BungieNet.Ignores.IgnoreResponse IgnoreStatus { get; set; }
 
-		[JsonProperty("locale")]
-		public string Locale { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("locale")]
+	public string Locale { get; set; }
 }

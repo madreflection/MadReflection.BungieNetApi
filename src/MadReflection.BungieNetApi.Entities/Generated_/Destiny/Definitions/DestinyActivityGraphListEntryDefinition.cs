@@ -7,18 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Destinations and Activities may have default Activity Graphs that should be shown when you bring up the Director and are playing in either.
+/// This contract defines the graph referred to and the gating for when it is relevant.
+/// </summary>
+public partial class DestinyActivityGraphListEntryDefinition
 {
 	/// <summary>
-	/// Destinations and Activities may have default Activity Graphs that should be shown when you bring up the Director and are playing in either.
-	/// This contract defines the graph referred to and the gating for when it is relevant.
+	/// The hash identifier of the DestinyActivityGraphDefinition that should be shown when opening the director.
 	/// </summary>
-	public partial class DestinyActivityGraphListEntryDefinition
-	{
-		[JsonProperty("activityGraphHash")]
-		public uint ActivityGraphHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphHash")]
+	public uint? ActivityGraphHash { get; set; }
 }

@@ -7,21 +7,20 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Milestones;
 
-namespace BungieNet.Destiny.Definitions.Milestones
+/// <summary>
+/// The definition for information related to a key/value pair that is relevant for a particular Milestone or component within the Milestone. 
+/// This lets us more flexibly pass up information that's useful to someone, even if it's not necessarily us.
+/// </summary>
+public partial class DestinyMilestoneValueDefinition
 {
-	/// <summary>
-	/// The definition for information related to a key/value pair that is relevant for a particular Milestone or component within the Milestone. 
-	/// This lets us more flexibly pass up information that's useful to someone, even if it's not necessarily us.
-	/// </summary>
-	public partial class DestinyMilestoneValueDefinition
-	{
-		[JsonProperty("key")]
-		public string Key { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("key")]
+	public string Key { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
-	}
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 }

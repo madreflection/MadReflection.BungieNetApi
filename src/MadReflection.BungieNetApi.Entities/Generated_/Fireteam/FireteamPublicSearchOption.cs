@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Fireteam;
 
-namespace BungieNet.Fireteam
+public enum FireteamPublicSearchOption : byte
 {
-	public enum FireteamPublicSearchOption : byte
-	{
-		PublicAndPrivate = 0,
+	PublicAndPrivate = 0,
 
-		PublicOnly = 1,
+	PublicOnly = 1,
 
-		PrivateOnly = 2
-	}
+	PrivateOnly = 2
 }

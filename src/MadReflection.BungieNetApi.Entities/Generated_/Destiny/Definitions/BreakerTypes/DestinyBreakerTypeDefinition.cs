@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.BreakerTypes;
 
-namespace BungieNet.Destiny.Definitions.BreakerTypes
+public partial class DestinyBreakerTypeDefinition : Destiny.Definitions.DestinyDefinition
 {
-	public partial class DestinyBreakerTypeDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("enumValue")]
-		public Destiny.DestinyBreakerType EnumValue { get; set; }
-	}
+	/// <summary>
+	/// We have an enumeration for Breaker types for quick reference. This is the current definition's breaker type enum value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("enumValue")]
+	public global::BungieNet.Destiny.DestinyBreakerType EnumValue { get; set; }
 }

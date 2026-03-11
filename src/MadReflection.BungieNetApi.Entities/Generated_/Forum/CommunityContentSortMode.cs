@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum CommunityContentSortMode : byte
 {
-	public enum CommunityContentSortMode : byte
-	{
-		Trending = 0,
+	Trending = 0,
 
-		Latest = 1,
+	Latest = 1,
 
-		HighestRated = 2
-	}
+	HighestRated = 2
 }

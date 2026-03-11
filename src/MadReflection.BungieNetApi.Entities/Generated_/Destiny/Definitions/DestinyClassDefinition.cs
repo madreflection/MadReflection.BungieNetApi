@@ -7,29 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Defines a Character Class in Destiny 2. These are types of characters you can play, like Titan, Warlock, and Hunter.
+/// </summary>
+public partial class DestinyClassDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// Defines a Character Class in Destiny 2. These are types of characters you can play, like Titan, Warlock, and Hunter.
+	/// In Destiny 1, we added a convenience Enumeration for referring to classes. We've kept it, though mostly for posterity. This is the enum value for this definition's class.
 	/// </summary>
-	public partial class DestinyClassDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("classType")]
-		public Destiny.DestinyClass ClassType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("classType")]
+	public global::BungieNet.Destiny.DestinyClass ClassType { get; set; }
 
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	/// <summary>
+	/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("genderedClassNames")]
-		public System.Collections.Generic.Dictionary<Destiny.DestinyGender, string> GenderedClassNames { get; set; }
+	/// <summary>
+	/// A localized string referring to the singular form of the Class's name when referred to in gendered form. Keyed by the DestinyGender.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderedClassNames")]
+	public global::System.Collections.Generic.Dictionary<string, string> GenderedClassNames { get; set; }
 
-		[JsonProperty("genderedClassNamesByGenderHash")]
-		public System.Collections.Generic.Dictionary<uint, string> GenderedClassNamesByGenderHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("genderedClassNamesByGenderHash")]
+	public global::System.Collections.Generic.Dictionary<uint, string> GenderedClassNamesByGenderHash { get; set; }
 
-		[JsonProperty("mentorVendorHash")]
-		public uint? MentorVendorHash { get; set; }
-	}
+	/// <summary>
+	/// Mentors don't really mean anything anymore. Don't expect this to be populated.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("mentorVendorHash")]
+	public uint? MentorVendorHash { get; set; }
 }

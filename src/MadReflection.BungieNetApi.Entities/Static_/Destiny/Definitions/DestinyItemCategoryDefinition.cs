@@ -1,11 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+partial class DestinyItemCategoryDefinition
 {
-	partial class DestinyItemCategoryDefinition
-	{
-		[Undocumented]
-		[JsonProperty("isPlug")]
-		public bool IsPlug { get; set; }
-	}
+	[Undocumented]
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPlug")]
+	public bool IsPlug { get; set; }
 }

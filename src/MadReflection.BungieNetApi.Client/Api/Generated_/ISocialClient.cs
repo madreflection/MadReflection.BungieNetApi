@@ -7,123 +7,133 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface ISocialClient
 {
-	public interface ISocialClient
+	global::System.Threading.Tasks.Task<global::BungieNet.Social.Friends.BungieFriendListResponse> GetFriendList(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Social.Friends.BungieFriendRequestListResponse> GetFriendRequestList(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> IssueFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> AcceptFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> DeclineFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> RemoveFriend(string membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> RemoveFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Social.Friends.PlatformFriendResponse> GetPlatformFriendList(global::BungieNet.Social.Friends.PlatformFriendType friendPlatform, string page, global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.ISocialClient Social { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.ISocialClient
+{
+	public global::BungieNet.Api.ISocialClient Social => this;
+
+
+	async global::System.Threading.Tasks.Task<global::BungieNet.Social.Friends.BungieFriendListResponse> global::BungieNet.Api.ISocialClient.GetFriendList(global::System.Threading.CancellationToken cancellationToken)
 	{
-		Social.Friends.BungieFriendListResponse GetFriendList();
-		Task<Social.Friends.BungieFriendListResponse> GetFriendListAsync();
-
-		Social.Friends.BungieFriendRequestListResponse GetFriendRequestList();
-		Task<Social.Friends.BungieFriendRequestListResponse> GetFriendRequestListAsync();
-
-		bool IssueFriendRequest(string membershipId);
-		Task<bool> IssueFriendRequestAsync(string membershipId);
-
-		bool AcceptFriendRequest(string membershipId);
-		Task<bool> AcceptFriendRequestAsync(string membershipId);
-
-		bool DeclineFriendRequest(string membershipId);
-		Task<bool> DeclineFriendRequestAsync(string membershipId);
-
-		bool RemoveFriend(string membershipId);
-		Task<bool> RemoveFriendAsync(string membershipId);
-
-		bool RemoveFriendRequest(string membershipId);
-		Task<bool> RemoveFriendRequestAsync(string membershipId);
-
-		Social.Friends.PlatformFriendResponse GetPlatformFriendList(Social.Friends.PlatformFriendType friendPlatform, string page);
-		Task<Social.Friends.PlatformFriendResponse> GetPlatformFriendListAsync(Social.Friends.PlatformFriendType friendPlatform, string page);
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/Friends/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Social.Friends.BungieFriendListResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<global::BungieNet.Social.Friends.BungieFriendRequestListResponse> global::BungieNet.Api.ISocialClient.GetFriendRequestList(global::System.Threading.CancellationToken cancellationToken)
 	{
-		ISocialClient Social { get; }
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/Friends/Requests/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Social.Friends.BungieFriendRequestListResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : ISocialClient
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ISocialClient.IssueFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public ISocialClient Social => this;
+		if (membershipId is null)
+			throw new global::System.ArgumentNullException(nameof(membershipId));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/Friends/Add/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ISocialClient.AcceptFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (membershipId is null)
+			throw new global::System.ArgumentNullException(nameof(membershipId));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/Friends/Requests/Accept/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Social.Friends.BungieFriendListResponse ISocialClient.GetFriendList() => Social.GetFriendListAsync().GetAwaiter().GetResult();
-		Task<Social.Friends.BungieFriendListResponse> ISocialClient.GetFriendListAsync()
-		{
-			string[] pathSegments = new string[] { "Social", "Friends" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Social.Friends.BungieFriendListResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ISocialClient.DeclineFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (membershipId is null)
+			throw new global::System.ArgumentNullException(nameof(membershipId));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/Friends/Requests/Decline/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Social.Friends.BungieFriendRequestListResponse ISocialClient.GetFriendRequestList() => Social.GetFriendRequestListAsync().GetAwaiter().GetResult();
-		Task<Social.Friends.BungieFriendRequestListResponse> ISocialClient.GetFriendRequestListAsync()
-		{
-			string[] pathSegments = new string[] { "Social", "Friends", "Requests" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Social.Friends.BungieFriendRequestListResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ISocialClient.RemoveFriend(string membershipId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (membershipId is null)
+			throw new global::System.ArgumentNullException(nameof(membershipId));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/Friends/Remove/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		bool ISocialClient.IssueFriendRequest(string membershipId) => Social.IssueFriendRequestAsync(membershipId).GetAwaiter().GetResult();
-		Task<bool> ISocialClient.IssueFriendRequestAsync(string membershipId)
-		{
-			if (membershipId is null)
-				throw new ArgumentNullException(nameof(membershipId));
-			string[] pathSegments = new string[] { "Social", "Friends", "Add", membershipId };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ISocialClient.RemoveFriendRequest(string membershipId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (membershipId is null)
+			throw new global::System.ArgumentNullException(nameof(membershipId));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/Friends/Requests/Remove/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		bool ISocialClient.AcceptFriendRequest(string membershipId) => Social.AcceptFriendRequestAsync(membershipId).GetAwaiter().GetResult();
-		Task<bool> ISocialClient.AcceptFriendRequestAsync(string membershipId)
-		{
-			if (membershipId is null)
-				throw new ArgumentNullException(nameof(membershipId));
-			string[] pathSegments = new string[] { "Social", "Friends", "Requests", "Accept", membershipId };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
-
-		bool ISocialClient.DeclineFriendRequest(string membershipId) => Social.DeclineFriendRequestAsync(membershipId).GetAwaiter().GetResult();
-		Task<bool> ISocialClient.DeclineFriendRequestAsync(string membershipId)
-		{
-			if (membershipId is null)
-				throw new ArgumentNullException(nameof(membershipId));
-			string[] pathSegments = new string[] { "Social", "Friends", "Requests", "Decline", membershipId };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
-
-		bool ISocialClient.RemoveFriend(string membershipId) => Social.RemoveFriendAsync(membershipId).GetAwaiter().GetResult();
-		Task<bool> ISocialClient.RemoveFriendAsync(string membershipId)
-		{
-			if (membershipId is null)
-				throw new ArgumentNullException(nameof(membershipId));
-			string[] pathSegments = new string[] { "Social", "Friends", "Remove", membershipId };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
-
-		bool ISocialClient.RemoveFriendRequest(string membershipId) => Social.RemoveFriendRequestAsync(membershipId).GetAwaiter().GetResult();
-		Task<bool> ISocialClient.RemoveFriendRequestAsync(string membershipId)
-		{
-			if (membershipId is null)
-				throw new ArgumentNullException(nameof(membershipId));
-			string[] pathSegments = new string[] { "Social", "Friends", "Requests", "Remove", membershipId };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
-
-		Social.Friends.PlatformFriendResponse ISocialClient.GetPlatformFriendList(Social.Friends.PlatformFriendType friendPlatform, string page) => Social.GetPlatformFriendListAsync(friendPlatform, page).GetAwaiter().GetResult();
-		Task<Social.Friends.PlatformFriendResponse> ISocialClient.GetPlatformFriendListAsync(Social.Friends.PlatformFriendType friendPlatform, string page)
-		{
-			if (page is null)
-				throw new ArgumentNullException(nameof(page));
-			string[] pathSegments = new string[] { "Social", "PlatformFriends", ((int)friendPlatform).ToString(), page };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Social.Friends.PlatformFriendResponse>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Social.Friends.PlatformFriendResponse> global::BungieNet.Api.ISocialClient.GetPlatformFriendList(global::BungieNet.Social.Friends.PlatformFriendType friendPlatform, string page, global::System.Threading.CancellationToken cancellationToken)
+	{
+		if (page is null)
+			throw new global::System.ArgumentNullException(nameof(page));
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Social/PlatformFriends/"),
+			global::BungieNet.Api.PathPart.Parameter(friendPlatform),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(page),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Social.Friends.PlatformFriendResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

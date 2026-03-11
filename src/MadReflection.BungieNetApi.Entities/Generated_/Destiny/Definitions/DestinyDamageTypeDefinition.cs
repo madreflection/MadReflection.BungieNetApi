@@ -7,26 +7,40 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// All damage types that are possible in the game are defined here, along with localized info and icons as needed.
+/// </summary>
+public partial class DestinyDamageTypeDefinition : Destiny.Definitions.DestinyDefinition
 {
 	/// <summary>
-	/// All damage types that are possible in the game are defined here, along with localized info and icons as needed.
+	/// The description of the damage type, icon etc...
 	/// </summary>
-	public partial class DestinyDamageTypeDefinition : Destiny.Definitions.DestinyDefinition
-	{
-		[JsonProperty("displayProperties")]
-		public Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayProperties")]
+	public global::BungieNet.Destiny.Definitions.Common.DestinyDisplayPropertiesDefinition DisplayProperties { get; set; }
 
-		[JsonProperty("transparentIconPath")]
-		public string TransparentIconPath { get; set; }
+	/// <summary>
+	/// A variant of the icon that is transparent and colorless.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("transparentIconPath")]
+	public string TransparentIconPath { get; set; }
 
-		[JsonProperty("showIcon")]
-		public bool ShowIcon { get; set; }
+	/// <summary>
+	/// If TRUE, the game shows this damage type's icon. Otherwise, it doesn't. Whether you show it or not is up to you.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("showIcon")]
+	public bool? ShowIcon { get; set; }
 
-		[JsonProperty("enumValue")]
-		public Destiny.DamageType EnumValue { get; set; }
-	}
+	/// <summary>
+	/// We have an enumeration for damage types for quick reference. This is the current definition's damage type enum value.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("enumValue")]
+	public global::BungieNet.Destiny.DamageType EnumValue { get; set; }
+
+	/// <summary>
+	/// A color associated with the damage type. The displayProperties icon is tinted with a color close to this.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("color")]
+	public global::BungieNet.Destiny.Misc.DestinyColor Color { get; set; }
 }

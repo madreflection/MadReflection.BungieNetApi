@@ -7,38 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupMemberApplication
 {
-	public partial class GroupMemberApplication
-	{
-		[JsonProperty("groupId")]
-		public long GroupId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("groupId")]
+	public long? GroupId { get; set; }
 
-		[JsonProperty("creationDate")]
-		public DateTime CreationDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("creationDate")]
+	public global::System.DateTime? CreationDate { get; set; }
 
-		[JsonProperty("resolveState")]
-		public GroupsV2.GroupApplicationResolveState ResolveState { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("resolveState")]
+	public global::BungieNet.GroupsV2.GroupApplicationResolveState ResolveState { get; set; }
 
-		[JsonProperty("resolveDate")]
-		public DateTime? ResolveDate { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("resolveDate")]
+	public global::System.DateTime? ResolveDate { get; set; }
 
-		[JsonProperty("resolvedByMembershipId")]
-		public long? ResolvedByMembershipId { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("resolvedByMembershipId")]
+	public long? ResolvedByMembershipId { get; set; }
 
-		[JsonProperty("requestMessage")]
-		public string RequestMessage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("requestMessage")]
+	public string RequestMessage { get; set; }
 
-		[JsonProperty("resolveMessage")]
-		public string ResolveMessage { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("resolveMessage")]
+	public string ResolveMessage { get; set; }
 
-		[JsonProperty("destinyUserInfo")]
-		public GroupsV2.GroupUserInfoCard DestinyUserInfo { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinyUserInfo")]
+	public global::BungieNet.GroupsV2.GroupUserInfoCard DestinyUserInfo { get; set; }
 
-		[JsonProperty("bungieNetUserInfo")]
-		public User.UserInfoCard BungieNetUserInfo { get; set; }
-	}
+	/// <summary>
+	/// This contract supplies basic information commonly used to display a minimal amount of information about a user. Take care to not add more properties here unless the property applies in all (or at least the majority) of the situations where UserInfoCard is used. Avoid adding game specific or platform specific details here. In cases where UserInfoCard is a subset of the data needed in a contract, use UserInfoCard as a property of other contracts.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("bungieNetUserInfo")]
+	public global::BungieNet.User.UserInfoCard BungieNetUserInfo { get; set; }
 }

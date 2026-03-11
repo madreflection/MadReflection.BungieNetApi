@@ -7,26 +7,37 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Artifacts;
 
-namespace BungieNet.Destiny.Definitions.Artifacts
+public partial class DestinyArtifactTierDefinition
 {
-	public partial class DestinyArtifactTierDefinition
-	{
-		[JsonProperty("tierHash")]
-		public uint TierHash { get; set; }
+	/// <summary>
+	/// An identifier, unique within the Artifact, for this specific tier.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tierHash")]
+	public uint? TierHash { get; set; }
 
-		[JsonProperty("displayTitle")]
-		public string DisplayTitle { get; set; }
+	/// <summary>
+	/// The human readable title of this tier, if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayTitle")]
+	public string DisplayTitle { get; set; }
 
-		[JsonProperty("progressRequirementMessage")]
-		public string ProgressRequirementMessage { get; set; }
+	/// <summary>
+	/// A string representing the localized minimum requirement text for this Tier, if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("progressRequirementMessage")]
+	public string ProgressRequirementMessage { get; set; }
 
-		[JsonProperty("items")]
-		public Destiny.Definitions.Artifacts.DestinyArtifactTierItemDefinition[] Items { get; set; }
+	/// <summary>
+	/// The items that can be earned within this tier.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("items")]
+	public global::BungieNet.Destiny.Definitions.Artifacts.DestinyArtifactTierItemDefinition[] Items { get; set; }
 
-		[JsonProperty("minimumUnlockPointsUsedRequirement")]
-		public int MinimumUnlockPointsUsedRequirement { get; set; }
-	}
+	/// <summary>
+	/// The minimum number of "unlock points" that you must have used before you can unlock items from this tier.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("minimumUnlockPointsUsedRequirement")]
+	public int? MinimumUnlockPointsUsedRequirement { get; set; }
 }

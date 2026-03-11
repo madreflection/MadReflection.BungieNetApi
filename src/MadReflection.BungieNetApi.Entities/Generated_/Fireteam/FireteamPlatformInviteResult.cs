@@ -7,20 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Fireteam;
 
-namespace BungieNet.Fireteam
+public enum FireteamPlatformInviteResult : byte
 {
-	public enum FireteamPlatformInviteResult : byte
-	{
-		None = 0,
+	None = 0,
 
-		Success = 1,
+	Success = 1,
 
-		AlreadyInFireteam = 2,
+	AlreadyInFireteam = 2,
 
-		Throttled = 3,
+	Throttled = 3,
 
-		ServiceError = 4
-	}
+	ServiceError = 4
 }

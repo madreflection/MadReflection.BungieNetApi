@@ -7,26 +7,34 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// Represents localized, extended content related to Milestones. This is intentionally returned by a separate endpoint and not with Character-level Milestone data because we do not put localized data into standard Destiny responses, both for brevity of response and for caching purposes. If you really need this data, hit the Milestone Content endpoint.
+/// </summary>
+public partial class DestinyMilestoneContent
 {
 	/// <summary>
-	/// Represents localized, extended content related to Milestones. This is intentionally returned by a separate endpoint and not with Character-level Milestone data because we do not put localized data into standard Destiny responses, both for brevity of response and for caching purposes. If you really need this data, hit the Milestone Content endpoint.
+	/// The "About this Milestone" text from the Firehose.
 	/// </summary>
-	public partial class DestinyMilestoneContent
-	{
-		[JsonProperty("about")]
-		public string About { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("about")]
+	public string About { get; set; }
 
-		[JsonProperty("status")]
-		public string Status { get; set; }
+	/// <summary>
+	/// The Current Status of the Milestone, as driven by the Firehose.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("status")]
+	public string Status { get; set; }
 
-		[JsonProperty("tips")]
-		public string[] Tips { get; set; }
+	/// <summary>
+	/// A list of tips, provided by the Firehose.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("tips")]
+	public string[] Tips { get; set; }
 
-		[JsonProperty("itemCategories")]
-		public Destiny.Milestones.DestinyMilestoneContentItemCategory[] ItemCategories { get; set; }
-	}
+	/// <summary>
+	/// If DPS has defined items related to this Milestone, they can categorize those items in the Firehose. That data will then be returned as item categories here.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("itemCategories")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneContentItemCategory[] ItemCategories { get; set; }
 }

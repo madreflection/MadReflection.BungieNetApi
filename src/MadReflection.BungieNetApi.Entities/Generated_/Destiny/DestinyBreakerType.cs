@@ -7,21 +7,15 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyBreakerType
 {
-	/// <summary>
-	/// A plug can optionally have a "Breaker Type": a special ability that can affect units in unique ways. Activating this plug can grant one of these types.
-	/// </summary>
-	public enum DestinyBreakerType
-	{
-		None = 0,
+	None = 0,
 
-		ShieldPiercing = 1,
+	ShieldPiercing = 1,
 
-		Disruption = 2,
+	Disruption = 2,
 
-		Stagger = 3
-	}
+	Stagger = 3
 }

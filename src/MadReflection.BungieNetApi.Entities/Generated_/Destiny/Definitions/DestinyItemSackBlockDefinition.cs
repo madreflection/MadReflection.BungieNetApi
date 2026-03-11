@@ -7,29 +7,31 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Some items are "sacks" - they can be "opened" to produce other items. This is information related to its sack status, mostly UI strings. Engrams are an example of items that are considered to be "Sacks".
+/// </summary>
+public partial class DestinyItemSackBlockDefinition
 {
 	/// <summary>
-	/// Some items are "sacks" - they can be "opened" to produce other items. This is information related to its sack status, mostly UI strings. Engrams are an example of items that are considered to be "Sacks".
+	/// A description of what will happen when you open the sack. As far as I can tell, this is blank currently. Unknown whether it will eventually be populated with useful info.
 	/// </summary>
-	public partial class DestinyItemSackBlockDefinition
-	{
-		[JsonProperty("detailAction")]
-		public string DetailAction { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("detailAction")]
+	public string DetailAction { get; set; }
 
-		[JsonProperty("openAction")]
-		public string OpenAction { get; set; }
+	/// <summary>
+	/// The localized name of the action being performed when you open the sack.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("openAction")]
+	public string OpenAction { get; set; }
 
-		[JsonProperty("selectItemCount")]
-		public int SelectItemCount { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("selectItemCount")]
+	public int? SelectItemCount { get; set; }
 
-		[JsonProperty("vendorSackType")]
-		public string VendorSackType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("vendorSackType")]
+	public string VendorSackType { get; set; }
 
-		[JsonProperty("openOnAcquire")]
-		public bool OpenOnAcquire { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("openOnAcquire")]
+	public bool? OpenOnAcquire { get; set; }
 }

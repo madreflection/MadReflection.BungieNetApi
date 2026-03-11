@@ -7,24 +7,21 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Fireteam;
 
-namespace BungieNet.Fireteam
+public enum FireteamPlatform : byte
 {
-	public enum FireteamPlatform : byte
-	{
-		Any = 0,
+	Any = 0,
 
-		Playstation4 = 1,
+	Playstation4 = 1,
 
-		XboxOne = 2,
+	XboxOne = 2,
 
-		Blizzard = 3,
+	Blizzard = 3,
 
-		Steam = 4,
+	Steam = 4,
 
-		Stadia = 5,
+	Stadia = 5,
 
-		Egs = 6
-	}
+	Egs = 6
 }

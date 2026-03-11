@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+/// <summary>
+/// This contract contains clan-specific group information. It does not include any investment data.
+/// </summary>
+public partial class GroupV2ClanInfo
 {
-	/// <summary>
-	/// This contract contains clan-specific group information. It does not include any investment data.
-	/// </summary>
-	public partial class GroupV2ClanInfo
-	{
-		[JsonProperty("clanCallsign")]
-		public string ClanCallsign { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanCallsign")]
+	public string ClanCallsign { get; set; }
 
-		[JsonProperty("clanBannerData")]
-		public GroupsV2.ClanBanner ClanBannerData { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("clanBannerData")]
+	public global::BungieNet.GroupsV2.ClanBanner ClanBannerData { get; set; }
 }

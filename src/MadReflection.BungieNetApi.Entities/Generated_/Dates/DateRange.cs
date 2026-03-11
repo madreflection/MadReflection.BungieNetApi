@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Dates;
 
-namespace BungieNet.Dates
+public partial class DateRange
 {
-	public partial class DateRange
-	{
-		[JsonProperty("start")]
-		public DateTime Start { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("start")]
+	public global::System.DateTime? Start { get; set; }
 
-		[JsonProperty("end")]
-		public DateTime End { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("end")]
+	public global::System.DateTime? End { get; set; }
 }

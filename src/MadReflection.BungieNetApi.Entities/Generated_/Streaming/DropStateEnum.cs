@@ -7,16 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Streaming;
 
-namespace BungieNet.Streaming
+public enum DropStateEnum : byte
 {
-	public enum DropStateEnum : byte
-	{
-		Claimed = 0,
+	Claimed = 0,
 
-		Applied = 1,
+	Applied = 1,
 
-		Fulfilled = 2
-	}
+	Fulfilled = 2
 }

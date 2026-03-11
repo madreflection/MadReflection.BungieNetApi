@@ -7,14 +7,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Director;
 
-namespace BungieNet.Destiny.Definitions.Director
+public partial class DestinyLinkedGraphEntryDefinition
 {
-	public partial class DestinyLinkedGraphEntryDefinition
-	{
-		[JsonProperty("activityGraphHash")]
-		public uint ActivityGraphHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("activityGraphHash")]
+	public uint? ActivityGraphHash { get; set; }
 }

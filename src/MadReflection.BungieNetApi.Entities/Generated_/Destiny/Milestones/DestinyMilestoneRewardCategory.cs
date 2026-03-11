@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Milestones;
 
-namespace BungieNet.Destiny.Milestones
+/// <summary>
+/// Represents a category of "summary" rewards that can be earned for the Milestone regardless of specific quest rewards that can be earned.
+/// </summary>
+public partial class DestinyMilestoneRewardCategory
 {
 	/// <summary>
-	/// Represents a category of "summary" rewards that can be earned for the Milestone regardless of specific quest rewards that can be earned.
+	/// Look up the relevant DestinyMilestoneDefinition, and then use rewardCategoryHash to look up the category info in DestinyMilestoneDefinition.rewards.
 	/// </summary>
-	public partial class DestinyMilestoneRewardCategory
-	{
-		[JsonProperty("rewardCategoryHash")]
-		public uint RewardCategoryHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("rewardCategoryHash")]
+	public uint? RewardCategoryHash { get; set; }
 
-		[JsonProperty("entries")]
-		public Destiny.Milestones.DestinyMilestoneRewardEntry[] Entries { get; set; }
-	}
+	/// <summary>
+	/// The individual reward entries for this category, and their status.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("entries")]
+	public global::BungieNet.Destiny.Milestones.DestinyMilestoneRewardEntry[] Entries { get; set; }
 }

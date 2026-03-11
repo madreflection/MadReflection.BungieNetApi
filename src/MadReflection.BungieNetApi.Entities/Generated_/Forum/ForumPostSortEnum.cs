@@ -7,14 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Forum;
 
-namespace BungieNet.Forum
+public enum ForumPostSortEnum
 {
-	public enum ForumPostSortEnum
-	{
-		Default = 0,
+	Default = 0,
 
-		OldestFirst = 1
-	}
+	OldestFirst = 1
 }

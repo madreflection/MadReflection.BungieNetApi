@@ -7,17 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Presentation;
 
-namespace BungieNet.Destiny.Definitions.Presentation
+/// <summary>
+/// Presentation nodes can be restricted by various requirements. This defines the rules of those requirements, and the message(s) to be shown if these requirements aren't met.
+/// </summary>
+public partial class DestinyPresentationNodeRequirementsBlock
 {
 	/// <summary>
-	/// Presentation nodes can be restricted by various requirements. This defines the rules of those requirements, and the message(s) to be shown if these requirements aren't met.
+	/// If this node is not accessible due to Entitlements (for instance, you don't own the required game expansion), this is the message to show.
 	/// </summary>
-	public partial class DestinyPresentationNodeRequirementsBlock
-	{
-		[JsonProperty("entitlementUnavailableMessage")]
-		public string EntitlementUnavailableMessage { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("entitlementUnavailableMessage")]
+	public string EntitlementUnavailableMessage { get; set; }
 }

@@ -7,14 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public enum ChatSecuritySetting
 {
-	public enum ChatSecuritySetting
-	{
-		Group = 0,
+	Group = 0,
 
-		Admins = 1
-	}
+	Admins = 1
 }

@@ -7,32 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet;
 
-namespace BungieNet
+public partial class GlobalAlert
 {
-	public partial class GlobalAlert
-	{
-		[JsonProperty("AlertKey")]
-		public string AlertKey { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AlertKey")]
+	public string AlertKey { get; set; }
 
-		[JsonProperty("AlertHtml")]
-		public string AlertHtml { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AlertHtml")]
+	public string AlertHtml { get; set; }
 
-		[JsonProperty("AlertTimestamp")]
-		public DateTime AlertTimestamp { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AlertTimestamp")]
+	public global::System.DateTime? AlertTimestamp { get; set; }
 
-		[JsonProperty("AlertLink")]
-		public string AlertLink { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AlertLink")]
+	public string AlertLink { get; set; }
 
-		[JsonProperty("AlertLevel")]
-		public GlobalAlertLevel AlertLevel { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AlertLevel")]
+	public global::BungieNet.GlobalAlertLevel AlertLevel { get; set; }
 
-		[JsonProperty("AlertType")]
-		public GlobalAlertType AlertType { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("AlertType")]
+	public global::BungieNet.GlobalAlertType AlertType { get; set; }
 
-		[JsonProperty("StreamInfo")]
-		public StreamInfo StreamInfo { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("StreamInfo")]
+	public global::BungieNet.StreamInfo StreamInfo { get; set; }
 }

@@ -7,23 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyGraphNodeState
 {
-	/// <summary>
-	/// Represents a potential state of an Activity Graph node.
-	/// </summary>
-	public enum DestinyGraphNodeState
-	{
-		Hidden = 0,
+	Hidden = 0,
 
-		Visible = 1,
+	Visible = 1,
 
-		Teaser = 2,
+	Teaser = 2,
 
-		Incomplete = 3,
+	Incomplete = 3,
 
-		Completed = 4
-	}
+	Completed = 4
 }

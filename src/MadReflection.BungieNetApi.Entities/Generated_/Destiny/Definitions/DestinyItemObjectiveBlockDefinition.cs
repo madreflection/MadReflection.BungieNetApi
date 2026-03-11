@@ -7,45 +7,69 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// An item can have objectives on it. In practice, these are the exclusive purview of "Quest Step" items: DestinyInventoryItemDefinitions that represent a specific step in a Quest.
+/// Quest steps have 1:M objectives that we end up processing and returning in live data as DestinyQuestStatus data, and other useful information.
+/// </summary>
+public partial class DestinyItemObjectiveBlockDefinition
 {
 	/// <summary>
-	/// An item can have objectives on it. In practice, these are the exclusive purview of "Quest Step" items: DestinyInventoryItemDefinitions that represent a specific step in a Quest.
-	/// Quest steps have 1:M objectives that we end up processing and returning in live data as DestinyQuestStatus data, and other useful information.
+	/// The hashes to Objectives (DestinyObjectiveDefinition) that are part of this Quest Step, in the order that they should be rendered.
 	/// </summary>
-	public partial class DestinyItemObjectiveBlockDefinition
-	{
-		[JsonProperty("objectiveHashes")]
-		public uint[] ObjectiveHashes { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveHashes")]
+	public uint[] ObjectiveHashes { get; set; }
 
-		[JsonProperty("displayActivityHashes")]
-		public uint[] DisplayActivityHashes { get; set; }
+	/// <summary>
+	/// For every entry in objectiveHashes, there is a corresponding entry in this array at the same index. If the objective is meant to be associated with a specific DestinyActivityDefinition, there will be a valid hash at that index. Otherwise, it will be invalid (0).
+	/// Rendered somewhat obsolete by perObjectiveDisplayProperties, which currently has much the same information but may end up with more info in the future.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayActivityHashes")]
+	public uint[] DisplayActivityHashes { get; set; }
 
-		[JsonProperty("requireFullObjectiveCompletion")]
-		public bool RequireFullObjectiveCompletion { get; set; }
+	/// <summary>
+	/// If True, all objectives must be completed for the step to be completed. If False, any one objective can be completed for the step to be completed.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("requireFullObjectiveCompletion")]
+	public bool? RequireFullObjectiveCompletion { get; set; }
 
-		[JsonProperty("questlineItemHash")]
-		public uint QuestlineItemHash { get; set; }
+	/// <summary>
+	/// The hash for the DestinyInventoryItemDefinition representing the Quest to which this Quest Step belongs.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("questlineItemHash")]
+	public uint? QuestlineItemHash { get; set; }
 
-		[JsonProperty("narrative")]
-		public string Narrative { get; set; }
+	/// <summary>
+	/// The localized string for narrative text related to this quest step, if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("narrative")]
+	public string Narrative { get; set; }
 
-		[JsonProperty("objectiveVerbName")]
-		public string ObjectiveVerbName { get; set; }
+	/// <summary>
+	/// The localized string describing an action to be performed associated with the objectives, if any.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("objectiveVerbName")]
+	public string ObjectiveVerbName { get; set; }
 
-		[JsonProperty("questTypeIdentifier")]
-		public string QuestTypeIdentifier { get; set; }
+	/// <summary>
+	/// The identifier for the type of quest being performed, if any. Not associated with any fixed definition, yet.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("questTypeIdentifier")]
+	public string QuestTypeIdentifier { get; set; }
 
-		[JsonProperty("questTypeHash")]
-		public uint QuestTypeHash { get; set; }
+	/// <summary>
+	/// A hashed value for the questTypeIdentifier, because apparently I like to be redundant.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("questTypeHash")]
+	public uint? QuestTypeHash { get; set; }
 
-		[JsonProperty("perObjectiveDisplayProperties")]
-		public Destiny.Definitions.DestinyObjectiveDisplayProperties[] PerObjectiveDisplayProperties { get; set; }
+	/// <summary>
+	/// One entry per Objective on the item, it will have related display information.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("perObjectiveDisplayProperties")]
+	public global::BungieNet.Destiny.Definitions.DestinyObjectiveDisplayProperties[] PerObjectiveDisplayProperties { get; set; }
 
-		[JsonProperty("displayAsStatTracker")]
-		public bool DisplayAsStatTracker { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("displayAsStatTracker")]
+	public bool? DisplayAsStatTracker { get; set; }
 }

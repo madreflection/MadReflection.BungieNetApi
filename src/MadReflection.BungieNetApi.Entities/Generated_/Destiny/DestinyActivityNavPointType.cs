@@ -7,44 +7,41 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
+namespace BungieNet.Destiny;
 
-namespace BungieNet.Destiny
+public enum DestinyActivityNavPointType
 {
-	public enum DestinyActivityNavPointType
-	{
-		Inactive = 0,
+	Inactive = 0,
 
-		PrimaryObjective = 1,
+	PrimaryObjective = 1,
 
-		SecondaryObjective = 2,
+	SecondaryObjective = 2,
 
-		TravelObjective = 3,
+	TravelObjective = 3,
 
-		PublicEventObjective = 4,
+	PublicEventObjective = 4,
 
-		AmmoCache = 5,
+	AmmoCache = 5,
 
-		PointTypeFlag = 6,
+	PointTypeFlag = 6,
 
-		CapturePoint = 7,
+	CapturePoint = 7,
 
-		DefensiveEncounter = 8,
+	DefensiveEncounter = 8,
 
-		GhostInteraction = 9,
+	GhostInteraction = 9,
 
-		KillAi = 10,
+	KillAi = 10,
 
-		QuestItem = 11,
+	QuestItem = 11,
 
-		PatrolMission = 12,
+	PatrolMission = 12,
 
-		Incoming = 13,
+	Incoming = 13,
 
-		ArenaObjective = 14,
+	ArenaObjective = 14,
 
-		AutomationHint = 15,
+	AutomationHint = 15,
 
-		TrackedQuest = 16
-	}
+	TrackedQuest = 16
 }

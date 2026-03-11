@@ -7,111 +7,125 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+namespace BungieNet.Api;
 
-namespace BungieNet.Api
+public interface ITokensClient
 {
-	public interface ITokensClient
+	global::System.Threading.Tasks.Task<bool> ForceDropsRepair(global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> ClaimPartnerOffer(global::BungieNet.Tokens.PartnerOfferClaimRequest request, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<bool> ApplyMissingPartnerOffersWithoutClaim(int partnerApplicationId, long targetBnetMembershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Tokens.PartnerOfferSkuHistoryResponse[]> GetPartnerOfferSkuHistory(int partnerApplicationId, long targetBnetMembershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::BungieNet.Tokens.PartnerRewardHistoryResponse> GetPartnerRewardHistory(int partnerApplicationId, long targetBnetMembershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>> GetBungieRewardsForUser(long membershipId, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>> GetBungieRewardsForPlatformUser(long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken = default);
+	global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>> GetBungieRewardsList(global::System.Threading.CancellationToken cancellationToken = default);
+}
+
+partial interface IBungieClient
+{
+	global::BungieNet.Api.ITokensClient Tokens { get; }
+}
+
+partial class BungieClient : global::BungieNet.Api.ITokensClient
+{
+	public global::BungieNet.Api.ITokensClient Tokens => this;
+
+
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ITokensClient.ForceDropsRepair(global::System.Threading.CancellationToken cancellationToken)
 	{
-		bool ForceDropsRepair();
-		Task<bool> ForceDropsRepairAsync();
-
-		bool ClaimPartnerOffer(Tokens.PartnerOfferClaimRequest partnerOfferClaimRequest);
-		Task<bool> ClaimPartnerOfferAsync(Tokens.PartnerOfferClaimRequest partnerOfferClaimRequest);
-
-		bool ApplyMissingPartnerOffersWithoutClaim(int partnerApplicationId, long targetBnetMembershipId);
-		Task<bool> ApplyMissingPartnerOffersWithoutClaimAsync(int partnerApplicationId, long targetBnetMembershipId);
-
-		Tokens.PartnerOfferSkuHistoryResponse[] GetPartnerOfferSkuHistory(int partnerApplicationId, long targetBnetMembershipId);
-		Task<Tokens.PartnerOfferSkuHistoryResponse[]> GetPartnerOfferSkuHistoryAsync(int partnerApplicationId, long targetBnetMembershipId);
-
-		Tokens.PartnerRewardHistoryResponse GetPartnerRewardHistory(long targetBnetMembershipId, int partnerApplicationId);
-		Task<Tokens.PartnerRewardHistoryResponse> GetPartnerRewardHistoryAsync(long targetBnetMembershipId, int partnerApplicationId);
-
-		System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay> GetBungieRewardsForUser(long membershipId);
-		Task<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>> GetBungieRewardsForUserAsync(long membershipId);
-
-		System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay> GetBungieRewardsForPlatformUser(long membershipId, BungieMembershipType membershipType);
-		Task<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>> GetBungieRewardsForPlatformUserAsync(long membershipId, BungieMembershipType membershipType);
-
-		System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay> GetBungieRewardsList();
-		Task<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>> GetBungieRewardsListAsync();
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Partner/ForceDropsRepair/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial interface IBungieClient
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ITokensClient.ClaimPartnerOffer(global::BungieNet.Tokens.PartnerOfferClaimRequest request, global::System.Threading.CancellationToken cancellationToken)
 	{
-		ITokensClient Tokens { get; }
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Partner/ClaimOffer/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, request, cancellationToken).ConfigureAwait(false);
 	}
 
-	partial class BungieClient : ITokensClient
+	async global::System.Threading.Tasks.Task<bool> global::BungieNet.Api.ITokensClient.ApplyMissingPartnerOffersWithoutClaim(int partnerApplicationId, long targetBnetMembershipId, global::System.Threading.CancellationToken cancellationToken)
 	{
-		public ITokensClient Tokens => this;
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Partner/ApplyMissingOffers/"),
+			global::BungieNet.Api.PathPart.Parameter(partnerApplicationId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(targetBnetMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<bool>(global::System.Net.Http.HttpMethod.Post, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
+	async global::System.Threading.Tasks.Task<global::BungieNet.Tokens.PartnerOfferSkuHistoryResponse[]> global::BungieNet.Api.ITokensClient.GetPartnerOfferSkuHistory(int partnerApplicationId, long targetBnetMembershipId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Partner/History/"),
+			global::BungieNet.Api.PathPart.Parameter(partnerApplicationId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(targetBnetMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Tokens.PartnerOfferSkuHistoryResponse[]>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		bool ITokensClient.ForceDropsRepair() => Tokens.ForceDropsRepairAsync().GetAwaiter().GetResult();
-		Task<bool> ITokensClient.ForceDropsRepairAsync()
-		{
-			string[] pathSegments = new string[] { "Tokens", "Partner", "ForceDropsRepair" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::BungieNet.Tokens.PartnerRewardHistoryResponse> global::BungieNet.Api.ITokensClient.GetPartnerRewardHistory(int partnerApplicationId, long targetBnetMembershipId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Partner/History/"),
+			global::BungieNet.Api.PathPart.Parameter(targetBnetMembershipId),
+			global::BungieNet.Api.PathPart.Literal("/Application/"),
+			global::BungieNet.Api.PathPart.Parameter(partnerApplicationId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::BungieNet.Tokens.PartnerRewardHistoryResponse>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		bool ITokensClient.ClaimPartnerOffer(Tokens.PartnerOfferClaimRequest partnerOfferClaimRequest) => Tokens.ClaimPartnerOfferAsync(partnerOfferClaimRequest).GetAwaiter().GetResult();
-		Task<bool> ITokensClient.ClaimPartnerOfferAsync(Tokens.PartnerOfferClaimRequest partnerOfferClaimRequest)
-		{
-			string[] pathSegments = new string[] { "Tokens", "Partner", "ClaimOffer" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<Tokens.PartnerOfferClaimRequest, bool>(uri, partnerOfferClaimRequest);
-		}
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>> global::BungieNet.Api.ITokensClient.GetBungieRewardsForUser(long membershipId, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Rewards/GetRewardsForUser/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		bool ITokensClient.ApplyMissingPartnerOffersWithoutClaim(int partnerApplicationId, long targetBnetMembershipId) => Tokens.ApplyMissingPartnerOffersWithoutClaimAsync(partnerApplicationId, targetBnetMembershipId).GetAwaiter().GetResult();
-		Task<bool> ITokensClient.ApplyMissingPartnerOffersWithoutClaimAsync(int partnerApplicationId, long targetBnetMembershipId)
-		{
-			string[] pathSegments = new string[] { "Tokens", "Partner", "ApplyMissingOffers", partnerApplicationId.ToString(), targetBnetMembershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return PostEntityAsync<bool>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>> global::BungieNet.Api.ITokensClient.GetBungieRewardsForPlatformUser(long membershipId, global::BungieNet.BungieMembershipType membershipType, global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Rewards/GetRewardsForPlatformUser/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipId),
+			global::BungieNet.Api.PathPart.Literal("/"),
+			global::BungieNet.Api.PathPart.Parameter(membershipType),
+			global::BungieNet.Api.PathPart.Literal("/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
+	}
 
-		Tokens.PartnerOfferSkuHistoryResponse[] ITokensClient.GetPartnerOfferSkuHistory(int partnerApplicationId, long targetBnetMembershipId) => Tokens.GetPartnerOfferSkuHistoryAsync(partnerApplicationId, targetBnetMembershipId).GetAwaiter().GetResult();
-		Task<Tokens.PartnerOfferSkuHistoryResponse[]> ITokensClient.GetPartnerOfferSkuHistoryAsync(int partnerApplicationId, long targetBnetMembershipId)
-		{
-			string[] pathSegments = new string[] { "Tokens", "Partner", "History", partnerApplicationId.ToString(), targetBnetMembershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityArrayAsync<Tokens.PartnerOfferSkuHistoryResponse>(uri);
-		}
-
-		Tokens.PartnerRewardHistoryResponse ITokensClient.GetPartnerRewardHistory(long targetBnetMembershipId, int partnerApplicationId) => Tokens.GetPartnerRewardHistoryAsync(targetBnetMembershipId, partnerApplicationId).GetAwaiter().GetResult();
-		Task<Tokens.PartnerRewardHistoryResponse> ITokensClient.GetPartnerRewardHistoryAsync(long targetBnetMembershipId, int partnerApplicationId)
-		{
-			string[] pathSegments = new string[] { "Tokens", "Partner", "History", targetBnetMembershipId.ToString(), "Application", partnerApplicationId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<Tokens.PartnerRewardHistoryResponse>(uri);
-		}
-
-		System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay> ITokensClient.GetBungieRewardsForUser(long membershipId) => Tokens.GetBungieRewardsForUserAsync(membershipId).GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>> ITokensClient.GetBungieRewardsForUserAsync(long membershipId)
-		{
-			string[] pathSegments = new string[] { "Tokens", "Rewards", "GetRewardsForUser", membershipId.ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>>(uri);
-		}
-
-		System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay> ITokensClient.GetBungieRewardsForPlatformUser(long membershipId, BungieMembershipType membershipType) => Tokens.GetBungieRewardsForPlatformUserAsync(membershipId, membershipType).GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>> ITokensClient.GetBungieRewardsForPlatformUserAsync(long membershipId, BungieMembershipType membershipType)
-		{
-			string[] pathSegments = new string[] { "Tokens", "Rewards", "GetRewardsForPlatformUser", membershipId.ToString(), ((int)membershipType).ToString() };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>>(uri);
-		}
-
-		System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay> ITokensClient.GetBungieRewardsList() => Tokens.GetBungieRewardsListAsync().GetAwaiter().GetResult();
-		Task<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>> ITokensClient.GetBungieRewardsListAsync()
-		{
-			string[] pathSegments = new string[] { "Tokens", "Rewards", "BungieRewards" };
-			Uri uri = GetEndpointUri(BungieEndpointBase.Default, pathSegments, true, null);
-			return GetEntityAsync<System.Collections.Generic.Dictionary<string, Tokens.BungieRewardDisplay>>(uri);
-		}
+	async global::System.Threading.Tasks.Task<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>> global::BungieNet.Api.ITokensClient.GetBungieRewardsList(global::System.Threading.CancellationToken cancellationToken)
+	{
+		global::BungieNet.Api.PathPart[] pathParts =
+		[
+			global::BungieNet.Api.PathPart.Literal("/Tokens/Rewards/BungieRewards/")
+		];
+		global::System.Uri requestUri = GetEndpointUri(BungieEndpointBase.Default, pathParts, null);
+		return await SendAsync<global::System.Collections.Generic.Dictionary<string, global::BungieNet.Tokens.BungieRewardDisplay>>(global::System.Net.Http.HttpMethod.Get, requestUri, null, cancellationToken).ConfigureAwait(false);
 	}
 }

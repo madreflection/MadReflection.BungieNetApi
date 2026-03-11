@@ -7,17 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+public partial class DestinyGearArtArrangementReference
 {
-	public partial class DestinyGearArtArrangementReference
-	{
-		[JsonProperty("classHash")]
-		public uint ClassHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("classHash")]
+	public uint? ClassHash { get; set; }
 
-		[JsonProperty("artArrangementHash")]
-		public uint ArtArrangementHash { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("artArrangementHash")]
+	public uint? ArtArrangementHash { get; set; }
 }

@@ -7,20 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Advanced;
 
-namespace BungieNet.Destiny.Advanced
+public partial class AwaUserResponse
 {
-	public partial class AwaUserResponse
-	{
-		[JsonProperty("selection")]
-		public Destiny.Advanced.AwaUserSelection Selection { get; set; }
+	/// <summary>
+	/// Indication of the selection the user has made (Approving or rejecting the action)
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("selection")]
+	public global::BungieNet.Destiny.Advanced.AwaUserSelection Selection { get; set; }
 
-		[JsonProperty("correlationId")]
-		public string CorrelationId { get; set; }
+	/// <summary>
+	/// Correlation ID of the request
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("correlationId")]
+	public string CorrelationId { get; set; }
 
-		[JsonProperty("nonce")]
-		public byte[] Nonce { get; set; }
-	}
+	/// <summary>
+	/// Secret nonce received via the PUSH notification.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("nonce")]
+	public string[] Nonce { get; set; }
 }

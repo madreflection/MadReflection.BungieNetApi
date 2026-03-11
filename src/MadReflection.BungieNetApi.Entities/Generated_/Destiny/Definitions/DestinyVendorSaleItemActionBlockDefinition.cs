@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions;
 
-namespace BungieNet.Destiny.Definitions
+/// <summary>
+/// Not terribly useful, some basic cooldown interaction info.
+/// </summary>
+public partial class DestinyVendorSaleItemActionBlockDefinition
 {
-	/// <summary>
-	/// Not terribly useful, some basic cooldown interaction info.
-	/// </summary>
-	public partial class DestinyVendorSaleItemActionBlockDefinition
-	{
-		[JsonProperty("executeSeconds")]
-		public decimal ExecuteSeconds { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("executeSeconds")]
+	public float? ExecuteSeconds { get; set; }
 
-		[JsonProperty("isPositive")]
-		public bool IsPositive { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("isPositive")]
+	public bool? IsPositive { get; set; }
 }

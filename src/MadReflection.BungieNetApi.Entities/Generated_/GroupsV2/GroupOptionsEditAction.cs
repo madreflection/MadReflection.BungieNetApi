@@ -7,26 +7,50 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.GroupsV2;
 
-namespace BungieNet.GroupsV2
+public partial class GroupOptionsEditAction
 {
-	public partial class GroupOptionsEditAction
-	{
-		[JsonProperty("InvitePermissionOverride")]
-		public bool? InvitePermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to invite new members to group
+	/// Always Allowed: Founder, Acting Founder
+	/// True means admins have this power, false means they don't
+	/// Default is false for clans, true for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("InvitePermissionOverride")]
+	public bool? InvitePermissionOverride { get; set; }
 
-		[JsonProperty("UpdateCulturePermissionOverride")]
-		public bool? UpdateCulturePermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to update group culture
+	/// Always Allowed: Founder, Acting Founder
+	/// True means admins have this power, false means they don't
+	/// Default is false for clans, true for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("UpdateCulturePermissionOverride")]
+	public bool? UpdateCulturePermissionOverride { get; set; }
 
-		[JsonProperty("HostGuidedGamePermissionOverride")]
-		public GroupsV2.HostGuidedGamesPermissionLevel? HostGuidedGamePermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to host guided games
+	/// Always Allowed: Founder, Acting Founder, Admin
+	/// Allowed Overrides: None, Member, Beginner
+	/// Default is Member for clans, None for groups, although this means nothing for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("HostGuidedGamePermissionOverride")]
+	public global::BungieNet.GroupsV2.HostGuidedGamesPermissionLevel HostGuidedGamePermissionOverride { get; set; }
 
-		[JsonProperty("UpdateBannerPermissionOverride")]
-		public bool? UpdateBannerPermissionOverride { get; set; }
+	/// <summary>
+	/// Minimum Member Level allowed to update banner
+	/// Always Allowed: Founder, Acting Founder
+	/// True means admins have this power, false means they don't
+	/// Default is false for clans, true for groups.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("UpdateBannerPermissionOverride")]
+	public bool? UpdateBannerPermissionOverride { get; set; }
 
-		[JsonProperty("JoinLevel")]
-		public GroupsV2.RuntimeGroupMemberType? JoinLevel { get; set; }
-	}
+	/// <summary>
+	/// Level to join a member at when accepting an invite, application, or joining an open clan
+	/// Default is Beginner.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("JoinLevel")]
+	public global::BungieNet.GroupsV2.RuntimeGroupMemberType JoinLevel { get; set; }
 }

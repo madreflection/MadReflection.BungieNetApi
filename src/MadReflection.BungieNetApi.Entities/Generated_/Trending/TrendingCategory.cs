@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Trending;
 
-namespace BungieNet.Trending
+public partial class TrendingCategory
 {
-	public partial class TrendingCategory
-	{
-		[JsonProperty("categoryName")]
-		public string CategoryName { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("categoryName")]
+	public string CategoryName { get; set; }
 
-		[JsonProperty("entries")]
-		public SearchResultOfTrendingEntry Entries { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("entries")]
+	public global::BungieNet.SearchResultOfTrendingEntry Entries { get; set; }
 
-		[JsonProperty("categoryId")]
-		public string CategoryId { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("categoryId")]
+	public string CategoryId { get; set; }
 }

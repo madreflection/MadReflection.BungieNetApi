@@ -7,20 +7,16 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Config.ClanBanner;
 
-namespace BungieNet.Config.ClanBanner
+public partial class ClanBannerDecal
 {
-	public partial class ClanBannerDecal
-	{
-		[JsonProperty("identifier")]
-		public string Identifier { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("identifier")]
+	public string Identifier { get; set; }
 
-		[JsonProperty("foregroundPath")]
-		public string ForegroundPath { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("foregroundPath")]
+	public string ForegroundPath { get; set; }
 
-		[JsonProperty("backgroundPath")]
-		public string BackgroundPath { get; set; }
-	}
+	[global::System.Text.Json.Serialization.JsonPropertyName("backgroundPath")]
+	public string BackgroundPath { get; set; }
 }

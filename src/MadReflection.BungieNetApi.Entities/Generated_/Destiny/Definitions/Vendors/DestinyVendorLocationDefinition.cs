@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Definitions.Vendors;
 
-namespace BungieNet.Destiny.Definitions.Vendors
+/// <summary>
+/// These definitions represent vendors' locations and relevant display information at different times in the game.
+/// </summary>
+public partial class DestinyVendorLocationDefinition
 {
 	/// <summary>
-	/// These definitions represent vendors' locations and relevant display information at different times in the game.
+	/// The hash identifier for a Destination at which this vendor may be located. Each destination where a Vendor may exist will only ever have a single entry.
 	/// </summary>
-	public partial class DestinyVendorLocationDefinition
-	{
-		[JsonProperty("destinationHash")]
-		public uint DestinationHash { get; set; }
+	[global::System.Text.Json.Serialization.JsonPropertyName("destinationHash")]
+	public uint? DestinationHash { get; set; }
 
-		[JsonProperty("backgroundImagePath")]
-		public string BackgroundImagePath { get; set; }
-	}
+	/// <summary>
+	/// The relative path to the background image representing this Vendor at this location, for use in a banner.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("backgroundImagePath")]
+	public string BackgroundImagePath { get; set; }
 }

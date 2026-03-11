@@ -7,17 +7,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using System;
-using Newtonsoft.Json;
+namespace BungieNet.Destiny.Components.Craftables;
 
-namespace BungieNet.Destiny.Components.Craftables
+public partial class DestinyCraftablesComponent
 {
-	public partial class DestinyCraftablesComponent
-	{
-		[JsonProperty("craftables")]
-		public System.Collections.Generic.Dictionary<uint, Destiny.Components.Craftables.DestinyCraftableComponent> Craftables { get; set; }
+	/// <summary>
+	/// A map of craftable item hashes to craftable item state components.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("craftables")]
+	public global::System.Collections.Generic.Dictionary<uint, global::BungieNet.Destiny.Components.Craftables.DestinyCraftableComponent> Craftables { get; set; }
 
-		[JsonProperty("craftingRootNodeHash")]
-		public uint CraftingRootNodeHash { get; set; }
-	}
+	/// <summary>
+	/// The hash for the root presentation node definition of craftable item categories.
+	/// </summary>
+	[global::System.Text.Json.Serialization.JsonPropertyName("craftingRootNodeHash")]
+	public uint? CraftingRootNodeHash { get; set; }
 }
